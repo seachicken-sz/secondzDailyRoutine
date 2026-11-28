@@ -16,6 +16,19 @@ function usenModeSetTab(tab) {
   });
   if(next==="ranking") requestAnimationFrame(usenModeRenderChart);
 }
+function readUsenFavoriteKeys() {
+  try { const v = JSON.parse(localStorage.getItem(USEN_MODE_FAVORITES_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; }
+}
+function toggleUsenFavoriteKey(id) {
+  const keys = readUsenFavoriteKeys();
+  if (keys.includes(id) && !confirm("お気に入りから解除しますか？")) return false;
+  const next = keys.includes(id) ? keys.filter(v => v !== id) : [...keys, id];
+  try { localStorage.setItem(USEN_MODE_FAVORITES_KEY, JSON.stringify(next)); } catch { alert("お気に入りを保存できませんでした。"); return false; }
+  usenModeFavorites = next;
+  usenModeSyncFavoriteButtons();
+  usenModeRenderSongList();
+  return true;
+}
 function initializeUsenMode() {
   try { const v = JSON.parse(localStorage.getItem(USEN_MODE_FAVORITES_KEY) || "[]"); usenModeFavorites = Array.isArray(v)?v:[]; } catch { usenModeFavorites=[]; }
   document.getElementById("usenModeDefaultCheckbox")?.addEventListener("change",e=>setHomeDefaultMode(e.target.checked?"usen":"normal","usen"));
@@ -39,10 +52,8 @@ function initializeUsenMode() {
     const favorite=event.target.closest("[data-usen-favorite]");
     if(favorite) {
       const id=favorite.dataset.usenFavorite;
-      usenModeFavorites=usenModeFavorites.includes(id)?usenModeFavorites.filter(v=>v!==id):[...usenModeFavorites,id];
-      try { localStorage.setItem(USEN_MODE_FAVORITES_KEY,JSON.stringify(usenModeFavorites)); } catch(e){console.warn(e);}
-      usenModeSyncFavoriteButtons();
-      usenModeRenderSongList();return;
+      if (toggleUsenFavoriteKey(id)) { renderHomeUsenExtraList(); renderHomeDailyExtraList(state.dailyGroups || []); }
+      return;
     }
     const request=event.target.closest("a[data-usen-song]");
     if(!request)return;
