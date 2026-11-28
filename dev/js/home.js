@@ -239,6 +239,24 @@ function toggleFavoriteDailyTask(task) {
   catch { alert("お気に入りを保存できませんでした。"); return false; }
   return true;
 }
+const OSHIREQ_MAP_FAVORITE_KEY = "oshireqMapFavorite";
+function isOshireqMapFavorite() { return localStorage.getItem(OSHIREQ_MAP_FAVORITE_KEY) === "true"; }
+function syncOshireqMapFavoriteButtons() {
+  document.querySelectorAll("[data-oshireq-map-favorite]").forEach(button => {
+    const active = isOshireqMapFavorite();
+    button.textContent = (button.dataset.oshireqMapFavorite === "full" ? "推しリクMAPを" : "") + (active ? "お気に入り解除" : "お気に入り登録");
+    button.setAttribute("aria-pressed", String(active));
+    button.onclick = toggleOshireqMapFavorite;
+  });
+}
+function toggleOshireqMapFavorite() {
+  const active = isOshireqMapFavorite();
+  if (active && !confirm("お気に入りから解除しますか？")) return;
+  try { localStorage.setItem(OSHIREQ_MAP_FAVORITE_KEY, String(!active)); }
+  catch { alert("お気に入りを保存できませんでした。"); return; }
+  renderHomeDailyExtraList(state.dailyGroups || []);
+  syncOshireqMapFavoriteButtons();
+}
 function renderFavoriteDailyTasks(groups) {
   const list = document.getElementById("homeFavoriteDailyList");
   const card = document.getElementById("homeFavoriteDailyCard");
@@ -265,6 +283,16 @@ function renderFavoriteDailyTasks(groups) {
     HOME_EXTRA_FAVORITE_USEN_TASKS.push(task);
     list.appendChild(createHomeExtraTaskDetail({ task, source: "usen", index, favorite: true }));
   });
+  if (isOshireqMapFavorite()) {
+    const details = document.createElement("details");
+    details.className = "home-extra-task-detail";
+    details.open = Boolean(HOME_DAILY_EXTRA_TASK_OPEN_MAP.favorite_oshireq_map);
+    details.addEventListener("toggle", () => { HOME_DAILY_EXTRA_TASK_OPEN_MAP.favorite_oshireq_map = details.open; });
+    details.innerHTML = '<summary class="home-extra-task-summary"><span class="home-extra-task-summary-label">推しリクMAP</span></summary><div class="home-extra-task-body"><div class="notice-box home-extra-task-comment">このMAPから「推せる店」を選んでリクエストを受け取り投票♪</div><div class="home-extra-task-actions"><button type="button" class="primary-button compact-button">推しリクMAPを開く</button><button type="button" class="secondary-button compact-button" data-oshireq-map-favorite="">お気に入り解除</button></div></div>';
+    details.querySelector(".primary-button").onclick = () => openExternalTaskUrl("https://map.usenspot.com/oshireq");
+    list.appendChild(details);
+  }
+  syncOshireqMapFavoriteButtons();
   card.classList.toggle("hidden", !list.childElementCount);
 }
 let HOME_EXTRA_ONCE_TASKS = [];
