@@ -1356,6 +1356,7 @@ async function refreshHomeRequestSongDay() {
       homeRequestSongDayKey === getDailyTaskDayKey()) return;
   homeRequestSongRefreshPending = true;
   try {
+    state.requestSongs = await loadRequestSongs();
     await initializeHomeRequestSongSelect();
   } catch (error) {
     console.warn("おかわりDailyの選曲更新失敗", error);
