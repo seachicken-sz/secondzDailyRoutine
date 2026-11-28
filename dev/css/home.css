@@ -841,6 +841,9 @@
   line-height: 1.45;
   cursor: pointer;
 }
+.home-extra-task-has-last-run[open] > .home-extra-task-summary {
+  padding-bottom: 6.5px;
+}
 .home-extra-task-body {
   padding: 0 12px 12px;
 }
