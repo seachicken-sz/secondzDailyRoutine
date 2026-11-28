@@ -1404,7 +1404,7 @@ function bindHomeRequestSongSelectEvents() {
     renderHomeDailyExtraList(state.dailyGroups || []);
   });
 
-  setInterval(refreshHomeRequestSongDay, 1000);
+  setInterval(refreshHomeRequestSongDay, 30000);
   window.addEventListener("pageshow", refreshHomeRequestSongDay);
   window.addEventListener("focus", refreshHomeRequestSongDay);
   document.addEventListener("visibilitychange", () => {
