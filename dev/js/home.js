@@ -298,6 +298,22 @@ function renderFavoriteDailyTasks(groups) {
 let HOME_EXTRA_ONCE_TASKS = [];
 let HOME_EXTRA_USEN_TASKS = [];
 let HOME_EXTRA_FAVORITE_USEN_TASKS = [];
+function createHomeExtraIconRow(x, threads, favorite) {
+  const row = document.createElement("div");
+  row.className = "home-extra-icon-row";
+  const buttons = [[x, "twitter-x"], [threads, "threads"]];
+  if (favorite) buttons.push([favorite, favorite.getAttribute("aria-pressed") === "true" ? "heart-fill" : "heart"]);
+  else row.classList.add("home-extra-icon-row-two");
+  buttons.forEach(([button, icon]) => {
+    const label = button.textContent;
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    button.innerHTML = '<i class="bi bi-' + icon + '" aria-hidden="true"></i>';
+    if (button === favorite) button.classList.add("home-extra-favorite-icon");
+    row.appendChild(button);
+  });
+  return row;
+}
 function createUsenFavoriteButton(task) {
   const button = document.createElement("button");
   button.type = "button";
@@ -561,7 +577,7 @@ function createHomeExtraTaskDetail({ task, source, index, favorite = false }) {
   }
 
   actionArea.appendChild(openButton);
-  if (!favorite) {
+  if (!favorite && source !== "daily") {
     actionArea.appendChild(shareXButton);
     actionArea.appendChild(shareThreadsButton);
   }
@@ -574,7 +590,8 @@ function createHomeExtraTaskDetail({ task, source, index, favorite = false }) {
     favoriteButton.addEventListener("click", () => {
       if (toggleFavoriteDailyTask(task)) renderHomeDailyExtraList(state.dailyGroups || []);
     });
-    actionArea.appendChild(favoriteButton);
+    if (favorite) actionArea.appendChild(favoriteButton);
+    else actionArea.appendChild(createHomeExtraIconRow(shareXButton, shareThreadsButton, favoriteButton));
     details.classList.add("home-extra-task-has-last-run");
     const lastRun = createDailyLastRunLabel(task);
     lastRun.style.marginBottom = "6.5px";
@@ -972,10 +989,7 @@ function renderHomeUsenExtraList() {
   shareThreadsButton.dataset.index = String(index);
 
   actionArea.appendChild(openButton);
-  actionArea.appendChild(shareXButton);
-  actionArea.appendChild(shareThreadsButton);
-
-  if (task.url) actionArea.appendChild(createUsenFavoriteButton(task));
+  actionArea.appendChild(createHomeExtraIconRow(shareXButton, shareThreadsButton, task.url ? createUsenFavoriteButton(task) : null));
   taskBody.appendChild(taskTitle);
   taskBody.appendChild(comment);
   taskBody.appendChild(actionArea);
