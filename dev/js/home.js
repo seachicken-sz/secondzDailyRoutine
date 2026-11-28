@@ -550,7 +550,6 @@ function createHomeExtraTaskDetail({ task, source, index, favorite = false }) {
     [openButton, shareXButton, shareThreadsButton].forEach(button => { button.dataset.favoriteUsen = "true"; });
     actionArea.appendChild(openButton);
     actionArea.appendChild(createUsenFavoriteButton(task));
-    body.appendChild(comment);
     body.appendChild(actionArea);
     details.append(summary, body);
     return details;
