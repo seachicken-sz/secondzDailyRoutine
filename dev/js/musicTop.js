@@ -478,10 +478,10 @@ function refreshHomeSupportCard() {
     return '<div style="margin-top:12px;text-align:left"><strong>🎵 ' + escapeHtml(name) + '</strong>' + groups.get(name).map(item => {
       const date = new Date(item.onairAt);
       const day = dateFormat.format(date) + " (" + weekdayFormat.format(date) + ")";
-      const heading = day !== lastDay ? '<div style="margin-top:8px;font-weight:bold">' + day + '</div>' : "";
+      const heading = day !== lastDay ? '<div style="margin-top:8px;margin-left:12px;font-weight:bold">' + day + '</div>' : "";
       lastDay = day;
       const url = /^https:\/\/radiko\.jp\//.test(item.radikoUrl || "") ? item.radikoUrl : "";
-      return heading + '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--color-border)"><div style="flex:1;min-width:0;font-size:.85em">' + escapeHtml(item.stationName) + (item.programName ? "（" + escapeHtml(item.programName) + "）" : "") + ' ' + timeFormat.format(date) + '頃〜</div>' + (url ? '<a class="secondary-button" style="flex:none;width:auto;padding:4px 10px;font-size:.8em" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(url) + '">radiko</a>' : "") + '</div>';
+      return heading + '<div style="display:flex;align-items:center;gap:8px;margin-left:24px;padding:6px 0;border-bottom:1px solid var(--color-border)"><div style="flex:1;min-width:0;font-size:.85em">' + escapeHtml(item.stationName) + (item.programName ? " " + escapeHtml(item.programName) : "") + ' ' + timeFormat.format(date) + '頃〜</div>' + (url ? '<a class="primary-button" style="flex:none;width:auto;padding:4px 10px;font-size:.8em;background:var(--color-brand);color:#fff;border-color:var(--color-brand)" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(url) + '">radiko</a>' : "") + '</div>';
     }).join("") + '</div>';
   }).join("") + '</section>' : "";
   if (area.dataset.rendered !== html) {
