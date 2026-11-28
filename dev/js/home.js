@@ -447,7 +447,7 @@ function createHomeExtraTaskDetail({ task, source, index, favorite = false }) {
   }
 
   const isDone =
-    source === "daily" &&
+    (source === "daily" || (favorite && source === "usen")) &&
     typeof isDailyTaskDone === "function" &&
     isDailyTaskDone(task);
 
@@ -521,8 +521,6 @@ function createHomeExtraTaskDetail({ task, source, index, favorite = false }) {
   if (favorite && source === "usen") {
     [openButton, shareXButton, shareThreadsButton].forEach(button => { button.dataset.favoriteUsen = "true"; });
     actionArea.appendChild(openButton);
-    actionArea.appendChild(shareXButton);
-    actionArea.appendChild(shareThreadsButton);
     actionArea.appendChild(createUsenFavoriteButton(task));
     body.appendChild(comment);
     body.appendChild(actionArea);
@@ -536,8 +534,10 @@ function createHomeExtraTaskDetail({ task, source, index, favorite = false }) {
   }
 
   actionArea.appendChild(openButton);
-  actionArea.appendChild(shareXButton);
-  actionArea.appendChild(shareThreadsButton);
+  if (!favorite) {
+    actionArea.appendChild(shareXButton);
+    actionArea.appendChild(shareThreadsButton);
+  }
 
   if (source === "daily") {
     const favoriteButton = document.createElement("button");
