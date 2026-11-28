@@ -467,7 +467,7 @@ function createHomeExtraTaskDetail({ task, source, index }) {
   actionArea.appendChild(shareThreadsButton);
 
   if (source === "daily") {
-    summary.style.paddingBottom = "6.5px";
+    details.classList.add("home-extra-task-has-last-run");
     const lastRun = createDailyLastRunLabel(task);
     lastRun.style.marginBottom = "6.5px";
     body.appendChild(lastRun);
