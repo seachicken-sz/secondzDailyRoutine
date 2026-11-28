@@ -457,3 +457,7 @@ h1 {
 
 #dailyTaskFavoriteButton { margin-left: auto; }
 #dailyTaskStep .daily-task-progress-row { gap: 6px; }
+
+.routine-usen-song-row { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.routine-usen-song-row > .request-song-button { flex: 1; min-width: 0; }
+#selectedRequestSongName .routine-usen-heart { vertical-align: middle; margin-left: 4px; }
