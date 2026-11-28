@@ -46,6 +46,10 @@ function selectRequestSong(song) {
 
   if (selectedRequestSongNameElement) {
     selectedRequestSongNameElement.textContent = song.name;
+    if (!dailyMode && usenModeSafeSongUrl(song)) {
+      selectedRequestSongNameElement.appendChild(createRoutineUsenHeart(song));
+      syncRoutineUsenHearts();
+    }
   }
 
   if (selectedRequestSongAreaElement) {
