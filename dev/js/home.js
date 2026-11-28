@@ -12,6 +12,9 @@ function bindHomeEvents() {
   // 開始ボタン
   // ==================================================
 
+  document.getElementById("routineStartChoice")?.addEventListener("change", (event) => {
+    startRoutineButtonElement.textContent = event.target.value === "restart" ? "最初から" : "続きから";
+  });
   addClickEvent(startRoutineButtonElement, async () => {
     // 全クリア後は、当日のカードを表示。未獲得ならFinish画面で獲得する。
     if (typeof getReward01Eligibility === "function" && getReward01Eligibility().eligible) {
@@ -32,7 +35,8 @@ function bindHomeEvents() {
     });
 
     // 通常／セレクトモードに応じた最初の画面へ進む
-    await startRoutineByCurrentMode();
+    const choice = document.getElementById("routineStartChoice");
+    await startRoutineByCurrentMode(choice && !choice.parentElement.classList.contains("hidden") ? choice.value : "auto");
   });
     // ==================================================
   // ホーム画面のお知らせボタン
