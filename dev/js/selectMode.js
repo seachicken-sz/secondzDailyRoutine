@@ -458,15 +458,22 @@ function updateStartRoutineButtonLabel() {
 
   const isAllClear = typeof getReward01Eligibility === "function" &&
     getReward01Eligibility().eligible;
+  const choice = document.getElementById("routineStartChoice");
+  const split = choice?.parentElement;
   if (isAllClear) {
+    split?.classList.add("hidden");
+    startRoutineButtonElement.classList.remove("routine-start-split");
     startRoutineButtonElement.textContent = "ALL CLEAR！";
     return;
   }
 
   const settings = getSelectModeSettings();
   const { resume } = getRoutineStartStatus(settings);
+  split?.classList.toggle("hidden", !resume);
+  startRoutineButtonElement.classList.toggle("routine-start-split", resume);
+  if (choice) choice.value = "resume";
   startRoutineButtonElement.textContent = resume
-    ? "もう少しやる？"
+    ? "続きから"
     : settings.enabled
       ? "選んだタスクで始める"
       : "開始する";
@@ -513,10 +520,12 @@ function resetRoutineProgressState() {
   clearFlowState();
 }
 
-async function startRoutineByCurrentMode() {
+async function startRoutineByCurrentMode(choice = "auto") {
   const settings = getSelectModeSettings();
 
-  const { remaining, resume, showSpotify } = getRoutineStartStatus(settings);
+  const status = getRoutineStartStatus(settings);
+  const { remaining, showSpotify } = status;
+  const resume = choice !== "restart" && status.resume;
 
   resetRoutineProgressState();
   state.routineLocalGroupCodes = readEnabledLocalGroupCodes();
