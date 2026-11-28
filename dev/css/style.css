@@ -231,6 +231,9 @@ body {
   flex-shrink: 0;
   margin-bottom: 14px;
 }
+#dailyTaskStep {
+  padding-top: 4px;
+}
 /*メインコンテンツ表示*/
 .step-screen {
   height: calc(100% - 60px);
