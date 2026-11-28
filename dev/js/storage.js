@@ -98,19 +98,28 @@ function getDailyLastRunKey(item) {
 function saveDailyLastRun(item, dayKey = getDailyTaskDayKey()) {
   try {
     const map = getDailyLastRunMap();
-    map[getDailyLastRunKey(item)] = dayKey;
+    map[getDailyLastRunKey(item)] = { dayKey, doneAt: new Date().toISOString() };
     localStorage.setItem("dailyLastRunMapV1", JSON.stringify(map));
   } catch (error) { console.error("最終実行日保存失敗", error); }
 }
 function getDailyLastRunLabel(item) {
-  const key = getDailyLastRunKey(item);
+  const stored = getDailyLastRunMap()[getDailyLastRunKey(item)];
   const doneMap = loadDailyTaskDoneMap();
-  const previous = Object.keys(doneMap).filter(day => doneMap[day]?.[getDailyTaskStorageKey(item)]).sort().pop();
-  const day = [getDailyLastRunMap()[key], previous].filter(Boolean).sort().pop();
-  if (!day || !/^\d{8}$/.test(day)) return "実行履歴なし";
+  const taskKey = getDailyTaskStorageKey(item);
+  const candidates = Object.keys(doneMap).filter(day => doneMap[day]?.[taskKey]).map(day => ({ dayKey: day, doneAt: doneMap[day][taskKey]?.doneAt }));
+  if (stored) candidates.push(typeof stored === "string" ? { dayKey: stored } : stored);
+  const last = candidates.filter(v => /^\d{8}$/.test(v.dayKey)).sort((a,b) => a.dayKey.localeCompare(b.dayKey) || String(a.doneAt || "").localeCompare(String(b.doneAt || ""))).pop();
+  if (!last) return "実行履歴なし";
+  const date = last.doneAt ? new Date(last.doneAt) : null;
+  const valid = date && !Number.isNaN(date.getTime());
+  const day = last.dayKey;
+  const pad = value => String(value).padStart(2, "0");
+  const fallback = new Date(Number(day.slice(0,4)), Number(day.slice(4,6))-1, Number(day.slice(6,8)));
+  const display = valid ? date : fallback;
   const toDate = value => Date.UTC(Number(value.slice(0,4)), Number(value.slice(4,6))-1, Number(value.slice(6,8)));
   const diff = Math.round((toDate(getDailyTaskDayKey()) - toDate(day)) / 86400000);
-  return "最終実行日：" + (diff === 0 ? "今日" : Number(day.slice(4,6)) + "/" + Number(day.slice(6,8)) + (diff === 1 ? "（昨日）" : diff > 1 ? "（" + diff + "日前）" : ""));
+  const relative = diff === 0 ? "今日" : diff === 1 ? "昨日" : diff + "日前";
+  return "最終実行日：" + pad(display.getMonth()+1) + "/" + pad(display.getDate()) + "(" + "日月火水木金土"[display.getDay()] + ") " + (valid ? pad(date.getHours()) + ":" + pad(date.getMinutes()) : "--:--") + " (" + relative + ")";
 }
 function createDailyLastRunLabel(item) {
   const label = document.createElement("div");
@@ -173,7 +182,9 @@ function cleanupDailyTaskDoneMap(keepDays = 7) {
           const entry = doneMap[key][id];
           if (entry?.source !== "mainFlow" && entry?.source !== "home") return;
           const historyKey = "daily:" + id;
-          if (!history[historyKey] || history[historyKey] < key) history[historyKey] = key;
+          const old = history[historyKey];
+          const oldDay = typeof old === "string" ? old : old?.dayKey;
+          if (!oldDay || oldDay < key || (oldDay === key && entry.doneAt && String(old?.doneAt || "") < entry.doneAt)) history[historyKey] = { dayKey: key, doneAt: entry.doneAt };
         });
         localStorage.setItem("dailyLastRunMapV1", JSON.stringify(history));
       } catch (error) { console.error(error); }
