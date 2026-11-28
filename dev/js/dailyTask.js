@@ -280,7 +280,10 @@ function updateDailyLastRunDisplay(item) {
   label.style.fontSize = "12px";
   label.style.fontWeight = "normal";
   if (existing) existing.remove();
-  dailyTaskNameElement.closest(".task-title").after(label);
+  const title = dailyTaskNameElement.closest(".task-title");
+  title.style.marginBottom = "7px";
+  label.style.marginBottom = "7px";
+  title.after(label);
 }
 
 function setDailyTaskStepHelpKey(item) {
