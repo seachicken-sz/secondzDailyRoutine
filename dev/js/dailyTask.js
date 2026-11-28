@@ -197,6 +197,17 @@ function renderCurrentDailyTask() {
     return;
   }
 
+  const favoriteButton = document.getElementById("dailyTaskFavoriteButton");
+  if (favoriteButton) {
+    updateFavoriteDailyButton(favoriteButton, item);
+    favoriteButton.onclick = () => {
+      if (toggleFavoriteDailyTask(item)) {
+        updateFavoriteDailyButton(favoriteButton, item);
+        renderHomeDailyExtraList(state.dailyGroups || []);
+      }
+    };
+  }
+
   // 現在グループ内のタスク一覧
   const items = getDailyGroupItems(group);
 
