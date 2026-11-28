@@ -245,6 +245,7 @@ function renderFavoriteDailyTasks(groups) {
   if (!list || !card) return;
   list.querySelectorAll(".daily-task-copy-preview").forEach(disposeHomeDailyRequestEditor);
   list.replaceChildren();
+  HOME_EXTRA_FAVORITE_USEN_TASKS = [];
   const tasks = new Map();
   (groups || []).forEach(group => getDailyGroupItems(group).forEach(task => tasks.set(getFavoriteDailyKey(task), task)));
   readFavoriteDailyKeys().forEach(key => {
@@ -255,10 +256,31 @@ function renderFavoriteDailyTasks(groups) {
     HOME_EXTRA_DAILY_TASKS.push(task);
     list.appendChild(createHomeExtraTaskDetail({ task, source: "daily", index, favorite: true }));
   });
+  const songs = state.requestSongs || [];
+  readUsenFavoriteKeys().forEach(key => {
+    const song = songs.find(s => usenModeSongId(s) === key);
+    if (!song || !usenModeSafeSongUrl(song)) return;
+    const task = buildHomeUsenTaskFromSelectedSong(song);
+    const index = HOME_EXTRA_FAVORITE_USEN_TASKS.length;
+    HOME_EXTRA_FAVORITE_USEN_TASKS.push(task);
+    list.appendChild(createHomeExtraTaskDetail({ task, source: "usen", index, favorite: true }));
+  });
   card.classList.toggle("hidden", !list.childElementCount);
 }
 let HOME_EXTRA_ONCE_TASKS = [];
 let HOME_EXTRA_USEN_TASKS = [];
+let HOME_EXTRA_FAVORITE_USEN_TASKS = [];
+function createUsenFavoriteButton(task) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "secondary-button compact-button";
+  const key = usenModeSongId(task.song);
+  const active = readUsenFavoriteKeys().includes(key);
+  button.textContent = active ? "お気に入り解除" : "お気に入り登録";
+  button.setAttribute("aria-pressed", String(active));
+  button.onclick = () => { if (toggleUsenFavoriteKey(key)) { renderHomeUsenExtraList(); renderHomeDailyExtraList(state.dailyGroups || []); } };
+  return button;
+}
 
 // USEN疑似タスクGroupの開閉状態
 // プルダウン変更で再描画しても、開いていたら開いたままにする
@@ -418,9 +440,9 @@ function createHomeExtraTaskDetail({ task, source, index, favorite = false }) {
   const details = document.createElement("details");
   details.className = "home-extra-task-detail";
 
-  const taskOpenKey = (favorite ? "favorite_" : "") + getHomeDailyExtraTaskOpenKey(task, source, index);
+  const taskOpenKey = favorite && source === "usen" ? "favorite_usen_" + usenModeSongId(task.song) : (favorite ? "favorite_" : "") + getHomeDailyExtraTaskOpenKey(task, source, index);
 
-  if (source === "daily") {
+  if (source === "daily" || favorite) {
     details.open = Boolean(HOME_DAILY_EXTRA_TASK_OPEN_MAP[taskOpenKey]);
   }
 
@@ -432,7 +454,7 @@ function createHomeExtraTaskDetail({ task, source, index, favorite = false }) {
   details.classList.toggle("is-daily-done", isDone);
 
   details.addEventListener("toggle", () => {
-    if (source !== "daily") {
+    if (source !== "daily" && !favorite) {
       return;
     }
 
@@ -496,6 +518,17 @@ function createHomeExtraTaskDetail({ task, source, index, favorite = false }) {
   shareThreadsButton.dataset.source = source;
   shareThreadsButton.dataset.index = String(index);
 
+  if (favorite && source === "usen") {
+    [openButton, shareXButton, shareThreadsButton].forEach(button => { button.dataset.favoriteUsen = "true"; });
+    actionArea.appendChild(openButton);
+    actionArea.appendChild(shareXButton);
+    actionArea.appendChild(shareThreadsButton);
+    actionArea.appendChild(createUsenFavoriteButton(task));
+    body.appendChild(comment);
+    body.appendChild(actionArea);
+    details.append(summary, body);
+    return details;
+  }
   const taskUrl = getHomeExtraTaskUrl(task, source);
 
   if (!taskUrl) {
@@ -797,8 +830,7 @@ function renderHomeDailyExtraList(groups) {
 // ホーム：USEN推し活リクエスト疑似タスク
 // ==================================================
 
-function buildHomeUsenTaskFromSelectedSong() {
-  const song = getHomeSelectedRequestSong();
+function buildHomeUsenTaskFromSelectedSong(song = getHomeSelectedRequestSong()) {
 
   if (!song || !song.name) {
     return null;
@@ -916,6 +948,7 @@ function renderHomeUsenExtraList() {
   actionArea.appendChild(shareXButton);
   actionArea.appendChild(shareThreadsButton);
 
+  if (task.url) actionArea.appendChild(createUsenFavoriteButton(task));
   taskBody.appendChild(taskTitle);
   taskBody.appendChild(comment);
   taskBody.appendChild(actionArea);
@@ -1017,7 +1050,7 @@ function bindHomeExtraListEvents(container) {
       return;
     }
 
-    const task = getHomeExtraTaskBySource(
+    const task = button.dataset.favoriteUsen === "true" ? HOME_EXTRA_FAVORITE_USEN_TASKS[Number(button.dataset.index)] : getHomeExtraTaskBySource(
       button.dataset.source,
       button.dataset.index
     );
