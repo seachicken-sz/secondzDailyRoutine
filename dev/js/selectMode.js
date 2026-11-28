@@ -461,8 +461,13 @@ function updateStartRoutineButtonLabel() {
   const choice = document.getElementById("routineStartChoice");
   const split = choice?.parentElement;
   if (isAllClear) {
-    split?.classList.add("hidden");
-    startRoutineButtonElement.classList.remove("routine-start-split");
+    split?.classList.remove("hidden");
+    startRoutineButtonElement.classList.add("routine-start-split");
+    if (choice) {
+      choice.options[1].value = "reward";
+      choice.options[1].textContent = "ALL CLEAR！";
+      choice.value = "reward";
+    }
     startRoutineButtonElement.textContent = "ALL CLEAR！";
     return;
   }
@@ -471,9 +476,13 @@ function updateStartRoutineButtonLabel() {
   const { resume } = getRoutineStartStatus(settings);
   split?.classList.toggle("hidden", !resume);
   startRoutineButtonElement.classList.toggle("routine-start-split", resume);
-  if (choice) choice.value = "resume";
+  if (choice) {
+    choice.options[1].value = "resume";
+    choice.options[1].textContent = "もう少しやる？";
+    choice.value = "resume";
+  }
   startRoutineButtonElement.textContent = resume
-    ? "続きから"
+    ? "もう少しやる？"
     : settings.enabled
       ? "選んだタスクで始める"
       : "開始する";
