@@ -13,11 +13,13 @@ function bindHomeEvents() {
   // ==================================================
 
   document.getElementById("routineStartChoice")?.addEventListener("change", (event) => {
-    startRoutineButtonElement.textContent = event.target.value === "restart" ? "最初から" : "続きから";
+    startRoutineButtonElement.textContent = event.target.value === "restart" ? "最初から" : event.target.value === "reward" ? "ALL CLEAR！" : "もう少しやる？";
   });
   addClickEvent(startRoutineButtonElement, async () => {
+    const choice = document.getElementById("routineStartChoice");
+    const startChoice = choice && !choice.parentElement.classList.contains("hidden") ? choice.value : "auto";
     // 全クリア後は、当日のカードを表示。未獲得ならFinish画面で獲得する。
-    if (typeof getReward01Eligibility === "function" && getReward01Eligibility().eligible) {
+    if (startChoice !== "restart" && typeof getReward01Eligibility === "function" && getReward01Eligibility().eligible) {
       const dayKey = getDailyTaskDayKey();
       const earned = loadReward01Cards().some((card) => card.dayKey === dayKey);
       if (earned) {
@@ -35,8 +37,7 @@ function bindHomeEvents() {
     });
 
     // 通常／セレクトモードに応じた最初の画面へ進む
-    const choice = document.getElementById("routineStartChoice");
-    await startRoutineByCurrentMode(choice && !choice.parentElement.classList.contains("hidden") ? choice.value : "auto");
+    await startRoutineByCurrentMode(startChoice);
   });
     // ==================================================
   // ホーム画面のお知らせボタン
