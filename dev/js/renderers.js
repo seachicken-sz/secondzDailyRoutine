@@ -85,6 +85,31 @@ function renderSpotifySongList(container, songs) {
   });
 }
 //USEN推し活リクエスト描画関数
+function createRoutineUsenHeart(song) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "usen-mode-favorite routine-usen-heart";
+  button.dataset.routineUsenFavorite = usenModeSongId(song);
+  button.dataset.songName = song.name;
+  button.onclick = () => {
+    if (toggleUsenFavoriteKey(usenModeSongId(song))) {
+      syncRoutineUsenHearts();
+      renderHomeUsenExtraList();
+      renderHomeDailyExtraList(state.dailyGroups || []);
+    }
+  };
+  return button;
+}
+function syncRoutineUsenHearts() {
+  const keys = readUsenFavoriteKeys();
+  document.querySelectorAll("[data-routine-usen-favorite]").forEach(button => {
+    const active = keys.includes(button.dataset.routineUsenFavorite);
+    button.classList.toggle("is-favorite", active);
+    button.setAttribute("aria-pressed", String(active));
+    button.setAttribute("aria-label", button.dataset.songName + "をお気に入り" + (active ? "解除" : "登録"));
+    button.innerHTML = '<i aria-hidden="true" class="bi bi-heart' + (active ? '-fill' : '') + '"></i>';
+  });
+}
 function renderRequestSongList(container, songs) {
   if (!container) {
     return;
@@ -98,8 +123,14 @@ function renderRequestSongList(container, songs) {
     button.addEventListener("click", () => {
       selectRequestSong(song);
     });
-    container.appendChild(button);
+    if (!isDailyRequestSongMode() && usenModeSafeSongUrl(song)) {
+      const row = document.createElement("div");
+      row.className = "routine-usen-song-row";
+      row.append(createRoutineUsenHeart(song), button);
+      container.appendChild(row);
+    } else container.appendChild(button);
   });
+  syncRoutineUsenHearts();
 }
 //期間限定タスク描画関数
 function renderOnceTaskCheckList(tasks) {
