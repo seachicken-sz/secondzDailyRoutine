@@ -458,6 +458,7 @@ h1 {
 #dailyTaskFavoriteButton { margin-left: auto; }
 #dailyTaskStep .daily-task-progress-row { gap: 6px; }
 
-.routine-usen-song-row { display: flex; align-items: center; gap: 4px; min-width: 0; }
-.routine-usen-song-row > .request-song-button { flex: 1; min-width: 0; }
+.routine-usen-song-row { position: relative; display: flex; align-items: center; min-width: 0; }
+.routine-usen-song-row > .routine-usen-heart { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); z-index: 1; }
+.routine-usen-song-row > .request-song-button { flex: 1; min-width: 0; padding-left: 54px; min-height: 48px; }
 #selectedRequestSongName .routine-usen-heart { vertical-align: middle; margin-left: 4px; }
