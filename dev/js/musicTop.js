@@ -473,7 +473,7 @@ function refreshHomeSupportCard() {
   const dateFormat = new Intl.DateTimeFormat("ja-JP", {timeZone:"Asia/Tokyo",month:"2-digit",day:"2-digit"});
   const weekdayFormat = new Intl.DateTimeFormat("ja-JP", {timeZone:"Asia/Tokyo",weekday:"short"});
   const timeFormat = new Intl.DateTimeFormat("ja-JP", {timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
-  const html = names.length ? '<section class="request-ranking-usen"><h3 class="request-ranking-usen-title">ラジオオンエア情報</h3>' + names.map(name => {
+  const html = names.length ? '<section class="request-ranking-usen"><h3 class="request-ranking-usen-title">ラジオオンエア情報</h3><p style="text-align:left;font-size:.85em;line-height:1.6;margin:8px 0 12px"><strong>「シェアラジコ」</strong>で番組をたくさんシェアしよう！<br>radikoを開いたら<strong>「シェア」</strong>ボタンから<strong>SNSにシェア！</strong><br>timeleszの曲を流して良かったと思ってもらえるように、感想やお礼も書くと◎</p>' + names.map(name => {
     let lastDay = "";
     return '<div style="margin-top:12px;text-align:left"><strong>🎵 ' + escapeHtml(name) + '</strong>' + groups.get(name).map(item => {
       const date = new Date(item.onairAt);
