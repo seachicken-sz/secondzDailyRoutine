@@ -456,6 +456,7 @@ h1 {
 
 
 #dailyTaskFavoriteButton { margin-left: auto; }
+#dailyTaskHelpButton { margin-left: 0; }
 #dailyTaskStep .daily-task-progress-row { gap: 6px; }
 
 .routine-usen-song-row { position: relative; display: flex; align-items: center; min-width: 0; }
