@@ -116,10 +116,7 @@ function getDailyLastRunLabel(item) {
   const pad = value => String(value).padStart(2, "0");
   const fallback = new Date(Number(day.slice(0,4)), Number(day.slice(4,6))-1, Number(day.slice(6,8)));
   const display = valid ? date : fallback;
-  const toDate = value => Date.UTC(Number(value.slice(0,4)), Number(value.slice(4,6))-1, Number(value.slice(6,8)));
-  const diff = Math.round((toDate(getDailyTaskDayKey()) - toDate(day)) / 86400000);
-  const relative = diff === 0 ? "今日" : diff === 1 ? "昨日" : diff + "日前";
-  return "最終実行日：" + pad(display.getMonth()+1) + "/" + pad(display.getDate()) + "(" + "日月火水木金土"[display.getDay()] + ") " + (valid ? pad(date.getHours()) + ":" + pad(date.getMinutes()) : "--:--") + " (" + relative + ")";
+  return "最終実行日：" + pad(display.getMonth()+1) + "/" + pad(display.getDate()) + "(" + "日月火水木金土"[display.getDay()] + ") " + (valid ? pad(date.getHours()) + ":" + pad(date.getMinutes()) : "--:--");
 }
 function createDailyLastRunLabel(item) {
   const label = document.createElement("div");
