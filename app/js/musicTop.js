@@ -44,7 +44,7 @@ async function loadRequestRanking() {
     renderUsenRankingInfo(usenRankingItems);
 
     // リクエスト曲だけを順位順で上位3件に絞り、メインランキングへ表示する。
-    const recentRequestItems = getRequestRankingItems(recentItems);
+    const recentRequestItems = getDefaultHomeRequestSong() ? [getDefaultHomeRequestSong()] : [];
     
     area.innerHTML = renderRequestRanking({
       recentRequestItems,
@@ -60,8 +60,9 @@ async function loadRequestRanking() {
     renderUsenRankingInfo([]);
 
     area.innerHTML =
-      '<p class="request-ranking-empty">人気リクエスト曲の読み込みに失敗しました。</p>';
+      '<p class="request-ranking-empty">USEN順位の読み込みに失敗しました。</p>';
   }
+  await loadHomeRadioOnair();
 }
 
 // Spotifyの月間リスナー数と、取得できている場合のみ前日比を表示する。
@@ -241,8 +242,8 @@ function renderRequestRanking({
     <div class="request-ranking-content" data-expanded="false">
       ${renderRequestRankingBlock(
         {
-          main: "USEN推し活リクエスト",
-          ruby: "usen oshireq",
+          main: "応援、届いてるかな？",
+          ruby: "our support",
         },
         recentRequestItems,
         usenRankingItems
@@ -289,6 +290,7 @@ function renderRequestRankingBlock(title, items, usenRankingItems) {
         >
           ランキング推移グラフを見る
         </a>
+        <div id="homeRadioOnairArea"></div>
       </div>
     </section>
   `;
@@ -296,11 +298,11 @@ function renderRequestRankingBlock(title, items, usenRankingItems) {
 
 // 折り畳み前に表示する現在の人気曲。
 function renderCurrentRequestSong(item) {
-  const title = item.title || item.songTitle || "タイトル不明";
+  const title = item.name || item.title || item.songTitle || "タイトル不明";
 
   return `
     <p class="request-ranking-current-song">
-      現在の人気曲は<strong>${escapeHtml(title)}</strong>！
+      今のおすすめは「<strong>${escapeHtml(title)}</strong>」！
     </p>
   `;
 }
@@ -430,4 +432,60 @@ function escapeHtml(value) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
+}
+
+let homeRadioOnairItems = [];
+let homeRadioOnairTimer = null;
+async function loadHomeRadioOnair() {
+  try {
+    const data = await loadJsonFile("../data/radioOnairJson.json", "radioOnairJson.json");
+    homeRadioOnairItems = Array.isArray(data) ? data : [];
+  } catch (error) {
+    console.warn("ラジオオンエア情報取得失敗", error);
+  }
+  refreshHomeSupportCard();
+  if (homeRadioOnairTimer === null) {
+    homeRadioOnairTimer = setInterval(refreshHomeSupportCard, 30000);
+    window.addEventListener("pageshow", refreshHomeSupportCard);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshHomeSupportCard();
+    });
+  }
+}
+function refreshHomeSupportCard() {
+  const song = getDefaultHomeRequestSong();
+  const main = document.querySelector(".request-ranking-main");
+  const mainHtml = song ? renderCurrentRequestSong(song) : '<p class="request-ranking-empty">データなし</p>';
+  if (main && main.innerHTML !== mainHtml) main.innerHTML = mainHtml;
+  const area = document.getElementById("homeRadioOnairArea");
+  if (!area) return;
+  const now = Date.now();
+  const items = homeRadioOnairItems.filter(item => {
+    const age = now - Date.parse(item.onairAt);
+    return item.songName && item.stationName && age >= 0 && age < 7 * 86400000;
+  }).sort((a,b) => Date.parse(b.onairAt) - Date.parse(a.onairAt));
+  const groups = new Map();
+  for (const item of items) {
+    if (!groups.has(item.songName)) groups.set(item.songName, []);
+    groups.get(item.songName).push(item);
+  }
+  const names = [...groups.keys()].sort((a,b) => Number(b === song?.name) - Number(a === song?.name));
+  const dateFormat = new Intl.DateTimeFormat("ja-JP", {timeZone:"Asia/Tokyo",month:"2-digit",day:"2-digit"});
+  const weekdayFormat = new Intl.DateTimeFormat("ja-JP", {timeZone:"Asia/Tokyo",weekday:"short"});
+  const timeFormat = new Intl.DateTimeFormat("ja-JP", {timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+  const html = names.length ? '<section class="request-ranking-usen"><h3 class="request-ranking-usen-title">ラジオオンエア情報</h3><p style="text-align:left;font-size:.85em;line-height:1.6;margin:8px 0 12px"><strong>「シェアラジコ」</strong>で番組をたくさんシェアしよう！<br>radikoを開いたら<strong>「シェア」</strong>ボタンから<strong>SNSにシェア！</strong><br>timeleszの曲を流して良かったと思ってもらえるように、感想やお礼も書くと◎</p>' + names.map(name => {
+    let lastDay = "";
+    return '<div style="margin-top:12px;text-align:left"><strong>🎵 ' + escapeHtml(name) + '</strong>' + groups.get(name).map(item => {
+      const date = new Date(item.onairAt);
+      const day = dateFormat.format(date) + " (" + weekdayFormat.format(date) + ")";
+      const heading = day !== lastDay ? '<div style="margin-top:8px;margin-left:12px;font-weight:bold">' + day + '</div>' : "";
+      lastDay = day;
+      const url = /^https:\/\/radiko\.jp\//.test(item.radikoUrl || "") ? item.radikoUrl : "";
+      return heading + '<div style="display:flex;align-items:center;gap:8px;margin-left:24px;padding:6px 0;border-bottom:1px solid var(--color-border)"><div style="flex:1;min-width:0;font-size:.85em">' + escapeHtml(item.stationName) + (item.programName ? " " + escapeHtml(item.programName) : "") + ' ' + timeFormat.format(date) + '頃〜</div>' + (url ? '<a class="primary-button" style="flex:none;width:auto;padding:4px 10px;font-size:.8em;background:var(--color-brand);color:#fff;border-color:var(--color-brand)" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(url) + '">radiko</a>' : "") + '</div>';
+    }).join("") + '</div>';
+  }).join("") + '</section>' : "";
+  if (area.dataset.rendered !== html) {
+    area.innerHTML = html;
+    area.dataset.rendered = html;
+  }
 }

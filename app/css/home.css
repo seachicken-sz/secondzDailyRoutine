@@ -841,6 +841,9 @@
   line-height: 1.45;
   cursor: pointer;
 }
+.home-extra-task-has-last-run[open] > .home-extra-task-summary {
+  padding-bottom: 6.5px;
+}
 .home-extra-task-body {
   padding: 0 12px 12px;
 }
@@ -1317,3 +1320,19 @@
 #home-top-share-btn-wrap #refreshAllButton { color: var(--color-brand); background: transparent; border: none; }
 #home-top-share-btn-wrap #refreshAllButton:disabled { opacity: .55; }
 #home-top-share-btn-wrap #refreshAllButton:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+/* 開始ボタン：右端だけネイティブ選択UI */
+.home-action-area { position: relative; }
+#startRoutineButton.routine-start-split { padding-right: 60px; }
+.routine-start-choice { overflow: hidden; position: absolute; right: 16px; top: 24px; bottom: 16px; width: 52px; display: flex; align-items: center; justify-content: center; color: var(--color-text-inverse); border-radius: 0 var(--radius-button) var(--radius-button) 0; }
+.routine-start-choice::before { content: ""; position: absolute; left: 0; top: 25%; bottom: 25%; border-left: 1px solid currentColor; opacity: .45; }
+.routine-start-choice span { font-size: 0; width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.routine-start-choice select { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; max-width: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; font-size: 16px; }
+.routine-start-choice.hidden { display: none; }
+
+#homeFavoriteDailyCard > .ruby-h { margin-bottom: 10px; }
+
+.home-extra-icon-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.home-extra-icon-row-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home-extra-task-actions .home-extra-icon-row .secondary-button { min-width: 0; min-height: 44px; padding: 8px; font-size: 19px; border-radius: var(--radius-button); box-sizing: border-box; }
+.home-extra-icon-row .home-extra-favorite-icon[aria-pressed="true"] { color: var(--color-brand); }

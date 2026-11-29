@@ -12,9 +12,14 @@ function bindHomeEvents() {
   // 開始ボタン
   // ==================================================
 
+  document.getElementById("routineStartChoice")?.addEventListener("change", (event) => {
+    startRoutineButtonElement.textContent = event.target.value === "restart" ? "最初から" : event.target.value === "reward" ? "ALL CLEAR！" : "もう少しやる？";
+  });
   addClickEvent(startRoutineButtonElement, async () => {
+    const choice = document.getElementById("routineStartChoice");
+    const startChoice = choice && !choice.parentElement.classList.contains("hidden") ? choice.value : "auto";
     // 全クリア後は、当日のカードを表示。未獲得ならFinish画面で獲得する。
-    if (typeof getReward01Eligibility === "function" && getReward01Eligibility().eligible) {
+    if (startChoice !== "restart" && typeof getReward01Eligibility === "function" && getReward01Eligibility().eligible) {
       const dayKey = getDailyTaskDayKey();
       const earned = loadReward01Cards().some((card) => card.dayKey === dayKey);
       if (earned) {
@@ -32,7 +37,7 @@ function bindHomeEvents() {
     });
 
     // 通常／セレクトモードに応じた最初の画面へ進む
-    await startRoutineByCurrentMode();
+    await startRoutineByCurrentMode(startChoice);
   });
     // ==================================================
   // ホーム画面のお知らせボタン
@@ -212,8 +217,114 @@ function bindHomeBackToTopButton() {
 // ==================================================
 
 let HOME_EXTRA_DAILY_TASKS = [];
+const FAVORITE_DAILY_KEY = "favoriteDailyTaskIds";
+function getFavoriteDailyKey(task) {
+  return (task._localTask === true || isEnabledLocalItem(task) ? "local:" : "daily:") + getDailyTaskStorageKey(task);
+}
+function readFavoriteDailyKeys() {
+  try { const keys = JSON.parse(localStorage.getItem(FAVORITE_DAILY_KEY) || "[]"); return Array.isArray(keys) ? keys : []; }
+  catch { return []; }
+}
+function updateFavoriteDailyButton(button, task) {
+  const active = readFavoriteDailyKeys().includes(getFavoriteDailyKey(task));
+  button.textContent = active ? "お気に入り解除" : "お気に入り登録";
+  button.setAttribute("aria-pressed", String(active));
+}
+function toggleFavoriteDailyTask(task) {
+  const key = getFavoriteDailyKey(task);
+  const keys = readFavoriteDailyKeys();
+  const active = keys.includes(key);
+  if (active && !confirm("お気に入りから解除しますか？")) return false;
+  try { localStorage.setItem(FAVORITE_DAILY_KEY, JSON.stringify(active ? keys.filter(k => k !== key) : [...keys, key])); }
+  catch { alert("お気に入りを保存できませんでした。"); return false; }
+  return true;
+}
+const OSHIREQ_MAP_FAVORITE_KEY = "oshireqMapFavorite";
+function isOshireqMapFavorite() { return localStorage.getItem(OSHIREQ_MAP_FAVORITE_KEY) === "true"; }
+function syncOshireqMapFavoriteButtons() {
+  document.querySelectorAll("[data-oshireq-map-favorite]").forEach(button => {
+    const active = isOshireqMapFavorite();
+    button.textContent = (button.dataset.oshireqMapFavorite === "full" ? "推しリクMAPを" : "") + (active ? "お気に入り解除" : "お気に入り登録");
+    button.setAttribute("aria-pressed", String(active));
+    button.onclick = toggleOshireqMapFavorite;
+  });
+}
+function toggleOshireqMapFavorite() {
+  const active = isOshireqMapFavorite();
+  if (active && !confirm("お気に入りから解除しますか？")) return;
+  try { localStorage.setItem(OSHIREQ_MAP_FAVORITE_KEY, String(!active)); }
+  catch { alert("お気に入りを保存できませんでした。"); return; }
+  renderHomeDailyExtraList(state.dailyGroups || []);
+  syncOshireqMapFavoriteButtons();
+}
+function renderFavoriteDailyTasks(groups) {
+  const list = document.getElementById("homeFavoriteDailyList");
+  const card = document.getElementById("homeFavoriteDailyCard");
+  if (!list || !card) return;
+  list.querySelectorAll(".daily-task-copy-preview").forEach(disposeHomeDailyRequestEditor);
+  list.replaceChildren();
+  HOME_EXTRA_FAVORITE_USEN_TASKS = [];
+  const tasks = new Map();
+  (groups || []).forEach(group => getDailyGroupItems(group).forEach(task => tasks.set(getFavoriteDailyKey(task), task)));
+  readFavoriteDailyKeys().forEach(key => {
+    const original = tasks.get(key);
+    if (!original) return;
+    const task = { ...original };
+    const index = HOME_EXTRA_DAILY_TASKS.length;
+    HOME_EXTRA_DAILY_TASKS.push(task);
+    list.appendChild(createHomeExtraTaskDetail({ task, source: "daily", index, favorite: true }));
+  });
+  const songs = state.requestSongs || [];
+  readUsenFavoriteKeys().forEach(key => {
+    const song = songs.find(s => usenModeSongId(s) === key);
+    if (!song || !usenModeSafeSongUrl(song)) return;
+    const task = buildHomeUsenTaskFromSelectedSong(song);
+    const index = HOME_EXTRA_FAVORITE_USEN_TASKS.length;
+    HOME_EXTRA_FAVORITE_USEN_TASKS.push(task);
+    list.appendChild(createHomeExtraTaskDetail({ task, source: "usen", index, favorite: true }));
+  });
+  if (isOshireqMapFavorite()) {
+    const details = document.createElement("details");
+    details.className = "home-extra-task-detail";
+    details.open = Boolean(HOME_DAILY_EXTRA_TASK_OPEN_MAP.favorite_oshireq_map);
+    details.addEventListener("toggle", () => { HOME_DAILY_EXTRA_TASK_OPEN_MAP.favorite_oshireq_map = details.open; });
+    details.innerHTML = '<summary class="home-extra-task-summary"><span class="home-extra-task-summary-label">推しリクMAP</span></summary><div class="home-extra-task-body"><div class="notice-box home-extra-task-comment">このMAPから「推せる店」を選んでリクエストを受け取り投票♪</div><div class="home-extra-task-actions"><button type="button" class="primary-button compact-button">推しリクMAPを開く</button><button type="button" class="secondary-button compact-button" data-oshireq-map-favorite="">お気に入り解除</button></div></div>';
+    details.querySelector(".primary-button").onclick = () => openExternalTaskUrl("https://map.usenspot.com/oshireq");
+    list.appendChild(details);
+  }
+  syncOshireqMapFavoriteButtons();
+  card.classList.toggle("hidden", !list.childElementCount);
+}
 let HOME_EXTRA_ONCE_TASKS = [];
 let HOME_EXTRA_USEN_TASKS = [];
+let HOME_EXTRA_FAVORITE_USEN_TASKS = [];
+function createHomeExtraIconRow(x, threads, favorite) {
+  const row = document.createElement("div");
+  row.className = "home-extra-icon-row";
+  const buttons = [[x, "twitter-x"], [threads, "threads"]];
+  if (favorite) buttons.push([favorite, favorite.getAttribute("aria-pressed") === "true" ? "heart-fill" : "heart"]);
+  else row.classList.add("home-extra-icon-row-two");
+  buttons.forEach(([button, icon]) => {
+    const label = button.textContent;
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    button.innerHTML = '<i class="bi bi-' + icon + '" aria-hidden="true"></i>';
+    if (button === favorite) button.classList.add("home-extra-favorite-icon");
+    row.appendChild(button);
+  });
+  return row;
+}
+function createUsenFavoriteButton(task) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "secondary-button compact-button";
+  const key = usenModeSongId(task.song);
+  const active = readUsenFavoriteKeys().includes(key);
+  button.textContent = active ? "お気に入り解除" : "お気に入り登録";
+  button.setAttribute("aria-pressed", String(active));
+  button.onclick = () => { if (toggleUsenFavoriteKey(key)) { renderHomeUsenExtraList(); renderHomeDailyExtraList(state.dailyGroups || []); } };
+  return button;
+}
 
 // USEN疑似タスクGroupの開閉状態
 // プルダウン変更で再描画しても、開いていたら開いたままにする
@@ -369,25 +480,25 @@ function getHomeDailyExtraTaskOpenKey(task, source, index) {
 // 通常Daily/期間限定用。USEN疑似タスクは1段表示にしたいため専用描画で作る。
 // タスク詳細DOMを作る
 // 通常Daily/期間限定用。USEN疑似タスクは1段表示にしたいため専用描画で作る。
-function createHomeExtraTaskDetail({ task, source, index }) {
+function createHomeExtraTaskDetail({ task, source, index, favorite = false }) {
   const details = document.createElement("details");
   details.className = "home-extra-task-detail";
 
-  const taskOpenKey = getHomeDailyExtraTaskOpenKey(task, source, index);
+  const taskOpenKey = favorite && source === "usen" ? "favorite_usen_" + usenModeSongId(task.song) : (favorite ? "favorite_" : "") + getHomeDailyExtraTaskOpenKey(task, source, index);
 
-  if (source === "daily") {
+  if (source === "daily" || favorite) {
     details.open = Boolean(HOME_DAILY_EXTRA_TASK_OPEN_MAP[taskOpenKey]);
   }
 
   const isDone =
-    source === "daily" &&
+    (source === "daily" || (favorite && source === "usen")) &&
     typeof isDailyTaskDone === "function" &&
     isDailyTaskDone(task);
 
   details.classList.toggle("is-daily-done", isDone);
 
   details.addEventListener("toggle", () => {
-    if (source !== "daily") {
+    if (source !== "daily" && !favorite) {
       return;
     }
 
@@ -451,6 +562,14 @@ function createHomeExtraTaskDetail({ task, source, index }) {
   shareThreadsButton.dataset.source = source;
   shareThreadsButton.dataset.index = String(index);
 
+  if (favorite && source === "usen") {
+    [openButton, shareXButton, shareThreadsButton].forEach(button => { button.dataset.favoriteUsen = "true"; });
+    actionArea.appendChild(openButton);
+    actionArea.appendChild(createUsenFavoriteButton(task));
+    body.appendChild(actionArea);
+    details.append(summary, body);
+    return details;
+  }
   const taskUrl = getHomeExtraTaskUrl(task, source);
 
   if (!taskUrl) {
@@ -458,9 +577,26 @@ function createHomeExtraTaskDetail({ task, source, index }) {
   }
 
   actionArea.appendChild(openButton);
-  actionArea.appendChild(shareXButton);
-  actionArea.appendChild(shareThreadsButton);
+  if (!favorite && source !== "daily") {
+    actionArea.appendChild(shareXButton);
+    actionArea.appendChild(shareThreadsButton);
+  }
 
+  if (source === "daily") {
+    const favoriteButton = document.createElement("button");
+    favoriteButton.type = "button";
+    favoriteButton.className = "secondary-button compact-button";
+    updateFavoriteDailyButton(favoriteButton, task);
+    favoriteButton.addEventListener("click", () => {
+      if (toggleFavoriteDailyTask(task)) renderHomeDailyExtraList(state.dailyGroups || []);
+    });
+    if (favorite) actionArea.appendChild(favoriteButton);
+    else actionArea.appendChild(createHomeExtraIconRow(shareXButton, shareThreadsButton, favoriteButton));
+    details.classList.add("home-extra-task-has-last-run");
+    const lastRun = createDailyLastRunLabel(task);
+    lastRun.style.marginBottom = "6.5px";
+    body.appendChild(lastRun);
+  }
   body.appendChild(comment);
 
   if (copyPreview) {
@@ -656,6 +792,7 @@ function renderHomeDailyExtraList(groups) {
   homeDailyExtraListElement.innerHTML = "";
 
   if (!Array.isArray(groups) || groups.length === 0) {
+    renderFavoriteDailyTasks([]);
     const hasUsenTasks = HOME_EXTRA_USEN_TASKS.length > 0;
     toggleHomeExtraSection(homeDailyExtraCardElement, hasUsenTasks);
     appendHomeDailyShareImageButton();
@@ -722,6 +859,7 @@ function renderHomeDailyExtraList(groups) {
     homeDailyExtraListElement.appendChild(groupDetails);
   });
 
+  renderFavoriteDailyTasks(groups);
   appendHomeDailyShareImageButton();
 
   const hasDailyTasks = HOME_EXTRA_DAILY_TASKS.length > 0;
@@ -736,8 +874,7 @@ function renderHomeDailyExtraList(groups) {
 // ホーム：USEN推し活リクエスト疑似タスク
 // ==================================================
 
-function buildHomeUsenTaskFromSelectedSong() {
-  const song = getHomeSelectedRequestSong();
+function buildHomeUsenTaskFromSelectedSong(song = getHomeSelectedRequestSong()) {
 
   if (!song || !song.name) {
     return null;
@@ -852,9 +989,7 @@ function renderHomeUsenExtraList() {
   shareThreadsButton.dataset.index = String(index);
 
   actionArea.appendChild(openButton);
-  actionArea.appendChild(shareXButton);
-  actionArea.appendChild(shareThreadsButton);
-
+  actionArea.appendChild(createHomeExtraIconRow(shareXButton, shareThreadsButton, task.url ? createUsenFavoriteButton(task) : null));
   taskBody.appendChild(taskTitle);
   taskBody.appendChild(comment);
   taskBody.appendChild(actionArea);
@@ -940,6 +1075,7 @@ function getExecutableHomeOnceMoreTasks(tasks) {
 function bindHomeExtraTaskEvents() {
   bindHomeExtraListEvents(homeUsenExtraListElement);
   bindHomeExtraListEvents(homeDailyExtraListElement);
+  bindHomeExtraListEvents(document.getElementById("homeFavoriteDailyList"));
   bindHomeExtraListEvents(homeOnceMoreListElement);
 }
 
@@ -955,7 +1091,7 @@ function bindHomeExtraListEvents(container) {
       return;
     }
 
-    const task = getHomeExtraTaskBySource(
+    const task = button.dataset.favoriteUsen === "true" ? HOME_EXTRA_FAVORITE_USEN_TASKS[Number(button.dataset.index)] : getHomeExtraTaskBySource(
       button.dataset.source,
       button.dataset.index
     );
@@ -1220,6 +1356,7 @@ async function refreshHomeRequestSongDay() {
       homeRequestSongDayKey === getDailyTaskDayKey()) return;
   homeRequestSongRefreshPending = true;
   try {
+    state.requestSongs = await loadRequestSongs();
     await initializeHomeRequestSongSelect();
   } catch (error) {
     console.warn("おかわりDailyの選曲更新失敗", error);
@@ -1282,7 +1419,7 @@ function bindHomeRequestSongSelectEvents() {
     renderHomeDailyExtraList(state.dailyGroups || []);
   });
 
-  setInterval(refreshHomeRequestSongDay, 1000);
+  setInterval(refreshHomeRequestSongDay, 30000);
   window.addEventListener("pageshow", refreshHomeRequestSongDay);
   window.addEventListener("focus", refreshHomeRequestSongDay);
   document.addEventListener("visibilitychange", () => {
@@ -1324,7 +1461,7 @@ function refreshHomeDailyTaskCopyTexts(settingKey, exceptTask = null) {
   HOME_EXTRA_DAILY_TASKS.forEach((task, index) => {
     if (task === exceptTask || getRadioRequestTextSettingKey(task) !== settingKey) return;
 
-    const openButton = homeDailyExtraListElement.querySelector(
+    const openButton = homeStepElement.querySelector(
       `[data-home-extra-action="open"][data-source="daily"][data-index="${index}"]`
     );
     const actions = openButton?.closest(".home-extra-task-actions");

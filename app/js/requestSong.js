@@ -149,6 +149,8 @@ async function showRequestSongStep() {
 
     updateOtherRequestSongsAccordion();
     applyRequestSongStepMode();
+    document.getElementById("requestSongMapFavoriteButton")?.classList.toggle("hidden", dailyMode);
+    syncOshireqMapFavoriteButtons();
     if (routineSetting === "recommended" && recommendedRequestSongs.length) {
       selectRequestSong(recommendedRequestSongs[0]);
     }

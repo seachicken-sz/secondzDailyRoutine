@@ -397,12 +397,8 @@ function getCheckedPostItemsForShareImage() {
   const items = [];
 
   // postItemsが配列でない場合は空配列
-  if (!Array.isArray(state.postItems)) {
-    return items;
-  }
-
   // 投稿項目を1件ずつ確認する
-  state.postItems.forEach((item) => {
+  (Array.isArray(state.postItems) ? state.postItems : []).forEach((item) => {
     // itemがない、または未チェックなら対象外
     if (!item || item.checked !== true) {
       return;
@@ -413,7 +409,8 @@ function getCheckedPostItemsForShareImage() {
     if (
       item.id === "app-share" ||
       item.id === "usen-request" ||
-      item.id === "spotify-bgm"
+      item.id === "spotify-bgm" ||
+      String(item.id || "").startsWith("daily-")
     ) {
       return;
     }
@@ -431,6 +428,21 @@ function getCheckedPostItemsForShareImage() {
     if (name) {
       items.push(name);
     }
+  });
+
+  // デイリーは投稿文のチェック状態ではなく、18時切替の当日実行済みデータを参照する。
+  const doneToday = loadDailyTaskDoneMap()[getDailyTaskDayKey()] || {};
+  const seen = new Set();
+  const groups = [...(state.dailyGroups || []), ...(state.localDailyGroups || [])];
+  groups.forEach((group) => {
+    getDailyGroupItems(group).forEach((task) => {
+      const key = getDailyTaskStorageKey(task);
+      if (!key || seen.has(key) || !doneToday[key]) return;
+      const name = task.imageText || getShareImageTaskName(task);
+      if (!name) return;
+      seen.add(key);
+      items.push(name);
+    });
   });
 
   return items;
