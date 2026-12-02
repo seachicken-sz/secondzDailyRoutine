@@ -7,10 +7,9 @@
         "id": "daily_mon",
         "name": "エムオン！",
         "short-name": "エムオン！",
-        "url": "https://www.m-on.jp/request/?art_name=timelesz&action_request_list=true",
-        "request-type": "music",
-        "comment": "「楽曲の検索結果」にリクエスト楽曲があればそれをタップ！\n\nない場合：\n①下にスクロールして「候補が見つからない場合」を探す\n②アーティスト名にtimeleszと入力、曲名に貼り付けて送信",
-        "input-flag": true
+        "url": "https://www.m-on.jp/request/?action_request_search=True&artist_id=19237",
+        "comment": "「リクエスト」から楽曲名をタップ！",
+        "input-flag": false
       },
       {
         "id": "daily_zennocountdownjapan",
@@ -140,6 +139,26 @@
         "request-type": "music",
         "request-input": "曲名",
         "comment": "①「アーティスト名」に「timelesz」と入力\n②「曲名」にコピーされた曲名を貼り付け\n③リスナーと語り合いたい議題を入力して送信！\n(みなさんはどうですか？と聞けるような話がおすすめ)",
+        "input-flag": true
+      },
+      {
+        "id": "daily_mon_because",
+        "name": "エムオン！リクエスト追加:Anthem",
+        "short-name": "エムオン！Anthem追加希望",
+        "url": "https://www.m-on.jp/request/?action_request_search=True&artist_id=19237",
+        "request-type": "anthem",
+        "request-input": "曲名",
+        "comment": "①下にスクロール\n②「候補が見つからない場合」のアーティスト名にtimelesz、曲名にペースト！",
+        "input-flag": true
+      },
+      {
+        "id": "daily_mon_because",
+        "name": "エムオン！リクエスト追加:because",
+        "short-name": "エムオン！because追加希望",
+        "url": "https://www.m-on.jp/request/?action_request_search=True&artist_id=19237",
+        "request-type": "because",
+        "request-input": "曲名",
+        "comment": "①下にスクロール\n②「候補が見つからない場合」のアーティスト名にtimelesz、曲名にペースト！",
         "input-flag": true
       }
     ]
