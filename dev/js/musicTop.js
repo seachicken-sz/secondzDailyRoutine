@@ -50,7 +50,7 @@ async function loadRequestRanking() {
       recentRequestItems,
       usenRankingItems,
     });
-    // innerHTML反映後に「もっと見る」ボタンのイベントを設定する。
+    // innerHTML反映後に「応援の成果を見る」ボタンのイベントを設定する。
     setupRequestRankingToggle();
   } catch (error) {
     console.error("request ranking load error", error);
@@ -255,7 +255,7 @@ function renderRequestRanking({
         class="request-ranking-toggle"
         aria-expanded="false"
       >
-        もっと見る
+        応援の成果を見る
       </button>
     </div>
   `;
@@ -304,6 +304,7 @@ function renderCurrentRequestSong(item) {
     <p class="request-ranking-current-song">
       今のおすすめは「<strong>${escapeHtml(title)}</strong>」！
     </p>
+    <p>USEN推し活ランキングやラジオオンエア情報をチェック！</p>
   `;
 }
 
@@ -399,7 +400,7 @@ function renderRequestRankingItem(item) {
   `;
 }
 
-// 「もっと見る」ボタンでUSEN順位とグラフリンクを開閉する。
+// 「応援の成果を見る」ボタンでUSEN順位とグラフリンクを開閉する。
 function setupRequestRankingToggle() {
   const content = document.querySelector(".request-ranking-content");
   const button = document.getElementById("requestRankingToggleButton");
@@ -420,7 +421,7 @@ function setupRequestRankingToggle() {
 
     content.dataset.expanded = String(nextExpanded);
     button.setAttribute("aria-expanded", String(nextExpanded));
-    button.textContent = nextExpanded ? "閉じる" : "もっと見る";
+    button.textContent = nextExpanded ? "閉じる" : "応援の成果を見る";
   });
 }
 
