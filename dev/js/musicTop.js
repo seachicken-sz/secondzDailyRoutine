@@ -252,7 +252,7 @@ function renderRequestRanking({
       <button
         type="button"
         id="requestRankingToggleButton"
-        class="request-ranking-toggle"
+        class="primary-button"
         aria-expanded="false"
       >
         応援の成果を見る
@@ -302,9 +302,9 @@ function renderCurrentRequestSong(item) {
 
   return `
     <p class="request-ranking-current-song">
-      今のおすすめは「<strong>${escapeHtml(title)}</strong>」！
+      今のおすすめは「<strong>${escapeHtml(title)}</strong>」！<br>
+      USEN推し活ランキングやラジオオンエア情報をチェック！
     </p>
-    <p>USEN推し活ランキングやラジオオンエア情報をチェック！</p>
   `;
 }
 
