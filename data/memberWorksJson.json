@@ -300,22 +300,30 @@
     "weekday": 5,
     "time": "21:58",
     "platformUrl": "https://tver.jp/series/srq085btpl",
-    "episodeId": "ep8pb663ur",
+    "episodeId": "eptkboebca",
     "episodeIds": [
-      "ep8pb663ur"
+      "eptkboebca",
+      "epjkeq52qg"
     ],
     "episodes": [
       {
-        "id": "ep8pb663ur",
-        "title": "timelesz100＆韓国ロケ先出しSP",
-        "url": "https://tver.jp/episodes/ep8pb663ur",
-        "broadcastDate": "2026/11/13"
+        "id": "eptkboebca",
+        "title": "高嶋ちさ子と行く、超タイパ韓国弾丸旅（前編）",
+        "url": "https://tver.jp/episodes/eptkboebca",
+        "broadcastDate": "2026/12/04"
+      },
+      {
+        "id": "epjkeq52qg",
+        "title": "高嶋ちさ子と行く、超タイパ韓国弾丸旅（後編）",
+        "url": "https://tver.jp/episodes/epjkeq52qg",
+        "broadcastDate": "2026/12/04"
       }
     ],
     "episodeTitles": [
-      "timelesz100＆韓国ロケ先出しSP"
+      "高嶋ちさ子と行く、超タイパ韓国弾丸旅（前編）",
+      "高嶋ちさ子と行く、超タイパ韓国弾丸旅（後編）"
     ],
-    "episodeTitle": "timelesz100＆韓国ロケ先出しSP"
+    "episodeTitle": "高嶋ちさ子と行く、超タイパ韓国弾丸旅（前編）"
   },
   {
     "title": "timeleszファミリア",
@@ -594,6 +602,31 @@
     "episodeTitle": "6話 オレがサエさんを守る！"
   },
   {
+    "title": "くりぃむトーク！超体験！？グランプリ",
+    "workType": "tv",
+    "members": [
+      "hashimoto"
+    ],
+    "weekday": 4,
+    "platformUrl": "https://tver.jp/series/sr2170es5c",
+    "episodeId": "epjru86ntv",
+    "episodeIds": [
+      "epjru86ntv"
+    ],
+    "episodes": [
+      {
+        "id": "epjru86ntv",
+        "title": "くりぃむトーク！超体験！？グランプリ",
+        "url": "https://tver.jp/episodes/epjru86ntv",
+        "broadcastDate": "2026/12/03"
+      }
+    ],
+    "episodeTitles": [
+      "くりぃむトーク！超体験！？グランプリ"
+    ],
+    "episodeTitle": "くりぃむトーク！超体験！？グランプリ"
+  },
+  {
     "title": "有吉ゼミ",
     "workType": "tv",
     "members": [
@@ -619,28 +652,51 @@
     "episodeTitle": "有吉ゼミ"
   },
   {
-    "title": "ちゃちゃ入れマンデー",
+    "title": "新空港占拠",
     "workType": "tv",
     "members": [
-      "hashimoto"
+      "fuma"
     ],
-    "weekday": 2,
-    "platformUrl": "https://tver.jp/series/src607cnjb",
-    "episodeId": "ep4fg5mlr5",
+    "weekday": 0,
+    "platformUrl": "https://tver.jp/series/srxmr1z44t",
+    "episodeId": "ep7vhudt0b",
     "episodeIds": [
-      "ep4fg5mlr5"
+      "ep7vhudt0b"
     ],
     "episodes": [
       {
-        "id": "ep4fg5mlr5",
-        "title": "ちゃちゃ入れマンデー",
-        "url": "https://tver.jp/episodes/ep4fg5mlr5",
-        "broadcastDate": "2026/12/01"
+        "id": "ep7vhudt0b",
+        "title": "新空港占拠",
+        "url": "https://tver.jp/episodes/ep7vhudt0b",
+        "broadcastDate": "2027/01/10"
       }
     ],
     "episodeTitles": [
-      "ちゃちゃ入れマンデー"
+      "新空港占拠"
     ],
-    "episodeTitle": "ちゃちゃ入れマンデー"
+    "episodeTitle": "新空港占拠"
+  },
+  {
+    "title": "ゼイチョー ～「払えない」にはワケがある～",
+    "workType": "tv",
+    "members": [
+      "fuma"
+    ],
+    "platformUrl": "https://tver.jp/series/sro7zt2f46",
+    "episodeId": "epuge339dj",
+    "episodeIds": [
+      "epuge339dj"
+    ],
+    "episodes": [
+      {
+        "id": "epuge339dj",
+        "title": "ゼイチョー ～「払えない」にはワケがある～",
+        "url": "https://tver.jp/episodes/epuge339dj"
+      }
+    ],
+    "episodeTitles": [
+      "ゼイチョー ～「払えない」にはワケがある～"
+    ],
+    "episodeTitle": "ゼイチョー ～「払えない」にはワケがある～"
   }
 ]
