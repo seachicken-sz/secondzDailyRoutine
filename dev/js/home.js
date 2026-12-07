@@ -15,9 +15,17 @@ function bindHomeEvents() {
   document.getElementById("routineStartChoice")?.addEventListener("change", (event) => {
     refreshRoutineModeChoice();
   });
+  addClickEvent(document.getElementById("routineSelectSettingsLink"), () => {
+    openSettingModal();
+    showSettingModalPage("select");
+  });
   addClickEvent(startRoutineButtonElement, async () => {
     const choice = document.getElementById("routineStartChoice");
     const startChoice = choice && !choice.parentElement.classList.contains("hidden") ? choice.value : "auto";
+    if (!getRoutineModeAvailability(startChoice).enabled) {
+      refreshRoutineModeChoice();
+      return;
+    }
     // 全クリア後は、当日のカードを表示。未獲得ならFinish画面で獲得する。
     if (startChoice === "reward" && typeof getReward01Eligibility === "function" && getReward01Eligibility().eligible) {
       const dayKey = getDailyTaskDayKey();

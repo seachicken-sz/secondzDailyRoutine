@@ -443,10 +443,10 @@ function updateStartRoutineButtonLabel() {
   const allClear = typeof getReward01Eligibility === "function" && getReward01Eligibility().eligible;
   const options = done ? [["restart","最初から"],["resume","もう少しやる？"]] : [["auto","開始する"]];
   if (allClear) options.push(["reward","ALL CLEAR！"]);
-  if (settings.enabled && hasRunnableSelectModeSelection(settings)) options.push(["select","セレクトモードで始める"]);
-  options.push(["easyRequest","簡単ラジリクだけで始める"],["broadcastRequest","放送ごとにラジリク"]);
+  options.push(["select","セレクトモードで始める"]);
+  options.push(["easyRequest","簡単ラジリクだけで始める"],["broadcastRequest","放送に合わせてリクエスト"]);
   choice.replaceChildren(...options.map(([value,label]) => new Option(label,value)));
-  const preferred = allClear ? "reward" : settings.enabled && options.some(x => x[0] === "select") ? "select" : done ? "resume" : "auto";
+  const preferred = allClear ? "reward" : settings.enabled && hasRunnableSelectModeSelection(settings) ? "select" : done ? "resume" : "auto";
   choice.value = options.some(x => x[0] === previous) && choice.dataset.initialized === "true" ? previous : preferred;
   choice.dataset.initialized = "true";
   choice.parentElement.classList.remove("hidden");
@@ -454,15 +454,38 @@ function updateStartRoutineButtonLabel() {
   refreshRoutineModeChoice();
 }
 
+function getRoutineModeAvailability(mode) {
+  if (mode === "select") {
+    const settings = getSelectModeSettings();
+    return { enabled: settings.enabled && hasRunnableSelectModeSelection(settings), count: null };
+  }
+  if (mode === "resume") {
+    const count = getRemainingRoutineStatus().remainingTaskKeys.length;
+    return { enabled: count > 0, count };
+  }
+  if (["easyRequest", "broadcastRequest"].includes(mode)) {
+    const count = getSpecialRoutineItems(mode).length;
+    return { enabled: count > 0, count: Math.min(5, count) };
+  }
+  return { enabled: true, count: null };
+}
+
 function refreshRoutineModeChoice() {
   const choice = document.getElementById("routineStartChoice");
-  if (!choice) return;
-  startRoutineButtonElement.textContent = choice.selectedOptions[0]?.textContent || "開始する";
+  if (!choice || !startRoutineButtonElement) return;
+  const mode = choice.value;
+  const availability = getRoutineModeAvailability(mode);
+  const label = choice.selectedOptions[0]?.textContent || "開始する";
+  startRoutineButtonElement.textContent = label;
+  startRoutineButtonElement.disabled = !availability.enabled;
+  startRoutineButtonElement.parentElement?.classList.toggle("is-start-disabled", !availability.enabled);
+  startRoutineButtonElement.classList.toggle("routine-start-long", label.length >= 12);
   const info = document.getElementById("routineModeInfo");
-  if (!info) return;
-  const special = ["easyRequest","broadcastRequest"].includes(choice.value);
-  info.style.visibility = special ? "visible" : "hidden";
-  info.textContent = special ? (choice.value === "easyRequest" ? "今日の残り：" : "現在リクエスト可能：") + getSpecialRoutineItems(choice.value).length + "件" : "";
+  const count = document.getElementById("routineModeCount");
+  const link = document.getElementById("routineSelectSettingsLink");
+  if (count) count.textContent = availability.count === null ? "" : "残りタスク：" + availability.count + "件";
+  link?.classList.toggle("hidden", mode !== "select");
+  if (info) info.style.visibility = mode === "select" || availability.count !== null ? "visible" : "hidden";
 }
 
 function getTaskLastExecution(item) {
@@ -564,6 +587,7 @@ function resetRoutineProgressState() {
 }
 
 async function startRoutineByCurrentMode(choice = "auto") {
+  if (!getRoutineModeAvailability(choice).enabled) return;
   const settings = getSelectModeSettings();
   resetRoutineProgressState();
   state.routineLocalGroupCodes = readEnabledLocalGroupCodes();
@@ -617,7 +641,7 @@ function getExecutionDailyGroups() {
     const daily = groups.flatMap(g=>g.items || []);
     const local = state.routineMode === "broadcastRequest" ? getEnabledLocalDailyGroups(state.routineLocalGroupCodes).flatMap(g=>(g.items || []).map(item=>({...item,_localTask:true,_localGroupName:g.listName}))) : [];
     const items = [...daily,...local].filter(item=>keys.has(getDailyLastRunKey(item)));
-    return items.length ? [{listName: state.routineMode === "easyRequest" ? "簡単ラジリク" : "放送ごとにラジリク",lastFlag:true,items}] : [];
+    return items.length ? [{listName: state.routineMode === "easyRequest" ? "簡単ラジリク" : "放送に合わせてリクエスト",lastFlag:true,items}] : [];
   }
   // 通常モードの残りルーチンは、開始時に確定した未実行タスクだけを元のグループ順で回る
   if (!isSelectRoutine()) {
