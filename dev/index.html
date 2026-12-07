@@ -44,6 +44,7 @@
   <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./tver/tverMode.css") + '">');</script>
   <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./dreampass/dreamPassMode.css") + '">');</script>
   <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./usen/usenMode.css") + '">');</script>
+  <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./radio/radioMode.css") + '">');</script>
   
   <script>
     // 初期Loadingにも保存済みテーマを使う。テーマ本体の初期化は theme.js が行う。
@@ -272,6 +273,7 @@
             <i class="bi bi-ticket-perforated" aria-hidden="true"></i><span>ドリパスチェック</span>
           </button>
           <button type="button" class="home-check-mode-link" data-home-mode="usen"><i class="bi bi-music-note-list" aria-hidden="true"></i><span>USENチェック</span></button>
+          <button type="button" class="home-check-mode-link" data-home-mode="radio"><i class="bi bi-broadcast" aria-hidden="true"></i><span>ラジオ</span></button>
         </div>
     
         <section class="home-color-change-area">
@@ -564,6 +566,7 @@
             <i class="bi bi-ticket-perforated" aria-hidden="true"></i><span>ドリパス</span>
           </button>
           <button data-home-mode="usen" type="button" class="home-mode-button" aria-label="USENチェックモードを表示" aria-pressed="false" title="USEN"><i class="bi bi-music-note-list" aria-hidden="true"></i><span>USEN</span></button>
+          <button data-home-mode="radio" type="button" class="home-mode-button" aria-label="ラジオオンエアを表示" aria-pressed="false"><i class="bi bi-broadcast" aria-hidden="true"></i><span>ラジオ</span></button>
         </div>
         <div class="tver-mode-header-meta">
           <label class="tver-mode-default-setting" for="tverModeDefaultCheckbox">
@@ -603,6 +606,7 @@
             <i class="bi bi-ticket-perforated" aria-hidden="true"></i><span>ドリパス</span>
           </button>
           <button data-home-mode="usen" type="button" class="home-mode-button" aria-label="USENチェックモードを表示" aria-pressed="false" title="USEN"><i class="bi bi-music-note-list" aria-hidden="true"></i><span>USEN</span></button>
+          <button data-home-mode="radio" type="button" class="home-mode-button" aria-label="ラジオオンエアを表示" aria-pressed="false"><i class="bi bi-broadcast" aria-hidden="true"></i><span>ラジオ</span></button>
         </div>
         <label class="dream-pass-default-setting" for="dreamPassModeDefaultCheckbox">
           <input id="dreamPassModeDefaultCheckbox" type="checkbox">
@@ -624,6 +628,7 @@
           <button data-home-mode="tver" type="button" class="home-mode-button"><i class="bi bi-tv" aria-hidden="true"></i><span>TVer</span></button>
           <button data-home-mode="dreampass" type="button" class="home-mode-button"><i class="bi bi-ticket-perforated" aria-hidden="true"></i><span>ドリパス</span></button>
           <button data-home-mode="usen" type="button" class="home-mode-button"><i class="bi bi-music-note-list" aria-hidden="true"></i><span>USEN</span></button>
+          <button data-home-mode="radio" type="button" class="home-mode-button" aria-label="ラジオオンエアを表示" aria-pressed="false"><i class="bi bi-broadcast" aria-hidden="true"></i><span>ラジオ</span></button>
         </div>
         <label class="usen-mode-default-setting" for="usenModeDefaultCheckbox"><input id="usenModeDefaultCheckbox" type="checkbox"><span>起動時にこの画面を表示する</span></label>
       </header>
@@ -668,6 +673,31 @@
         <div id="usenChartLegend" class="usen-mode-chart-legend"></div>
         <a class="primary-button usen-mode-details-link" href="../usen_ranking/">詳しく見る</a>
       </section>
+    </div>
+
+
+    <!-- ラジオオンエアモード -->
+    <div id="radioModeContent" class="hidden">
+      <header class="radio-mode-header">
+        <h2>ラジオオンエア実績</h2>
+        <div class="home-mode-switcher check-mode-tab-nav" role="group" aria-label="表示モード切り替え">
+          <button data-home-mode="home" type="button" class="home-mode-button"><i class="bi bi-house" aria-hidden="true"></i><span>HOME</span></button>
+          <button data-home-mode="tver" type="button" class="home-mode-button"><i class="bi bi-tv" aria-hidden="true"></i><span>TVer</span></button>
+          <button data-home-mode="dreampass" type="button" class="home-mode-button"><i class="bi bi-ticket-perforated" aria-hidden="true"></i><span>ドリパス</span></button>
+          <button data-home-mode="usen" type="button" class="home-mode-button"><i class="bi bi-music-note-list" aria-hidden="true"></i><span>USEN</span></button>
+          <button data-home-mode="radio" type="button" class="home-mode-button" aria-label="ラジオオンエアを表示" aria-pressed="false"><i class="bi bi-broadcast" aria-hidden="true"></i><span>ラジオ</span></button>
+        </div>
+        <div class="tver-mode-header-meta">
+          <label class="tver-mode-default-setting" for="radioModeDefaultCheckbox"><input id="radioModeDefaultCheckbox" type="checkbox"><span>起動時にこの画面を表示する</span></label>
+        </div>
+      </header>
+      <p class="radio-mode-note">確認できたオンエア実績を掲載しています。すべての放送を網羅するものではありません。</p>
+      <div class="check-mode-controls radio-mode-controls">
+        <label class="check-mode-sort-label">楽曲<select id="radioModeSongFilter" class="check-mode-sort-select"><option value="">すべての曲</option></select></label>
+        <label class="check-mode-sort-label">並び順<select id="radioModeSortOrder" class="check-mode-sort-select"><option value="newest">新しい順</option><option value="oldest">古い順</option></select></label>
+      </div>
+      <p id="radioModeCount" class="radio-mode-count" aria-live="polite"></p>
+      <div id="radioModeList" class="radio-mode-list"></div>
     </div>
 
     </section>
@@ -1821,6 +1851,7 @@
 <!-- USENチェックモード -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./usen/usenMode.js") + '" defer><' + '/script>');</script>
+<script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./radio/radioMode.js") + '" defer><' + '/script>');</script>
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./js/rewardCard.js") + '" defer><' + '/script>');</script>
 <!-- 起動 -->
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./js/app.js") + '" defer><' + '/script>');</script>

@@ -366,6 +366,7 @@ async function init() {
     initializeTverMode();
     initializeDreamPassMode();
     initializeUsenMode();
+    initializeRadioMode();
     // ブラウザアクセスかつ初回のみ初回設定モーダル表示
     autoOpenFirstSetupModalIfNeeded();
     //PWA用初回モーダル表示

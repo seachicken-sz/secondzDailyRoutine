@@ -1349,3 +1349,13 @@
 .home-extra-icon-row-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .home-extra-task-actions .home-extra-icon-row .secondary-button { min-width: 0; min-height: 44px; padding: 8px; font-size: 19px; border-radius: var(--radius-button); box-sizing: border-box; }
 .home-extra-icon-row .home-extra-favorite-icon[aria-pressed="true"] { color: var(--color-brand); }
+
+/* チェック画面共通：5項目を1行のタブにする */
+.home-mode-switcher.check-mode-tab-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-bottom: 1px solid var(--color-border); }
+.home-mode-switcher.check-mode-tab-nav .home-mode-button { flex-direction: row; gap: 3px; min-height: 40px; padding: 6px 1px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; box-shadow: none; color: var(--color-text-muted); }
+.home-mode-switcher.check-mode-tab-nav .home-mode-button i { font-size: 13px; flex: none; }
+.home-mode-switcher.check-mode-tab-nav .home-mode-button span { font-size: 10px; overflow: visible; }
+.home-mode-switcher.check-mode-tab-nav .home-mode-button.is-active,
+.home-mode-switcher.check-mode-tab-nav .home-mode-button[aria-pressed="true"] { background: transparent; color: var(--color-brand); border-bottom-color: var(--color-brand); }
+.home-check-mode-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 360px) { .home-mode-switcher.check-mode-tab-nav .home-mode-button { gap: 2px; } .home-mode-switcher.check-mode-tab-nav .home-mode-button span { font-size: 9px; } }

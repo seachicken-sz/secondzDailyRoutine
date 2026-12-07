@@ -1,0 +1,20 @@
+/* 共通チェック画面と同じ外枠なしレイアウト */
+#homeStep.radio-mode-active > .home-header { margin-bottom: 0; }
+#radioModeContent { width: 100%; flex-shrink: 0; padding: 3px 0 24px; }
+.radio-mode-header { margin: 0 0 14px; }
+.radio-mode-header h2 { margin: 0 0 14px; font-size: 19px; line-height: 1.4; font-weight: 800; color: var(--color-brand); text-align: center; }
+#radioModeContent .check-mode-tab-nav { margin-bottom: 28px; }
+.radio-mode-note { font-size: 11px; color: var(--color-text-muted); line-height: 1.6; margin: 0 0 14px; }
+.radio-mode-controls { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.radio-mode-controls .check-mode-sort-label { min-width: 0; white-space: nowrap; }
+#radioModeSongFilter { flex: 1; min-width: 0; max-width: 100%; }
+.radio-mode-count { font-size: 12px; color: var(--color-text-muted); margin: 0 0 12px; }
+.radio-mode-list { display: grid; gap: 16px; font-size: 13px; }
+.radio-mode-day { display: grid; gap: 8px; }
+.radio-mode-day h3 { margin: 0; font-size: 14px; color: var(--color-brand); }
+.radio-mode-card { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-card); }
+.radio-mode-card-body { min-width: 0; flex: 1; }
+.radio-mode-meta, .radio-mode-program { margin: 0; font-size: 11px; color: var(--color-text-muted); overflow-wrap: anywhere; }
+.radio-mode-card h4 { margin: 4px 0; font-size: 14px; color: var(--color-text); overflow-wrap: anywhere; }
+.radio-mode-listen { flex: none; border: 1px solid var(--color-brand-border); border-radius: 8px; padding: 9px 12px; color: var(--color-brand); background: var(--color-brand-soft); text-decoration: none; font-size: 12px; font-weight: 700; }
+@media (max-width: 350px) { .radio-mode-controls { grid-template-columns: 1fr; } }

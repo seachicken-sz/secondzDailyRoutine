@@ -812,7 +812,7 @@ async function sendMemberWorkLinkLog(data) {
  * GAS側の受信種別を増やさず、groupKey / itemIdで操作を区別する。
  */
 async function sendCheckModeLog(mode, event, data = {}) {
-  if (!["tver", "dreampass", "usen"].includes(mode)) return false;
+  if (!["tver", "dreampass", "usen", "radio"].includes(mode)) return false;
   const eventName = String(event || "open");
   const url = data.url || location.href;
   return sendMemberWorkLinkLog({

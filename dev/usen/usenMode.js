@@ -75,6 +75,7 @@ function setUsenModeEnabled(enabled) {
   const wasHidden=content.classList.contains("hidden");
   if(enabled&&state.currentStepElement!==homeStepElement)showOnlyStep(homeStepElement,{recordHistory:false,saveFlow:false});
   if(enabled) {
+    hideRadioModeContent();
     document.getElementById("normalHomeContent")?.classList.add("hidden");
     document.getElementById("tverModeContent")?.classList.add("hidden");
     document.getElementById("dreamPassModeContent")?.classList.add("hidden");
