@@ -25,6 +25,12 @@ function createDefaultSelectModeSettings() {
   };
 }
 
+function clampSelectModeContinueEvery(value, taskCount) {
+  const maximum = Math.min(10, taskCount);
+  if (!Number.isInteger(value) || value < 3 || maximum < 3) return 0;
+  return Math.min(value, maximum);
+}
+
 function normalizeSelectModeSettings(value) {
   const defaults = createDefaultSelectModeSettings();
 
@@ -38,6 +44,10 @@ function normalizeSelectModeSettings(value) {
       ? source.features
       : {};
 
+  const dailyTaskIds = Array.isArray(source.dailyTaskIds)
+    ? [...new Set(source.dailyTaskIds.map(String).filter(Boolean))]
+    : defaults.dailyTaskIds;
+
   return {
     version: 1,
     enabled: source.enabled === true,
@@ -47,10 +57,8 @@ function normalizeSelectModeSettings(value) {
       usen: sourceFeatures.usen === true,
     },
     musicMode: source.musicMode === "stationhead" || (!source.musicMode && typeof getRoutineMusicSettings === "function" && getRoutineMusicSettings().bgm === "stationhead") ? "stationhead" : "manual",
-    continueEvery: Number.isInteger(source.continueEvery) && source.continueEvery >= 3 && source.continueEvery <= 10 ? source.continueEvery : 0,
-    dailyTaskIds: Array.isArray(source.dailyTaskIds)
-      ? [...new Set(source.dailyTaskIds.map(String).filter(Boolean))]
-      : defaults.dailyTaskIds,
+    continueEvery: clampSelectModeContinueEvery(source.continueEvery, dailyTaskIds.length),
+    dailyTaskIds,
   };
 }
 
@@ -226,10 +234,22 @@ function refreshSelectModeSettingsUi(options = {}) {
   const editable = document.getElementById("selectModeEditableArea");
   if (editable) { editable.disabled = !settings.enabled; editable.style.opacity = settings.enabled ? "" : ".55"; }
   document.querySelectorAll('input[name="selectModeMusic"]').forEach(input => { input.checked = input.value === settings.musicMode; input.disabled = !settings.features.spotify; });
+  const taskCount = getValidSelectedDailyTaskIds(settings).length;
+  const every = clampSelectModeContinueEvery(settings.continueEvery, taskCount);
+  if (selectModeDraft && (getSelectableDailyTaskIds().length > 0 || settings.dailyTaskIds.length === 0)) {
+    settings.continueEvery = every;
+  }
   const interval = document.getElementById("selectModeContinueEvery");
-  if (interval) interval.value = String(settings.continueEvery);
+  if (interval) {
+    const options = [new Option("なし", "0")];
+    for (let i = 3; i <= Math.min(10, taskCount); i++) {
+      options.push(new Option(i + "タスクごと", String(i)));
+    }
+    interval.replaceChildren(...options);
+    interval.value = String(every);
+  }
   const desc = document.getElementById("selectModeContinueDescription");
-  if (desc) desc.textContent = settings.continueEvery ? `デイリータスクを${settings.continueEvery}件進めるごとに「もうちょっと頑張る？」を表示します。` : "デイリータスクの途中で「もうちょっと頑張る？」を表示しません。";
+  if (desc) desc.textContent = every > 0 && every < taskCount ? `デイリータスクを${every}件進めるごとに「もうちょっと頑張る？」を表示します。` : "デイリータスクの途中で「もうちょっと頑張る？」を表示しません。";
 
   if (selectModeToggleElement) {
     selectModeToggleElement.checked = settings.enabled;
@@ -555,7 +575,7 @@ async function startRoutineByCurrentMode(choice = "auto") {
   if (choice === "select" && settings.enabled && hasRunnableSelectModeSelection(settings)) {
     state.routineMode = ROUTINE_MODES.select;
     state.selectModeDailyTaskIds = getValidSelectedDailyTaskIds(settings);
-    state.selectContinueEvery = settings.continueEvery;
+    state.selectContinueEvery = clampSelectModeContinueEvery(settings.continueEvery, state.selectModeDailyTaskIds.length);
     applySelectModeMusic(settings);
     await showFirstSelectModeStep();
     return;
