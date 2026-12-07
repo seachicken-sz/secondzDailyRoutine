@@ -507,8 +507,13 @@ function refreshRoutineModeChoice() {
   const info = document.getElementById("routineModeInfo");
   const count = document.getElementById("routineModeCount");
   const link = document.getElementById("routineSelectSettingsLink");
-  if (count) count.textContent = availability.count === null ? "" : "残りタスク：" + availability.count + "件";
-  link?.classList.toggle("hidden", mode !== "select");
+  if (count) count.textContent = availability.count === null ? "" : availability.count === 0 ? "実行できるタスクがありません" : "残りタスク：" + availability.count + "件";
+  if (link) {
+    const configured = mode === "select" && availability.enabled;
+    link.textContent = configured ? "設定する" : "セレクトモードを設定する";
+    link.classList.toggle("is-configured", configured);
+    link.classList.toggle("hidden", mode !== "select");
+  }
   if (info) info.style.visibility = mode === "select" || availability.count !== null ? "visible" : "hidden";
 }
 
