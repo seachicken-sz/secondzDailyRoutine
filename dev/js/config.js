@@ -49,6 +49,8 @@ const STORAGE_KEYS = {
 const ROUTINE_MODES = Object.freeze({
   normal: "normal",
   select: "select",
+  easyRequest: "easyRequest",
+  broadcastRequest: "broadcastRequest",
 });
 
 const REQUEST_SONG_MODES = Object.freeze({

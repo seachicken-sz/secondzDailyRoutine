@@ -102,7 +102,7 @@ function getMyCustomTasks(position) {
 
 async function runMyCustomTasks(position, continuation) {
   const tasks = getMyCustomTasks(position);
-  if (position === "afterDaily") tasks.push(...getRoutineLocalTasks());
+  if (position === "afterDaily" && !isSpecialRoutine()) tasks.push(...getRoutineLocalTasks());
   const pendingTasks = tasks.filter(task => !isMyCustomDailyTaskDone(task));
   if (!pendingTasks.length) return continueAfterMyCustom(continuation);
   state.myCustomFlow = { tasks: pendingTasks, index: 0, continuation, opened: false };
@@ -157,7 +157,8 @@ function renderMyCustomLocalCopyPreview(task) {
 
 async function continueAfterMyCustom(continuation) {
   if (continuation === "afterUsen") {
-    if (state.remainingRoutineMode && !hasExecutionDailyTasks()) return finishRoutineAfterDaily();
+    if (!state.selectedRequestSong) return showSelectModeDailyPartWithoutUsen();
+    if (!hasExecutionDailyTasks()) return finishRoutineAfterDaily();
     return showRadioRequestSongOverrideStep();
   }
   if (continuation === "afterDaily") return showPostAskStep();

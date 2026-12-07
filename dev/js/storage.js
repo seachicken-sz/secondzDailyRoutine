@@ -228,6 +228,8 @@ function saveFlowState(openedAction = state.openedAction || "", stepElement = st
     currentStepId: stepElement.id,
     myCustomFlow: state.myCustomFlow || null,
     routineMode: state.routineMode,
+    specialRoutineTaskKeys: state.specialRoutineTaskKeys || [],
+    selectContinueEvery: state.selectContinueEvery || 0,
     routineLocalGroupCodes: state.routineLocalGroupCodes,
     remainingRoutineMode: state.remainingRoutineMode,
     remainingRoutineDailyTaskKeys: state.remainingRoutineDailyTaskKeys,

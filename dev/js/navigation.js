@@ -195,7 +195,7 @@ function goBackFromDailyGroupEnd() {
   const currentGroupItems = getDailyGroupItems(currentGroup);
 
   // グループ内の最後のタスク番号に戻す
-  state.currentDailyTaskIndex = Math.max(currentGroupItems.length - 1, 0);
+  state.currentDailyTaskIndex = getRoutineContinueEvery() > 0 ? Math.max(state.currentDailyTaskIndex - 1, 0) : Math.max(currentGroupItems.length - 1, 0);
   state.completedDailyGroupIndexes = state.completedDailyGroupIndexes.filter((index) => index !== state.currentDailyGroupIndex);
   state.openedAction = "";
 

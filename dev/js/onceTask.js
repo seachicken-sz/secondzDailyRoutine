@@ -300,7 +300,7 @@ async function showOnceTaskSelectStepOrSkip() {
       state.onceTasks = await loadOnceTasks();
     }
 
-    if (state.onceTasks.length === 0) {
+    if (!state.onceTasks.some(task => !isOnceTaskDone(task))) {
       state.selectedOnceTasks = [];
       state.currentOnceTaskIndex = 0;
       await advanceRoutineFrom("onceTask");

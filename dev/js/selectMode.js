@@ -218,23 +218,7 @@ function initializeSelectMode() {
   loadSelectModeSettings();
   cleanupMissingSelectModeDailyTaskIds();
 
-  const settings = getSelectModeSettings();
-  let statusMessage = "";
-
-  if (
-    settings.enabled &&
-    !hasRunnableSelectModeSelection(settings)
-  ) {
-    settings.enabled = false;
-    saveSelectModeSettings(settings);
-
-    statusMessage =
-      "実行できる内容がないため、セレクトモードをOFFにしました。";
-  }
-
-  refreshSelectModeSettingsUi({
-    statusMessage,
-  });
+  refreshSelectModeSettingsUi();
 }
 
 function refreshSelectModeSettingsUi(options = {}) {

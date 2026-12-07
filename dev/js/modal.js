@@ -207,8 +207,7 @@ if (pwaFirstVisitModalElement) {
   });
   
   addClickEvent(settingOpenFirstSetupButtonElement, () => {
-    closeSettingModal();
-    openFirstSetupModal();
+    if (closeSettingModal() !== false) openFirstSetupModal();
   });
   
   if (settingModalElement) {

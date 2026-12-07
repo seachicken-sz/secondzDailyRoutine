@@ -466,10 +466,9 @@ async function restoreFlowStateOrHome() {
   // 例: Spotifyを開いた後、戻ってきた時に「次へ」ボタンを出すため
   state.openedAction = flowState.openedAction || "";
   // 通常／セレクトモード
-  state.routineMode =
-    flowState.routineMode === ROUTINE_MODES.select
-      ? ROUTINE_MODES.select
-      : ROUTINE_MODES.normal;
+  state.routineMode = ["select","easyRequest","broadcastRequest"].includes(flowState.routineMode) ? flowState.routineMode : ROUTINE_MODES.normal;
+  state.specialRoutineTaskKeys = Array.isArray(flowState.specialRoutineTaskKeys) ? flowState.specialRoutineTaskKeys : [];
+  state.selectContinueEvery = Number(flowState.selectContinueEvery) || 0;
   state.remainingRoutineMode = state.routineMode === ROUTINE_MODES.normal && flowState.remainingRoutineMode === true;
   state.remainingRoutineDailyTaskKeys = state.remainingRoutineMode && Array.isArray(flowState.remainingRoutineDailyTaskKeys)
     ? flowState.remainingRoutineDailyTaskKeys.map(String)
