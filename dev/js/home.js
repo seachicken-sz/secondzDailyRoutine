@@ -12,6 +12,12 @@ function bindHomeEvents() {
   // 開始ボタン
   // ==================================================
 
+  window.addEventListener("resize", fitRoutineStartButtonLabel);
+  if (typeof ResizeObserver === "function" && startRoutineButtonElement) {
+    const observer = new ResizeObserver(fitRoutineStartButtonLabel);
+    observer.observe(startRoutineButtonElement);
+  }
+  document.fonts?.ready.then(fitRoutineStartButtonLabel);
   document.getElementById("routineStartChoice")?.addEventListener("change", (event) => {
     refreshRoutineModeChoice();
   });

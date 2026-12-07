@@ -470,16 +470,40 @@ function getRoutineModeAvailability(mode) {
   return { enabled: true, count: null };
 }
 
+// ボタン本体の高さ・標準文字サイズは維持し、ラベルだけ必要に応じて縮小する。
+function fitRoutineStartButtonLabel() {
+  const button = startRoutineButtonElement;
+  const label = document.getElementById("startRoutineButtonLabel");
+  if (!button || !label || !button.clientWidth) return;
+  label.style.fontSize = "";
+  const style = getComputedStyle(button);
+  const available = button.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  const standard = parseFloat(getComputedStyle(label).fontSize);
+  if (available <= 0 || !standard) return;
+  if (label.getBoundingClientRect().width <= available) return;
+  let low = 1;
+  let high = standard;
+  for (let i = 0; i < 12; i++) {
+    const size = (low + high) / 2;
+    label.style.fontSize = size + "px";
+    if (label.getBoundingClientRect().width <= available) low = size;
+    else high = size;
+  }
+  label.style.fontSize = Math.floor(low * 100) / 100 + "px";
+}
+
 function refreshRoutineModeChoice() {
   const choice = document.getElementById("routineStartChoice");
   if (!choice || !startRoutineButtonElement) return;
   const mode = choice.value;
   const availability = getRoutineModeAvailability(mode);
   const label = choice.selectedOptions[0]?.textContent || "開始する";
-  startRoutineButtonElement.textContent = label;
+  const buttonLabel = document.getElementById("startRoutineButtonLabel");
+  if (buttonLabel) buttonLabel.textContent = label;
+  else startRoutineButtonElement.textContent = label;
   startRoutineButtonElement.disabled = !availability.enabled;
   startRoutineButtonElement.parentElement?.classList.toggle("is-start-disabled", !availability.enabled);
-  startRoutineButtonElement.classList.toggle("routine-start-long", label.length >= 12);
+  fitRoutineStartButtonLabel();
   const info = document.getElementById("routineModeInfo");
   const count = document.getElementById("routineModeCount");
   const link = document.getElementById("routineSelectSettingsLink");

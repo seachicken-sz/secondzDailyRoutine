@@ -1326,8 +1326,8 @@
 #routineModeInfo { height: 1.5em; line-height: 1.5; text-align: center; font-size: .85em; visibility: hidden; flex-shrink: 0; }
 .routine-start-controls { position: relative; width: 100%; min-width: 0; }
 #startRoutineButton { width: 100%; box-sizing: border-box; margin: 0; }
-#startRoutineButton.routine-start-split { padding-inline: 52px; font-size: clamp(13px, 4vw, 20px); white-space: nowrap; text-align: center; }
-#startRoutineButton.routine-start-long { font-size: clamp(10px, 3.1vw, 16px); }
+#startRoutineButton.routine-start-split { padding-inline: 52px; font-size: clamp(13px, 4vw, 20px); line-height: 1.2; height: calc(28px + clamp(15.6px, 4.8vw, 24px)); display: flex; align-items: center; justify-content: center; white-space: nowrap; text-align: center; }
+#startRoutineButtonLabel { display: inline-block; flex: 0 0 auto; white-space: nowrap; line-height: 1.2; }
 #routineSelectSettingsLink { display: inline; padding: 0; margin: 0; border: 0; background: transparent; color: var(--color-brand); font: inherit; font-weight: 700; text-decoration: underline; box-shadow: none; cursor: pointer; }
 #routineSelectSettingsLink.hidden { display: none; }
 .routine-start-controls.is-start-disabled #startRoutineButton { opacity: .5; cursor: not-allowed; }
