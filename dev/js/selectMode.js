@@ -361,7 +361,8 @@ function updateSelectModeSelectionSummary() {
   const summary = document.getElementById("selectModeSelectionSummary");
   const expanded = !document.getElementById("selectModeDailyTaskList")?.classList.contains("hidden");
   if (summary) {
-    summary.textContent = count + "タスクを選択中 " + (expanded ? "▴" : "▾");
+    const countLabel = document.getElementById("selectModeSelectionCount");
+    if (countLabel) countLabel.textContent = count + "タスクを選択中";
     summary.setAttribute("aria-expanded", String(expanded));
   }
   const bottom = document.getElementById("selectModeContinueCount");

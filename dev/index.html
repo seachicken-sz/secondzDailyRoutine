@@ -1632,29 +1632,29 @@
           </label>
         </div>
 
-        <fieldset id="selectModeEditableArea" style="border:0;padding:0;margin:0;min-width:0">
+        <fieldset id="selectModeEditableArea" class="select-mode-editable-area">
 
-        <fieldset id="selectModeFeatureFieldset" class="select-mode-fieldset">
-          <legend>メインタスク</legend>
+        <section class="select-mode-daily-area select-mode-main-area">
+        <h4 class="select-mode-section-title">メインタスク</h4>
+        <fieldset id="selectModeFeatureFieldset" class="select-mode-fieldset" aria-label="メインタスク">
 
           <div class="select-mode-feature-list">
-            <label class="select-mode-check-card">
-              <input id="selectModeSpotifyCheckbox" type="checkbox">
-              <span class="select-mode-check-main">
-                <strong><i class="bi bi-headphones"></i> 音楽再生</strong>
-                <small>タスク消化中の音楽再生方法を選べます。</small>
-              </span>
-            </label>
-
-            <div id="selectModeMusicChoice" style="padding-left:1.5em;display:grid;gap:.5em">
-              <label><input type="radio" name="selectModeMusic" value="manual"> Spotify再生</label>
-              <label><input type="radio" name="selectModeMusic" value="stationhead"> ステヘ接続確認</label>
+            <div class="select-mode-music-card">
+              <label class="select-mode-check-card">
+                <input id="selectModeSpotifyCheckbox" type="checkbox">
+                <span class="select-mode-check-main">
+                  <strong><i class="bi bi-headphones"></i> 音楽再生</strong>
+                </span>
+              </label>
+              <div id="selectModeMusicChoice" class="select-mode-music-choice">
+                <label><input type="radio" name="selectModeMusic" value="manual"> Spotify再生を表示</label>
+                <label><input type="radio" name="selectModeMusic" value="stationhead"> Stationhead接続確認を表示</label>
+              </div>
             </div>
             <label class="select-mode-check-card">
               <input id="selectModeOnceTaskCheckbox" type="checkbox">
               <span class="select-mode-check-main">
                 <strong><i class="bi bi-clock"></i> 期間限定タスク</strong>
-                <small>まだ実行していない期間限定タスクを表示します。</small>
               </span>
             </label>
 
@@ -1662,11 +1662,11 @@
               <input id="selectModeUsenCheckbox" type="checkbox">
               <span class="select-mode-check-main">
                 <strong><i class="bi bi-music-note-list"></i> USEN推し活リクエスト</strong>
-                <small>今日まだリクエストしていない場合に表示します。</small>
               </span>
             </label>
           </div>
         </fieldset>
+        </section>
 
         <section class="select-mode-daily-area">
           <div class="select-mode-daily-header">
@@ -1675,7 +1675,7 @@
               <p>実行したいタスクを選べます。</p>
             </div>
 
-            <button type="button" id="selectModeSelectionSummary" class="select-mode-selection-summary" aria-expanded="false" aria-controls="selectModeDailyTaskList">0タスクを選択中 ▾</button>
+            <button type="button" id="selectModeSelectionSummary" class="select-mode-selection-summary select-mode-task-toggle" aria-expanded="false" aria-controls="selectModeDailyTaskList"><span>タスクを選択</span><small id="selectModeSelectionCount">0タスクを選択中</small></button>
           </div>
 
           <div id="selectModeDailyTaskList" class="select-mode-daily-list hidden"></div>
@@ -1684,12 +1684,16 @@
             現在選べるデイリータスクがありません。
           </p>
         </section>
-        <section class="select-mode-daily-area">
-          <h4>デイリータスクの進め方</h4>
-          <p id="selectModeContinueCount">現在0タスクを選択中</p>
+        <section class="select-mode-daily-area select-mode-continue-area">
+          <div class="select-mode-daily-header">
+            <h4>デイリータスクの進め方</h4>
+            <p id="selectModeContinueCount">現在0タスクを選択中</p>
+          </div>
+          <div class="select-mode-continue-card">
           <label for="selectModeContinueEvery">デイリータスクの途中で続けるか確認する</label>
           <select id="selectModeContinueEvery" class="home-request-song-select"><option value="0">なし</option><option value="3">3タスクごと</option><option value="4">4タスクごと</option><option value="5">5タスクごと</option><option value="6">6タスクごと</option><option value="7">7タスクごと</option><option value="8">8タスクごと</option><option value="9">9タスクごと</option><option value="10">10タスクごと</option></select>
           <p id="selectModeContinueDescription" class="description"></p>
+          </div>
         </section>
         </fieldset>
         <button type="button" class="primary-button setting-save-close-button" data-setting-save-close>保存して閉じる</button>
