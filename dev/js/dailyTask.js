@@ -237,7 +237,11 @@ function renderCurrentDailyTask() {
 
   // グループ内の進捗を表示
   if (dailyTaskProgressElement) {
-    dailyTaskProgressElement.textContent = `${state.currentDailyTaskIndex + 1} / ${items.length}`;
+    const every = getRoutineContinueEvery();
+    const index = state.currentDailyTaskIndex;
+    const groupStart = every > 0 ? Math.floor(index / every) * every : 0;
+    const groupSize = every > 0 ? Math.min(every, items.length - groupStart) : items.length;
+    dailyTaskProgressElement.textContent = `${index - groupStart + 1} / ${groupSize}`;
   }
 
   // タスク名を表示

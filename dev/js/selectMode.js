@@ -441,14 +441,14 @@ function updateStartRoutineButtonLabel() {
   const remaining = getRemainingRoutineStatus();
   const done = (state.dailyGroups || []).some(group => !group.localFlag && group.items?.some(isDailyTaskDone)) || remaining.usenDone;
   const allClear = typeof getReward01Eligibility === "function" && getReward01Eligibility().eligible;
-  const options = done ? [["restart","最初から"],["resume","もう少しやる？"]] : [["auto","開始する"]];
-  if (allClear) options.push(["reward","ALL CLEAR！"]);
-  options.push(["select","セレクトモードで始める"]);
-  options.push(["easyRequest","簡単ラジリクだけで始める"],["broadcastRequest","放送に合わせてリクエスト"]);
+  const options = allClear ? [["reward","ALL CLEAR！"],["restart","最初から"],["select","セレクトモードで始める"]] : done ? [["restart","最初から"],["resume","もう少しやる？"]] : [["auto","開始する"]];
+  if (!allClear) options.push(["select","セレクトモードで始める"],["easyRequest","簡単ラジリクだけで始める"],["broadcastRequest","放送に合わせてリクエスト"]);
   choice.replaceChildren(...options.map(([value,label]) => new Option(label,value)));
   const preferred = allClear ? "reward" : settings.enabled && hasRunnableSelectModeSelection(settings) ? "select" : done ? "resume" : "auto";
-  choice.value = options.some(x => x[0] === previous) && choice.dataset.initialized === "true" ? previous : preferred;
+  const newlyAllClear = allClear && choice.dataset.allClear !== "true";
+  choice.value = !newlyAllClear && options.some(x => x[0] === previous) && choice.dataset.initialized === "true" ? previous : preferred;
   choice.dataset.initialized = "true";
+  choice.dataset.allClear = String(allClear);
   choice.parentElement.classList.remove("hidden");
   startRoutineButtonElement.classList.add("routine-start-split");
   refreshRoutineModeChoice();
@@ -467,13 +467,14 @@ function getRoutineModeAvailability(mode) {
   }
   if (["easyRequest", "broadcastRequest"].includes(mode)) {
     const count = getSpecialRoutineItems(mode).length;
-    return { enabled: count > 0, count: Math.min(5, count) };
+    return { enabled: count > 0, count };
   }
   return { enabled: true, count: null };
 }
 
 // ボタン本体の高さ・標準文字サイズは維持し、ラベルだけ必要に応じて縮小する。
 function fitRoutineStartButtonLabel() {
+  fitRoutineModeInfo();
   const button = startRoutineButtonElement;
   const label = document.getElementById("startRoutineButtonLabel");
   if (!button || !label || !button.clientWidth) return;
@@ -517,14 +518,41 @@ function refreshRoutineModeChoice() {
   const info = document.getElementById("routineModeInfo");
   const count = document.getElementById("routineModeCount");
   const link = document.getElementById("routineSelectSettingsLink");
-  if (count) count.textContent = availability.needsSetup ? "セレクトモード：" + availability.setupStatus : availability.count === null ? "" : availability.count === 0 ? "実行できるタスクがありません" : "残りタスク：" + availability.count + "件";
+  const configured = mode === "select" && availability.enabled;
+  if (count) {
+    if (configured) {
+      const settings = getSelectModeSettings();
+      const mainCount = Object.values(settings.features).filter(Boolean).length;
+      const dailyCount = getValidSelectedDailyTaskIds(settings).length;
+      count.textContent = "メインタスク:" + mainCount + "件 デイリータスク:" + dailyCount + "件 →";
+    } else {
+      count.textContent = availability.needsSetup ? "セレクトモード：" + availability.setupStatus : availability.count === null ? "" : availability.count === 0 ? "実行できるタスクがありません" : "残りタスク：" + availability.count + "件";
+    }
+  }
+  info?.classList.toggle("is-select-summary", configured);
   if (link) {
-    const configured = mode === "select" && availability.enabled;
     link.textContent = "設定する";
     link.classList.toggle("is-configured", configured);
     link.classList.toggle("hidden", !configured);
   }
   if (info) info.style.visibility = mode === "select" || availability.count !== null ? "visible" : "hidden";
+  fitRoutineModeInfo();
+}
+
+function fitRoutineModeInfo() {
+  const info = document.getElementById("routineModeInfo");
+  if (!info) return;
+  const count = document.getElementById("routineModeCount");
+  const link = document.getElementById("routineSelectSettingsLink");
+  if (!count || !link) return;
+  count.style.fontSize = "";
+  link.style.fontSize = "";
+  if (!info.classList.contains("is-select-summary") || !info.clientWidth) return;
+  const width = count.getBoundingClientRect().width + link.getBoundingClientRect().width;
+  if (width <= info.clientWidth) return;
+  const size = parseFloat(getComputedStyle(info).fontSize) * info.clientWidth / width;
+  count.style.fontSize = Math.floor(size * 100) / 100 + "px";
+  link.style.fontSize = count.style.fontSize;
 }
 
 function getTaskLastExecution(item) {
