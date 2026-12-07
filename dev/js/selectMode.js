@@ -4,6 +4,7 @@
 // ==================================================
 
 let selectModeSettingsCache = null;
+let selectModeDraft = null;
 
 // ==================================================
 // 設定データ
@@ -19,6 +20,8 @@ function createDefaultSelectModeSettings() {
       usen: false,
     },
     dailyTaskIds: [],
+    musicMode: "manual",
+    continueEvery: 0,
   };
 }
 
@@ -43,6 +46,8 @@ function normalizeSelectModeSettings(value) {
       onceTask: sourceFeatures.onceTask === true,
       usen: sourceFeatures.usen === true,
     },
+    musicMode: source.musicMode === "stationhead" || (!source.musicMode && typeof getRoutineMusicSettings === "function" && getRoutineMusicSettings().bgm === "stationhead") ? "stationhead" : "manual",
+    continueEvery: Number.isInteger(source.continueEvery) && source.continueEvery >= 3 && source.continueEvery <= 10 ? source.continueEvery : 0,
     dailyTaskIds: Array.isArray(source.dailyTaskIds)
       ? [...new Set(source.dailyTaskIds.map(String).filter(Boolean))]
       : defaults.dailyTaskIds,
@@ -148,95 +153,60 @@ function hasRunnableSelectModeSelection(
 // 設定画面イベント
 // ==================================================
 
-function bindSelectModeEvents() {
-  selectModeToggleElement?.addEventListener("change", () => {
-    const settings = getSelectModeSettings();
-
-    // 未選択の状態でONにした場合は、Spotifyだけを初期選択する。
-    if (
-      selectModeToggleElement.checked &&
-      !hasRunnableSelectModeSelection(settings)
-    ) {
-      settings.features.spotify = true;
-    }
-
-    // OFFにした場合も選択内容は削除しない
-    settings.enabled = selectModeToggleElement.checked;
-
-    saveSelectModeSettings(settings);
-    refreshSelectModeSettingsUi();
-  });
-
-  const featureCheckboxes = [
-    [selectModeSpotifyCheckboxElement, "spotify"],
-    [selectModeOnceTaskCheckboxElement, "onceTask"],
-    [selectModeUsenCheckboxElement, "usen"],
-  ];
-
-  featureCheckboxes.forEach(([checkbox, featureName]) => {
-    checkbox?.addEventListener("change", () => {
-      const settings = getSelectModeSettings();
-
-      settings.features[featureName] = checkbox.checked;
-
-      saveSelectModeSettingsAfterSelectionChange(settings);
-    });
-  });
-
-  selectModeDailyTaskListElement?.addEventListener(
-    "change",
-    (event) => {
-      const checkbox = event.target.closest(
-        "input[data-select-mode-daily-id]"
-      );
-
-      if (!checkbox) {
-        return;
-      }
-
-      const taskId = String(
-        checkbox.dataset.selectModeDailyId || ""
-      ).trim();
-
-      if (!taskId) {
-        return;
-      }
-
-      const settings = getSelectModeSettings();
-      const selectedIdSet = new Set(settings.dailyTaskIds);
-
-      if (checkbox.checked) {
-        selectedIdSet.add(taskId);
-      } else {
-        selectedIdSet.delete(taskId);
-      }
-
-      settings.dailyTaskIds = [...selectedIdSet];
-
-      saveSelectModeSettingsAfterSelectionChange(settings);
-    }
-  );
+function beginSelectModeEditing() {
+  if (!selectModeDraft) {
+    selectModeDraft = normalizeSelectModeSettings(getSelectModeSettings());
+    document.getElementById("selectModeDailyTaskList")?.classList.add("hidden");
+  }
+  refreshSelectModeSettingsUi();
 }
 
-function saveSelectModeSettingsAfterSelectionChange(settings) {
-  let statusMessage = "";
+function applySelectModeMusic(settings) {
+  if (!settings.enabled || !settings.features.spotify) return;
+  const music = getRoutineMusicSettings();
+  music.bgm = settings.musicMode;
+  saveRoutineMusicSettings(music);
+  refreshRoutineMusicSettingsUi();
+}
 
-  if (
-    settings.enabled &&
-    !hasRunnableSelectModeSelection(settings)
-  ) {
-    // 最後の選択を外した場合はモードだけOFFにする
-    // 選択情報自体は通常どおり保存する
-    settings.enabled = false;
-
-    statusMessage =
-      "実行する内容がなくなったため、セレクトモードをOFFにしました。";
+function commitSelectModeEditing() {
+  if (!selectModeDraft) return true;
+  if (selectModeDraft.enabled && !hasRunnableSelectModeSelection(selectModeDraft)) {
+    alert("タスクが選択されていません。セレクトモードを利用するには、タスクを1つ以上選択してください。");
+    return false;
   }
+  const saved = saveSelectModeSettings(selectModeDraft);
+  selectModeDraft = null;
+  applySelectModeMusic(saved);
+  refreshSelectModeSettingsUi();
+  return true;
+}
 
-  saveSelectModeSettings(settings);
-
-  refreshSelectModeSettingsUi({
-    statusMessage,
+function bindSelectModeEvents() {
+  const section = document.getElementById("selectModeSettingSection");
+  section?.addEventListener("change", event => {
+    if (!selectModeDraft) return;
+    const input = event.target;
+    const settings = selectModeDraft;
+    if (input === selectModeToggleElement) settings.enabled = input.checked;
+    else if (!settings.enabled) return;
+    else if (input === selectModeSpotifyCheckboxElement) settings.features.spotify = input.checked;
+    else if (input === selectModeOnceTaskCheckboxElement) settings.features.onceTask = input.checked;
+    else if (input === selectModeUsenCheckboxElement) settings.features.usen = input.checked;
+    else if (input.name === "selectModeMusic") settings.musicMode = input.value;
+    else if (input.id === "selectModeContinueEvery") settings.continueEvery = Number(input.value);
+    else if (input.dataset.selectModeDailyId) {
+      const ids = new Set(settings.dailyTaskIds);
+      if (input.checked) ids.add(input.dataset.selectModeDailyId);
+      else ids.delete(input.dataset.selectModeDailyId);
+      settings.dailyTaskIds = [...ids];
+    } else return;
+    refreshSelectModeSettingsUi();
+  });
+  document.getElementById("selectModeSelectionSummary")?.addEventListener("click", () => {
+    if (!selectModeDraft?.enabled) return;
+    document.getElementById("selectModeDailyTaskList")?.classList.toggle("hidden");
+    updateSelectModeSelectionSummary();
   });
 }
 
@@ -268,7 +238,14 @@ function initializeSelectMode() {
 }
 
 function refreshSelectModeSettingsUi(options = {}) {
-  const settings = getSelectModeSettings();
+  const settings = selectModeDraft || getSelectModeSettings();
+  const editable = document.getElementById("selectModeEditableArea");
+  if (editable) { editable.disabled = !settings.enabled; editable.style.opacity = settings.enabled ? "" : ".55"; }
+  document.querySelectorAll('input[name="selectModeMusic"]').forEach(input => { input.checked = input.value === settings.musicMode; input.disabled = !settings.features.spotify; });
+  const interval = document.getElementById("selectModeContinueEvery");
+  if (interval) interval.value = String(settings.continueEvery);
+  const desc = document.getElementById("selectModeContinueDescription");
+  if (desc) desc.textContent = settings.continueEvery ? `デイリータスクを${settings.continueEvery}件進めるごとに「もうちょっと頑張る？」を表示します。` : "デイリータスクの途中で「もうちょっと頑張る？」を表示しません。";
 
   if (selectModeToggleElement) {
     selectModeToggleElement.checked = settings.enabled;
@@ -291,7 +268,7 @@ function refreshSelectModeSettingsUi(options = {}) {
 
   renderSelectModeDailyTaskList();
   updateSelectModeSelectionSummary();
-  updateStartRoutineButtonLabel();
+  if (!selectModeDraft) updateStartRoutineButtonLabel();
 
   if (selectModeStatusTextElement) {
     selectModeStatusTextElement.textContent =
@@ -305,13 +282,15 @@ function renderSelectModeDailyTaskList() {
     return;
   }
 
+  const openGroups = new Set([...selectModeDailyTaskListElement.querySelectorAll("details[open]")].map(el => el.dataset.groupName));
+  const hadGroups = selectModeDailyTaskListElement.childElementCount > 0;
   selectModeDailyTaskListElement.innerHTML = "";
 
   const groups = Array.isArray(state.dailyGroups)
     ? state.dailyGroups.filter(group => !group.localFlag)
     : [];
 
-  const settings = getSelectModeSettings();
+  const settings = selectModeDraft || getSelectModeSettings();
   const selectedIdSet = new Set(settings.dailyTaskIds);
 
   let renderedTaskCount = 0;
@@ -335,7 +314,9 @@ function renderSelectModeDailyTaskList() {
 
     const details = document.createElement("details");
     details.className = "select-mode-daily-group";
-    details.open = selectedCount > 0;
+    details.dataset.groupName = group.listName || "";
+    details.open = hadGroups ? openGroups.has(details.dataset.groupName) : selectedCount > 0;
+    if (!settings.enabled) details.addEventListener("click", event => event.preventDefault());
 
     const summary = document.createElement("summary");
     summary.className = "select-mode-daily-group-summary";
@@ -391,21 +372,16 @@ function renderSelectModeDailyTaskList() {
 }
 
 function updateSelectModeSelectionSummary() {
-  if (!selectModeSelectionSummaryElement) {
-    return;
+  const settings = selectModeDraft || getSelectModeSettings();
+  const count = getValidSelectedDailyTaskIds(settings).length;
+  const summary = document.getElementById("selectModeSelectionSummary");
+  const expanded = !document.getElementById("selectModeDailyTaskList")?.classList.contains("hidden");
+  if (summary) {
+    summary.textContent = count + "タスクを選択中 " + (expanded ? "▴" : "▾");
+    summary.setAttribute("aria-expanded", String(expanded));
   }
-
-  const settings = getSelectModeSettings();
-
-  const featureCount = Object.values(
-    settings.features
-  ).filter(Boolean).length;
-
-  const dailyCount =
-    getValidSelectedDailyTaskIds(settings).length;
-
-  selectModeSelectionSummaryElement.textContent =
-    `機能 ${featureCount}件・デイリー ${dailyCount}件を選択中`;
+  const bottom = document.getElementById("selectModeContinueCount");
+  if (bottom) bottom.textContent = "現在" + count + "タスクを選択中";
 }
 
 function getRemainingRoutineStatus() {
@@ -452,40 +428,93 @@ function getRoutineStartStatus(settings = getSelectModeSettings()) {
 }
 
 function updateStartRoutineButtonLabel() {
-  if (!startRoutineButtonElement) {
-    return;
-  }
-
-  const isAllClear = typeof getReward01Eligibility === "function" &&
-    getReward01Eligibility().eligible;
+  if (!startRoutineButtonElement) return;
   const choice = document.getElementById("routineStartChoice");
-  const split = choice?.parentElement;
-  if (isAllClear) {
-    split?.classList.remove("hidden");
-    startRoutineButtonElement.classList.add("routine-start-split");
-    if (choice) {
-      choice.options[1].value = "reward";
-      choice.options[1].textContent = "ALL CLEAR！";
-      choice.value = "reward";
-    }
-    startRoutineButtonElement.textContent = "ALL CLEAR！";
-    return;
-  }
-
+  if (!choice) return;
+  const previous = choice.value;
   const settings = getSelectModeSettings();
-  const { resume } = getRoutineStartStatus(settings);
-  split?.classList.toggle("hidden", !resume);
-  startRoutineButtonElement.classList.toggle("routine-start-split", resume);
-  if (choice) {
-    choice.options[1].value = "resume";
-    choice.options[1].textContent = "もう少しやる？";
-    choice.value = "resume";
+  const remaining = getRemainingRoutineStatus();
+  const done = (state.dailyGroups || []).some(group => !group.localFlag && group.items?.some(isDailyTaskDone)) || remaining.usenDone;
+  const allClear = typeof getReward01Eligibility === "function" && getReward01Eligibility().eligible;
+  const options = done ? [["restart","最初から"],["resume","もう少しやる？"]] : [["auto","開始する"]];
+  if (allClear) options.push(["reward","ALL CLEAR！"]);
+  if (settings.enabled && hasRunnableSelectModeSelection(settings)) options.push(["select","セレクトモードで始める"]);
+  options.push(["easyRequest","簡単ラジリクだけで始める"],["broadcastRequest","放送ごとにラジリク"]);
+  choice.replaceChildren(...options.map(([value,label]) => new Option(label,value)));
+  const preferred = allClear ? "reward" : settings.enabled && options.some(x => x[0] === "select") ? "select" : done ? "resume" : "auto";
+  choice.value = options.some(x => x[0] === previous) && choice.dataset.initialized === "true" ? previous : preferred;
+  choice.dataset.initialized = "true";
+  choice.parentElement.classList.remove("hidden");
+  startRoutineButtonElement.classList.add("routine-start-split");
+  refreshRoutineModeChoice();
+}
+
+function refreshRoutineModeChoice() {
+  const choice = document.getElementById("routineStartChoice");
+  if (!choice) return;
+  startRoutineButtonElement.textContent = choice.selectedOptions[0]?.textContent || "開始する";
+  const info = document.getElementById("routineModeInfo");
+  if (!info) return;
+  const special = ["easyRequest","broadcastRequest"].includes(choice.value);
+  info.style.visibility = special ? "visible" : "hidden";
+  info.textContent = special ? (choice.value === "easyRequest" ? "今日の残り：" : "現在リクエスト可能：") + getSpecialRoutineItems(choice.value).length + "件" : "";
+}
+
+function getTaskLastExecution(item) {
+  const saved = getDailyLastRunMap()[getDailyLastRunKey(item)];
+  let last = Date.parse(saved?.doneAt || "");
+  const map = loadDailyTaskDoneMap();
+  for (const day of Object.values(map)) {
+    const time = Date.parse(day?.[getDailyTaskStorageKey(item)]?.doneAt || "");
+    if (Number.isFinite(time) && (!Number.isFinite(last) || time > last)) last = time;
   }
-  startRoutineButtonElement.textContent = resume
-    ? "もう少しやる？"
-    : settings.enabled
-      ? "選んだタスクで始める"
-      : "開始する";
+  return Number.isFinite(last) ? last : -Infinity;
+}
+
+function isBroadcastRequestAvailable(item, now = Date.now()) {
+  const last = getTaskLastExecution(item);
+  if (item.resetType === "daily") return !isDailyTaskDone(item);
+  if (item.resetType === "interval") return Number.isInteger(item.intervalDays) && item.intervalDays > 0 && now - last >= item.intervalDays * 86400000;
+  const windowMode = item.resetType === "requestWindow";
+  if (!windowMode && item.resetType !== "broadcast") return false;
+  const schedules = windowMode ? item.requestWindow : item.broadcast;
+  if (!Array.isArray(schedules)) return false;
+  const jst = new Date(now + 9 * 3600000);
+  const midnight = Date.UTC(jst.getUTCFullYear(),jst.getUTCMonth(),jst.getUTCDate()) - 9 * 3600000;
+  const minutes = t => typeof t === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(t) ? Number(t.slice(0,2))*60+Number(t.slice(3)) : NaN;
+  let latest = -Infinity;
+  for (let offset=0; offset<7; offset++) {
+    const day = (jst.getUTCDay()-offset+7)%7;
+    for (const schedule of schedules) {
+      if (!Array.isArray(schedule.days) || !schedule.days.includes(day)) continue;
+      const start = midnight - offset*86400000 + minutes(schedule.start)*60000;
+      if (!Number.isFinite(start) || start > now) continue;
+      if (windowMode) {
+        const days = schedule.endDayOffset ?? 0;
+        if (!Number.isInteger(days) || days < 0) continue;
+        const end = midnight-offset*86400000+days*86400000+minutes(schedule.end)*60000;
+        if (!Number.isFinite(end) || now >= end) continue;
+      }
+      latest = Math.max(latest,start);
+    }
+  }
+  return Number.isFinite(latest) && last < latest;
+}
+
+function getSpecialRoutineItems(mode, codes = readEnabledLocalGroupCodes()) {
+  const daily = (state.dailyGroups || []).filter(g=>!g.localFlag).flatMap(g=>g.items || []);
+  if (mode === "easyRequest") return daily.filter(item => item["message-flag"] === false && !isDailyTaskDone(item));
+  if (mode !== "broadcastRequest") return [];
+  const local = getEnabledLocalDailyGroups(codes).flatMap(g=>(g.items || []).map(item=>({...item,_localTask:true,_localGroupName:g.listName})));
+  return [...daily,...local].filter(item=>isBroadcastRequestAvailable(item));
+}
+
+function isSpecialRoutine() {
+  return ["easyRequest","broadcastRequest"].includes(state.routineMode);
+}
+
+function getRoutineContinueEvery() {
+  return isSpecialRoutine() ? 5 : isSelectRoutine() ? (state.selectContinueEvery || 0) : 0;
 }
 
 // ==================================================
@@ -531,57 +560,29 @@ function resetRoutineProgressState() {
 
 async function startRoutineByCurrentMode(choice = "auto") {
   const settings = getSelectModeSettings();
-
-  const status = getRoutineStartStatus(settings);
-  const { remaining, showSpotify } = status;
-  const resume = choice !== "restart" && status.resume;
-
   resetRoutineProgressState();
   state.routineLocalGroupCodes = readEnabledLocalGroupCodes();
-
-  // セレクトの全完了後も、通常モードの残りルーチンを再利用する
-  if (!settings.enabled || resume) {
-    state.routineMode = ROUTINE_MODES.normal;
-    state.requestSongMode = REQUEST_SONG_MODES.usen;
-    state.selectModeDailyTaskIds = [];
-
-    state.remainingRoutineMode = resume;
-    state.remainingRoutineDailyTaskKeys = resume ? remaining.remainingTaskKeys : [];
-
-    if (showSpotify) {
-      showOnlyStep(spotifyStepElement);
-    } else {
-      await advanceRemainingRoutineAfterSpotify();
-    }
-    return;
-  }
-
-  const validDailyTaskIds =
-    getValidSelectedDailyTaskIds(settings);
-
-  if (
-    !Object.values(settings.features).some(Boolean) &&
-    validDailyTaskIds.length === 0
-  ) {
-    settings.enabled = false;
-
-    saveSelectModeSettings(settings);
-
-    refreshSelectModeSettingsUi({
-      statusMessage:
-        "実行できる内容がないため、セレクトモードをOFFにしました。",
-    });
-
-    return;
-  }
-
-  state.routineMode = ROUTINE_MODES.select;
+  state.routineMode = ROUTINE_MODES.normal;
   state.requestSongMode = REQUEST_SONG_MODES.usen;
-
-  // 開始時点の選択内容を今回の実行対象として保持
-  state.selectModeDailyTaskIds = validDailyTaskIds;
-
-  await showFirstSelectModeStep();
+  state.selectModeDailyTaskIds = [];
+  state.specialRoutineTaskKeys = [];
+  state.selectContinueEvery = 0;
+  if (choice === "select" && settings.enabled && hasRunnableSelectModeSelection(settings)) {
+    state.routineMode = ROUTINE_MODES.select;
+    state.selectModeDailyTaskIds = getValidSelectedDailyTaskIds(settings);
+    state.selectContinueEvery = settings.continueEvery;
+    applySelectModeMusic(settings);
+    await showFirstSelectModeStep();
+    return;
+  }
+  if (["easyRequest","broadcastRequest"].includes(choice)) {
+    state.routineMode = choice;
+    state.specialRoutineTaskKeys = getSpecialRoutineItems(choice,state.routineLocalGroupCodes).map(getDailyLastRunKey);
+  } else if (choice === "resume") {
+    state.remainingRoutineMode = true;
+    state.remainingRoutineDailyTaskKeys = getRemainingRoutineStatus().remainingTaskKeys;
+  }
+  showOnlyStep(spotifyStepElement);
 }
 
 function isSelectRoutine() {
@@ -606,6 +607,13 @@ function getExecutionDailyGroups() {
     ? state.dailyGroups.filter(group => !group.localFlag)
     : [];
 
+  if (isSpecialRoutine()) {
+    const keys = new Set(state.specialRoutineTaskKeys || []);
+    const daily = groups.flatMap(g=>g.items || []);
+    const local = state.routineMode === "broadcastRequest" ? getEnabledLocalDailyGroups(state.routineLocalGroupCodes).flatMap(g=>(g.items || []).map(item=>({...item,_localTask:true,_localGroupName:g.listName}))) : [];
+    const items = [...daily,...local].filter(item=>keys.has(getDailyLastRunKey(item)));
+    return items.length ? [{listName: state.routineMode === "easyRequest" ? "簡単ラジリク" : "放送ごとにラジリク",lastFlag:true,items}] : [];
+  }
   // 通常モードの残りルーチンは、開始時に確定した未実行タスクだけを元のグループ順で回る
   if (!isSelectRoutine()) {
     if (!state.remainingRoutineMode) {
@@ -698,125 +706,33 @@ async function showFirstSelectModeStep() {
     showOnlyStep(spotifyStepElement);
     return;
   }
-
-  if (isSelectModeFeatureSelected("onceTask")) {
-    await showOnceTaskSelectStepOrSkip();
-    return;
-  }
-
-  if (isSelectModeFeatureSelected("usen")) {
-    state.requestSongMode = REQUEST_SONG_MODES.usen;
-
-    await showRequestSongStep();
-    return;
-  }
-
-  await showSelectModeDailyPartWithoutUsen();
+  await runMyCustomTasks("afterSpotify","spotify");
 }
 
 async function advanceRoutineFrom(completedStep, skipMyCustom = false) {
-  if (!skipMyCustom && isSelectRoutine() &&
-      (completedStep === "spotify" || completedStep === "onceTask")) {
-    markDailyTaskDone(getSelectModeFeatureDoneItem(completedStep), "selectMode");
+  if (!skipMyCustom && isSelectRoutine() && (completedStep === "spotify" || completedStep === "onceTask")) {
+    markDailyTaskDone(getSelectModeFeatureDoneItem(completedStep),"selectMode");
   }
-
   if (!skipMyCustom && (completedStep === "spotify" || completedStep === "onceTask")) {
     return runMyCustomTasks(completedStep === "spotify" ? "afterSpotify" : "afterLimited", completedStep);
   }
-  // 通常モード
-  if (!isSelectRoutine()) {
-    if (completedStep === "spotify") {
-      if (state.remainingRoutineMode) {
-        await advanceRemainingRoutineAfterSpotify();
-      } else {
-        await showOnceTaskSelectStepOrSkip();
-      }
-      return;
-    }
-
-    if (completedStep === "onceTask") {
-      state.requestSongMode = REQUEST_SONG_MODES.usen;
-
-      await showRequestSongStep();
-      return;
-    }
-
-    if (
-      completedStep === "radioOverride" ||
-      completedStep === "dailySong"
-    ) {
-      await showDailyTaskStep();
-      return;
-    }
-
-    if (completedStep === "daily") {
-      runMyCustomTasks("afterDaily", "afterDaily");
-    }
-
-    return;
-  }
-
-  // セレクトモード：Spotify終了後
   if (completedStep === "spotify") {
-    if (isSelectModeFeatureSelected("onceTask")) {
-      await showOnceTaskSelectStepOrSkip();
-      return;
-    }
-
-    if (isSelectModeFeatureSelected("usen")) {
-      state.requestSongMode =
-        REQUEST_SONG_MODES.usen;
-
-      await showRequestSongStep();
-      return;
-    }
-
-    await showSelectModeDailyPartWithoutUsen();
-    return;
+    if (!isSelectRoutine() || isSelectModeFeatureSelected("onceTask")) return showOnceTaskSelectStepOrSkip();
+    return runMyCustomTasks("afterLimited","onceTask");
   }
-
-  // セレクトモード：期間限定タスク終了後
   if (completedStep === "onceTask") {
-    if (isSelectModeFeatureSelected("usen")) {
-      state.requestSongMode =
-        REQUEST_SONG_MODES.usen;
-
-      await showRequestSongStep();
-      return;
+    if ((!isSelectRoutine() || isSelectModeFeatureSelected("usen")) && !isDailyTaskDone({id:"home_usen_request"})) {
+      state.requestSongMode = REQUEST_SONG_MODES.usen;
+      return showRequestSongStep();
     }
-
-    await showSelectModeDailyPartWithoutUsen();
-    return;
+    return runMyCustomTasks("afterUsen","afterUsen");
   }
-
-  // 新曲切替またはデイリー用曲選択後
-  if (
-    completedStep === "radioOverride" ||
-    completedStep === "dailySong"
-  ) {
-    if (hasExecutionDailyTasks()) {
-      await showDailyTaskStep();
-    } else {
-      finishSelectModeRoutine();
-    }
-
-    return;
-  }
-
-  if (completedStep === "daily") {
-    finishSelectModeRoutine();
-  }
+  if (completedStep === "radioOverride" || completedStep === "dailySong") return showDailyTaskStep();
+  if (completedStep === "daily") return finishRoutineAfterDaily();
 }
 
-// Spotifyの後、期間限定を省略してUSENまたは未実行デイリーへ進む
 async function advanceRemainingRoutineAfterSpotify() {
-  if (!isDailyTaskDone({ id: "home_usen_request" })) {
-    state.requestSongMode = REQUEST_SONG_MODES.usen;
-    await showRequestSongStep();
-    return;
-  }
-
-  await showSelectModeDailyPartWithoutUsen();
+  return showOnceTaskSelectStepOrSkip();
 }
 
 // USENを実行せずデイリーへ進む
