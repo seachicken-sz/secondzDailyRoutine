@@ -272,6 +272,7 @@ function refreshSettingModalIndexStatus() {
 }
 
 function showSettingModalPage(page) {
+  if (page === "select") beginSelectModeEditing();
   const pages = {
     push: { title: "プッシュ通知設定", section: "pushSettingSection" },
     custom: { title: "加入サービス・追加タスク", section: "myCustomSettingSection" },
@@ -328,8 +329,10 @@ function closeSettingModal() {
     return;
   }
 
+  if (!commitSelectModeEditing()) { showSettingModalPage("select"); return false; }
   settingModalElement.classList.add("hidden");
   showSettingModalPage("index");
+  return true;
 }
 
 function updateSettingModalState() {
