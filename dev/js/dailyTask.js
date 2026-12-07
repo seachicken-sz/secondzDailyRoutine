@@ -97,6 +97,8 @@ function bindDailyTaskEvents() {
       return;
     }
 
+    const every = getRoutineContinueEvery();
+    if (every > 0 && state.currentDailyTaskIndex % every === 0) { showDailyGroupEndStep(); return; }
     // 次のデイリータスクを画面に表示する
     renderCurrentDailyTask();
   });
@@ -105,6 +107,11 @@ function bindDailyTaskEvents() {
   // デイリーグループ終了画面：「頑張る！」ボタン
   // ==================================================
   addClickEvent(continueDailyGroupButtonElement, () => {
+    if (getRoutineContinueEvery() > 0) {
+      showOnlyStep(dailyTaskStepElement, {recordHistory:false});
+      renderCurrentDailyTask();
+      return;
+    }
     const remaining = getRemainingDailyGroupEntries();
     if (!remaining.length) {
       finishRoutineAfterDaily();
@@ -344,6 +351,19 @@ function getRemainingDailyGroupEntries() {
 }
 
 function showDailyGroupEndStep() {
+  const choiceArea = document.getElementById("nextDailyGroupChoiceArea");
+  const every = getRoutineContinueEvery();
+  if (every > 0) {
+    const remaining = getDailyGroupItems(getCurrentDailyGroup()).length - state.currentDailyTaskIndex;
+    if (remaining <= 0) return finishRoutineAfterDaily();
+    choiceArea?.classList.add("hidden");
+    if (endedGroupNameElement) endedGroupNameElement.textContent = "";
+    document.getElementById("remainingDailyTaskCount").textContent = `残りのデイリータスク：${remaining}件`;
+    state.openedAction = "";
+    showOnlyStep(dailyGroupEndStepElement);
+    return;
+  }
+  choiceArea?.classList.remove("hidden");
   // 現在のグループを取得
   const group = getCurrentDailyGroup();
 
