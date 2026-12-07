@@ -13,7 +13,21 @@
         "request-type": "text-stv",
         "request-input": "メール本文",
         "comment": "月〜金曜 8:00~10:00放送\n\n①メール本文にコピーされたリクエスト文を貼り付け\n②必要に応じて編集して送信",
-        "input-flag": true
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "start": "08:00",
+            "end": "10:00"
+          }
+        ]
       }
     ]
   },
@@ -31,7 +45,17 @@
         "request-type": "text-fmaomori",
         "request-input": "メッセージ",
         "comment": "毎週水曜 19:00～19:30放送\n\n①「リクエスト」を選択\n②曲名・アーティスト名を入力 \n③「メッセージ」に貼り付け",
-        "input-flag": true
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              3
+            ],
+            "start": "19:00",
+            "end": "19:30"
+          }
+        ]
       },
       {
         "id": "local_fmaomori_hirumott",
@@ -41,7 +65,17 @@
         "request-type": "text-fmaomori",
         "request-input": "メッセージ",
         "comment": "毎週金曜 11:30～12:55\n\n①「リクエスト」を選択\n②曲名・アーティスト名を入力 \n③「メッセージ」に貼り付け",
-        "input-flag": true
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              5
+            ],
+            "start": "11:30",
+            "end": "12:55"
+          }
+        ]
       },
       {
         "id": "local_fmaomori_radiomott",
@@ -51,7 +85,27 @@
         "request-type": "text-fmaomori",
         "request-input": "メッセージ",
         "comment": "月～木 16:50～18:55 放送\n金曜 15:00～18:55 放送\n\n①「リクエスト」を選択\n②曲名・アーティスト名を入力 \n③「メッセージ」に貼り付け",
-        "input-flag": true
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "start": "16:50",
+            "end": "18:55"
+          },
+          {
+            "days": [
+              5
+            ],
+            "start": "15:00",
+            "end": "18:55"
+          }
+        ]
       }
     ]
   },
@@ -69,7 +123,27 @@
         "request-type": "text-fmiwate",
         "request-input": "メッセージ",
         "comment": "月～木 16:30～18:55 放送\n金曜 16:00～18:55 放送\n\n①曲名・アーティスト名を入力\n②「メッセージ」に貼り付け\n③ラジオネームを入力",
-        "input-flag": true
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "start": "16:30",
+            "end": "18:55"
+          },
+          {
+            "days": [
+              5
+            ],
+            "start": "16:00",
+            "end": "18:55"
+          }
+        ]
       }
     ]
   },
@@ -87,7 +161,17 @@
         "request-type": "text-tbc",
         "request-input": "メール本文",
         "comment": "毎週日曜 12:00～12:55放送\n\n①メール本文にコピーされたリクエスト文を貼り付け\n②必要に応じて編集して送信",
-        "input-flag": true
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              0
+            ],
+            "start": "12:00",
+            "end": "12:55"
+          }
+        ]
       }
     ]
   },
@@ -105,7 +189,21 @@
         "request-type": "text-abs",
         "request-input": "メッセージ",
         "comment": "月～金 7:30～10:50放送\n\n①「メッセージ」に貼り付け\n②聞きたい理由を添えてみよう",
-        "input-flag": true
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "start": "07:30",
+            "end": "10:50"
+          }
+        ]
       }
     ]
   },
@@ -123,7 +221,17 @@
         "request-type": "text-ybc",
         "request-input": "メッセージ",
         "comment": "毎週土曜日 15:00～17:00生放送\n\n①「メッセージ」に貼り付け\n②聞きたい理由を添えてみよう",
-        "input-flag": true
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              6
+            ],
+            "start": "15:00",
+            "end": "17:00"
+          }
+        ]
       }
     ]
   },
@@ -141,7 +249,21 @@
         "request-type": "text-fmgunma",
         "request-input": "番組宛のメッセージ",
         "comment": "月～金 7:30～11:00放送\n\n①ラジオネーム・リクエスト曲・アーティスト名を入力\n②「番組宛てのメッセージ」に貼り付け",
-        "input-flag": true
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "start": "07:30",
+            "end": "11:00"
+          }
+        ]
       },
       {
         "id": "local_fmgunma_waimorning",
@@ -151,7 +273,42 @@
         "request-type": "text-fmgunma",
         "request-input": "番組宛のメッセージ",
         "comment": "※前回放送終了後11時～放送当日6時の投稿が対象\n\n①ラジオネーム・リクエスト曲・アーティスト名を入力\n②「番組宛てのメッセージ」に貼り付け",
-        "input-flag": true
+        "input-flag": true,
+        "resetType": "requestWindow",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "start": "07:30",
+            "end": "11:00"
+          }
+        ],
+        "requestWindow": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "start": "11:00",
+            "end": "06:00",
+            "endDayOffset": 1
+          },
+          {
+            "days": [
+              5
+            ],
+            "start": "11:00",
+            "end": "06:00",
+            "endDayOffset": 3
+          }
+        ]
       }
     ]
   },
@@ -169,7 +326,17 @@
         "request-type": "text-fbc",
         "request-input": "メール本文",
         "comment": "毎週土曜 13:00～15:00放送\n\n①本文にコピーされたリクエスト文を貼り付け\n②ラジオネームと聴きたい理由を添えて送信",
-        "input-flag": true
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              6
+            ],
+            "start": "13:00",
+            "end": "15:00"
+          }
+        ]
       }
     ]
   },
@@ -187,7 +354,17 @@
         "request-type": "text-sbc",
         "request-input": "メール本文",
         "comment": "毎週日曜 17:00～18:00放送\n\n①本文にコピーされたリクエスト文を貼り付け\n②ラジオネームと思い出やエピソードを添えて送信",
-        "input-flag": true
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              0
+            ],
+            "start": "17:00",
+            "end": "18:00"
+          }
+        ]
       }
     ]
   },
@@ -205,7 +382,17 @@
         "request-type": "text-kbs",
         "request-input": "メッセージ",
         "comment": "毎週日曜 15:00～16:55放送\n\n①リクエスト曲・歌手名を入力 \n②「メッセージ」にコピーされたリクエスト文を貼り付け\n（絵文字・機種依存文字は使用しない）",
-        "input-flag": true
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              0
+            ],
+            "start": "15:00",
+            "end": "16:55"
+          }
+        ]
       }
     ]
   }
