@@ -253,10 +253,11 @@
 
       <div id="normalHomeContent">
       <section class="home-action-area">
+        <div id="routineModeInfo" aria-live="polite" style="min-height:2.6em;text-align:center;flex-basis:100%;width:100%;font-size:.85em;visibility:hidden"></div>
         <button id="startRoutineButton" class="primary-button">
           開始する
         </button>
-        <div class="routine-start-choice hidden">
+        <div class="routine-start-choice">
           <span aria-hidden="true">⌄</span>
           <select id="routineStartChoice" aria-label="開始方法"><option value="restart">最初から</option><option value="resume" selected>もう少しやる？</option></select>
         </div>
@@ -926,7 +927,7 @@
         <p id="endedGroupName" class="group-label"></p>
         <h2 class="task-title">もうちょっと頑張る？</h2>
         <p id="remainingDailyTaskCount" class="group-label"></p>
-        <div class="home-request-song-select-area">
+        <div id="nextDailyGroupChoiceArea" class="home-request-song-select-area">
           <label class="home-request-song-label" for="nextDailyGroupSelect">次のタスク</label>
           <select id="nextDailyGroupSelect" class="home-request-song-select"></select>
           <p id="nextDailyGroupSingle" class="hidden"></p>
@@ -1611,8 +1612,8 @@
         <div class="setting-section-header">
           <h3><i class="bi bi-ui-checks-grid"></i>セレクトモード</h3>
           <p>
-            セレクトモードをオンにすると選んだタスクのみでスタートします。<br>
-            通常のデイリータスクモードに戻したいときはオフにするだけでOK。<br>
+            自分がやりたいタスクを選んで、自分だけの応援ルーティンを作れます。<br>
+            オンにすると、開始時にセレクトモードを選べるようになります。<br>
             自分の余力と元気に合わせて無理なく応援していきましょう！
           </p>
         </div>
@@ -1629,28 +1630,29 @@
           </label>
         </div>
 
-        <p class="select-mode-auto-save-note">
-          <i class="bi bi-check-circle"></i>
-          変更内容は自動で保存されます。
-        </p>
+        <fieldset id="selectModeEditableArea" style="border:0;padding:0;margin:0;min-width:0">
 
         <fieldset id="selectModeFeatureFieldset" class="select-mode-fieldset">
-          <legend>セレクトする内容</legend>
+          <legend>メインタスク</legend>
 
           <div class="select-mode-feature-list">
             <label class="select-mode-check-card">
               <input id="selectModeSpotifyCheckbox" type="checkbox">
               <span class="select-mode-check-main">
-                <strong><i class="bi bi-headphones"></i> Spotify再生</strong>
-                <small>タスク消化中にSpotifyでBGMを再生します。</small>
+                <strong><i class="bi bi-headphones"></i> 音楽再生</strong>
+                <small>タスク消化中の音楽再生方法を選べます。</small>
               </span>
             </label>
 
+            <div id="selectModeMusicChoice" style="padding-left:1.5em;display:grid;gap:.5em">
+              <label><input type="radio" name="selectModeMusic" value="manual"> Spotify再生</label>
+              <label><input type="radio" name="selectModeMusic" value="stationhead"> ステヘ接続確認</label>
+            </div>
             <label class="select-mode-check-card">
               <input id="selectModeOnceTaskCheckbox" type="checkbox">
               <span class="select-mode-check-main">
                 <strong><i class="bi bi-clock"></i> 期間限定タスク</strong>
-                <small>現在実施中の期間限定タスクを表示します。</small>
+                <small>まだ実行していない期間限定タスクを表示します。</small>
               </span>
             </label>
 
@@ -1658,7 +1660,7 @@
               <input id="selectModeUsenCheckbox" type="checkbox">
               <span class="select-mode-check-main">
                 <strong><i class="bi bi-music-note-list"></i> USEN推し活リクエスト</strong>
-                <small>USENでリクエストできる曲を選んで進みます。</small>
+                <small>今日まだリクエストしていない場合に表示します。</small>
               </span>
             </label>
           </div>
@@ -1668,20 +1670,26 @@
           <div class="select-mode-daily-header">
             <div>
               <h4>デイリータスク</h4>
-              <p>実行したいタスクを個別に選べます。</p>
+              <p>実行したいタスクを選べます。</p>
             </div>
 
-            <p id="selectModeSelectionSummary" class="select-mode-selection-summary">
-              機能 0件 ＋ デイリー 0件を選択中
-            </p>
+            <button type="button" id="selectModeSelectionSummary" class="select-mode-selection-summary" aria-expanded="false" aria-controls="selectModeDailyTaskList">0タスクを選択中 ▾</button>
           </div>
 
-          <div id="selectModeDailyTaskList" class="select-mode-daily-list"></div>
+          <div id="selectModeDailyTaskList" class="select-mode-daily-list hidden"></div>
 
           <p id="selectModeDailyTaskEmptyText" class="select-mode-empty-text hidden">
             現在選べるデイリータスクがありません。
           </p>
         </section>
+        <section class="select-mode-daily-area">
+          <h4>デイリータスクの進め方</h4>
+          <p id="selectModeContinueCount">現在0タスクを選択中</p>
+          <label for="selectModeContinueEvery">デイリータスクの途中で続けるか確認する</label>
+          <select id="selectModeContinueEvery" class="home-request-song-select"><option value="0">なし</option><option value="3">3タスクごと</option><option value="4">4タスクごと</option><option value="5">5タスクごと</option><option value="6">6タスクごと</option><option value="7">7タスクごと</option><option value="8">8タスクごと</option><option value="9">9タスクごと</option><option value="10">10タスクごと</option></select>
+          <p id="selectModeContinueDescription" class="description"></p>
+        </section>
+        </fieldset>
         <button type="button" class="primary-button setting-save-close-button" data-setting-save-close>保存して閉じる</button>
       </section>
     </div>
