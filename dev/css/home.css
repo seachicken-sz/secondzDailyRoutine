@@ -1331,8 +1331,9 @@
 #routineSelectSettingsLink { display: inline; padding: 0; margin: 0; border: 0; background: transparent; color: var(--color-brand); font: inherit; font-weight: 700; text-decoration: underline; box-shadow: none; cursor: pointer; }
 #routineSelectSettingsLink.is-configured { color: var(--color-button-gray-text); }
 #routineSelectSettingsLink.hidden { display: none; }
-.routine-start-controls.is-start-disabled #startRoutineButton { background: var(--color-button-gray-bg); color: var(--color-button-gray-text); opacity: .7; cursor: not-allowed; transform: none; }
-.routine-start-controls.is-start-disabled .routine-start-choice { background: var(--color-brand); opacity: 1; }
+.routine-start-controls.is-start-disabled #startRoutineButton { background: var(--color-surface); color: var(--color-button-gray-text); border: 1px solid var(--color-border-soft); opacity: 1; box-shadow: none; cursor: not-allowed; transform: none; }
+.routine-start-controls.is-start-disabled .routine-start-choice { background: transparent; color: var(--color-brand); opacity: 1; }
+.routine-start-setup-icon { margin-right: .35em; }
 .routine-start-choice { overflow: hidden; position: absolute; right: 0; top: 0; bottom: 0; width: 52px; display: flex; align-items: center; justify-content: center; color: var(--color-text-inverse); border-radius: 0 var(--radius-button) var(--radius-button) 0; }
 .routine-start-choice::before { content: ""; position: absolute; left: 0; top: 25%; bottom: 25%; border-left: 1px solid currentColor; opacity: .45; }
 .routine-start-choice span { font-size: 0; width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }

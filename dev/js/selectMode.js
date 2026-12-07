@@ -457,7 +457,9 @@ function updateStartRoutineButtonLabel() {
 function getRoutineModeAvailability(mode) {
   if (mode === "select") {
     const settings = getSelectModeSettings();
-    return { enabled: settings.enabled && hasRunnableSelectModeSelection(settings), count: null };
+    const configured = hasRunnableSelectModeSelection(settings);
+    const enabled = settings.enabled && configured;
+    return { enabled, count: null, needsSetup: !enabled, setupStatus: configured && !settings.enabled ? "OFF" : "未設定" };
   }
   if (mode === "resume") {
     const count = getRemainingRoutineStatus().remainingTaskKeys.length;
@@ -497,22 +499,30 @@ function refreshRoutineModeChoice() {
   if (!choice || !startRoutineButtonElement) return;
   const mode = choice.value;
   const availability = getRoutineModeAvailability(mode);
-  const label = choice.selectedOptions[0]?.textContent || "開始する";
+  const label = availability.needsSetup ? "セレクトモードを設定" : (choice.selectedOptions[0]?.textContent || "開始する");
   const buttonLabel = document.getElementById("startRoutineButtonLabel");
-  if (buttonLabel) buttonLabel.textContent = label;
-  else startRoutineButtonElement.textContent = label;
-  startRoutineButtonElement.disabled = !availability.enabled;
-  startRoutineButtonElement.parentElement?.classList.toggle("is-start-disabled", !availability.enabled);
+  if (buttonLabel) {
+    buttonLabel.textContent = label;
+    if (availability.needsSetup) {
+      const icon = document.createElement("i");
+      icon.className = "bi bi-gear routine-start-setup-icon";
+      icon.setAttribute("aria-hidden", "true");
+      buttonLabel.prepend(icon);
+    }
+  } else startRoutineButtonElement.textContent = label;
+  const disabled = !availability.enabled && !availability.needsSetup;
+  startRoutineButtonElement.disabled = disabled;
+  startRoutineButtonElement.parentElement?.classList.toggle("is-start-disabled", disabled);
   fitRoutineStartButtonLabel();
   const info = document.getElementById("routineModeInfo");
   const count = document.getElementById("routineModeCount");
   const link = document.getElementById("routineSelectSettingsLink");
-  if (count) count.textContent = availability.count === null ? "" : availability.count === 0 ? "実行できるタスクがありません" : "残りタスク：" + availability.count + "件";
+  if (count) count.textContent = availability.needsSetup ? "セレクトモード：" + availability.setupStatus : availability.count === null ? "" : availability.count === 0 ? "実行できるタスクがありません" : "残りタスク：" + availability.count + "件";
   if (link) {
     const configured = mode === "select" && availability.enabled;
-    link.textContent = configured ? "設定する" : "セレクトモードを設定する";
+    link.textContent = "設定する";
     link.classList.toggle("is-configured", configured);
-    link.classList.toggle("hidden", mode !== "select");
+    link.classList.toggle("hidden", !configured);
   }
   if (info) info.style.visibility = mode === "select" || availability.count !== null ? "visible" : "hidden";
 }

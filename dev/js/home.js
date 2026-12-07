@@ -28,7 +28,13 @@ function bindHomeEvents() {
   addClickEvent(startRoutineButtonElement, async () => {
     const choice = document.getElementById("routineStartChoice");
     const startChoice = choice && !choice.parentElement.classList.contains("hidden") ? choice.value : "auto";
-    if (!getRoutineModeAvailability(startChoice).enabled) {
+    const availability = getRoutineModeAvailability(startChoice);
+    if (availability.needsSetup) {
+      openSettingModal();
+      showSettingModalPage("select");
+      return;
+    }
+    if (!availability.enabled) {
       refreshRoutineModeChoice();
       return;
     }
