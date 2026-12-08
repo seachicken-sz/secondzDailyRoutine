@@ -457,7 +457,7 @@ function updateStartRoutineButtonLabel() {
   const remaining = getRemainingRoutineStatus();
   const done = (state.dailyGroups || []).some(group => !group.localFlag && group.items?.some(isDailyTaskDone)) || remaining.usenDone;
   const allClear = typeof getReward01Eligibility === "function" && getReward01Eligibility().eligible;
-  const options = allClear ? [["reward","ALL CLEAR！"],["restart","最初から"],["select","セレクトモードで始める"]] : done ? [["restart","最初から"],["resume","もう少しやる？"]] : [["auto","開始する"]];
+  const options = allClear ? [["reward","ALL CLEAR！"],["restart","最初から"],["select","セレクトモードで始める"]] : done ? [["restart","最初から"],["resume","もう少しやる？"]] : [["auto","応援を始める"]];
   if (!allClear) options.push(["select","セレクトモードで始める"],["easyRequest","簡単ラジリクだけで始める"],["broadcastRequest","放送に合わせてリクエスト"]);
   choice.replaceChildren(...options.map(([value,label]) => new Option(label,value)));
   const fallback = allClear || done ? "restart" : "auto";
@@ -521,7 +521,7 @@ function refreshRoutineModeChoice() {
   if (!choice || !startRoutineButtonElement) return;
   const mode = choice.value;
   const availability = getRoutineModeAvailability(mode);
-  const label = availability.needsSetup ? "セレクトモードを設定" : (choice.selectedOptions[0]?.textContent || "開始する");
+  const label = availability.needsSetup ? "セレクトモードを設定" : (choice.selectedOptions[0]?.textContent || "応援を始める");
   const buttonLabel = document.getElementById("startRoutineButtonLabel");
   if (buttonLabel) {
     buttonLabel.textContent = label;
