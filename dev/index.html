@@ -121,6 +121,7 @@
               <span><i class="bi bi-ticket-perforated"></i>ドリパスチェックモード</span>
             </button>
             <button type="button" class="home-menu-item home-menu-page-link home-menu-mode-link" data-home-menu-mode="usen"><span><i class="bi bi-music-note-list"></i>USENチェックモード</span></button>
+            <button type="button" class="home-menu-item home-menu-page-link home-menu-mode-link" data-home-menu-mode="radio"><span><i class="bi bi-broadcast"></i>ラジオオンエア実績</span></button>
           </section>
           <section class="home-menu-accordion">
             <button type="button" class="home-menu-item" data-home-menu-accordion="1minutes_moode">
@@ -265,17 +266,6 @@
         </div>
         </div>
         </section>
-        <div class="home-check-mode-links" role="group" aria-label="チェックモードへ移動">
-          <button type="button" class="home-check-mode-link" data-home-mode="tver">
-            <i class="bi bi-tv" aria-hidden="true"></i><span>TVerチェック</span>
-          </button>
-          <button type="button" class="home-check-mode-link" data-home-mode="dreampass">
-            <i class="bi bi-ticket-perforated" aria-hidden="true"></i><span>ドリパスチェック</span>
-          </button>
-          <button type="button" class="home-check-mode-link" data-home-mode="usen"><i class="bi bi-music-note-list" aria-hidden="true"></i><span>USENチェック</span></button>
-          <button type="button" class="home-check-mode-link" data-home-mode="radio"><i class="bi bi-broadcast" aria-hidden="true"></i><span>ラジオ</span></button>
-        </div>
-    
         <section class="home-color-change-area">
       <div class="theme-heart-grid" aria-label="テーマカラー選択">
         <button type="button" class="theme-heart-button" data-theme-button="red" aria-label="赤">
@@ -336,6 +326,27 @@
           <h2 class="ruby-h"><ruby>お気に入りタスク<rt>favorite</rt></ruby></h2>
           <div id="homeFavoriteDailyList" class="home-extra-task-list"></div>
         </section>
+        <section class="home-shortcut-section">
+          <h2>応援の成果を見る！</h2>
+        <div class="home-check-mode-links" role="group" aria-label="チェックモードへ移動">
+          <button type="button" class="home-check-mode-link" data-home-mode="tver">
+            <i class="bi bi-tv" aria-hidden="true"></i><span>TVer</span>
+          </button>
+          <button type="button" class="home-check-mode-link" data-home-mode="dreampass">
+            <i class="bi bi-ticket-perforated" aria-hidden="true"></i><span>ドリパス</span>
+          </button>
+          <button type="button" class="home-check-mode-link" data-home-mode="usen"><i class="bi bi-music-note-list" aria-hidden="true"></i><span>USEN</span></button>
+          <button type="button" class="home-check-mode-link" data-home-mode="radio"><i class="bi bi-broadcast" aria-hidden="true"></i><span>ラジオ</span></button>
+        </div>
+        </section>
+        <section class="home-shortcut-section">
+          <h2>もっと応援する！</h2>
+          <div class="home-more-support-links">
+            <button type="button" class="home-check-mode-link" data-home-scroll-target="memberWorksCard"><i class="bi bi-people" aria-hidden="true"></i><span>メンバーごと</span><i class="bi bi-chevron-down home-shortcut-chevron" aria-hidden="true"></i></button>
+            <button type="button" class="home-check-mode-link" data-home-scroll-target="homeDailyExtraCard"><i class="bi bi-plus-circle" aria-hidden="true"></i><span>おかわりDaily</span><i class="bi bi-chevron-down home-shortcut-chevron" aria-hidden="true"></i></button>
+          </div>
+        </section>
+
         <section id="homeInstallGuideCard" class="home-card home-install-guide-area hidden">
           <h2 class="ruby-h"><ruby>はじめに<rt>first step</rt></ruby></h2>
         
@@ -366,12 +377,6 @@
         
 
         </section>
-        <section class="request-ranking-card">
-          <div id="requestRankingArea" class="request-ranking-area">
-            <p class="request-ranking-loading">読み込み中...</p>
-          </div>
-        </section>
-
       <!--期間限定お知らせ：新曲応援ナビ（開発版のみ）-->
       <section class="home-card date-visible-block" data-fromdate="2026-11-16T00:00:00+09:00" data-todate="2026-12-21T23:59:59+09:00">
         <h2 class="ruby-h"><ruby>新曲応援ナビ<rt>new release</rt></ruby></h2>
@@ -406,44 +411,6 @@
               </span>
             </a>
           </div>
-        </section>
-      
-       <!--スケジュール-->
-        <section class="home-card schedule-timely">
-          <h2 class="ruby-h"><ruby>スケジュール<rt>schedule</rt></ruby></h2>
-          <div class="card-link">
-            <a href="https://timely-iota-eight.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) { if (/iPhone|iPad|iPod/.test(navigator.userAgent)) { event.preventDefault(); window.location.href = 'x-safari-https://timely-iota-eight.vercel.app/'; } else if (/Android/.test(navigator.userAgent)) { event.preventDefault(); window.location.href = 'intent://timely-iota-eight.vercel.app/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Ftimely-iota-eight.vercel.app%2F;end'; } }">
-              <img src="https://timely-iota-eight.vercel.app/icon-192.png" alt="Timely">
-              <span class="card-link-text">
-                <strong>Timely</strong>
-                <small>タムたちの予定を確認できるsecondz向けの非公式サポートアプリ。今日は何がTimelyかな？<br>
-                  ※外部サイトに移動します。<br>作成：かなで(@knd12310104)さん</small>
-              </span>
-            </a>
-          </div>
-        </section>
-
-        <!--サブスク再生-->
-        <section id="homeSubscriptionCard" class="home-card">
-          <h2 class="ruby-h">
-            <ruby>サブスク再生<rt>subscription</rt></ruby>
-          </h2>
-          <p class="home-extra-description">
-            せっかくなら1曲聞いていかない？<br><br>
-            ※Apple Music有料会員、Spotify Premium加入済みの方はStationheadもおすすめ！<br>
-            <button type="button" class="text-link-button open-stationhead-modal-button">詳しくはこちら</button>
-          </p>
-          <div class="home-subscription-select-area">
-            <select id="homeSubscriptionServiceSelect" class="home-request-song-select" aria-label="サブスクを選択">
-              <option value="spotify" selected>Spotify</option>
-              <option value="amazonMusic">Amazon Music</option>
-              <option value="appleMusic">Apple Music</option>
-              <option value="youtubeMusic">YouTube Music</option>
-              <option value="lineMusic">LINE MUSIC</option>
-            </select>
-            <select id="homeSubscriptionSongSelect" class="home-request-song-select" aria-label="曲を選択"></select>
-          </div>
-          <button id="homeSubscriptionPlayButton"  class="primary-button home-subscription-play-button" type="button">再生する</button>
         </section>
       
         <!--メンバーごと-->
@@ -503,6 +470,29 @@
           <div id="homeDailyExtraList" class="home-extra-task-list"></div>
         </section>
         
+        <!--サブスク再生-->
+        <section id="homeSubscriptionCard" class="home-card">
+          <h2 class="ruby-h">
+            <ruby>サブスク再生<rt>subscription</rt></ruby>
+          </h2>
+          <p class="home-extra-description">
+            せっかくなら1曲聞いていかない？<br><br>
+            ※Apple Music有料会員、Spotify Premium加入済みの方はStationheadもおすすめ！<br>
+            <button type="button" class="text-link-button open-stationhead-modal-button">詳しくはこちら</button>
+          </p>
+          <div class="home-subscription-select-area">
+            <select id="homeSubscriptionServiceSelect" class="home-request-song-select" aria-label="サブスクを選択">
+              <option value="spotify" selected>Spotify</option>
+              <option value="amazonMusic">Amazon Music</option>
+              <option value="appleMusic">Apple Music</option>
+              <option value="youtubeMusic">YouTube Music</option>
+              <option value="lineMusic">LINE MUSIC</option>
+            </select>
+            <select id="homeSubscriptionSongSelect" class="home-request-song-select" aria-label="曲を選択"></select>
+          </div>
+          <button id="homeSubscriptionPlayButton"  class="primary-button home-subscription-play-button" type="button">再生する</button>
+        </section>
+      
         <!--期間限定-->
         <section id="homeOnceMoreCard" class="home-card home-extra-task-card hidden">
           <h2 class="ruby-h"><ruby>期間限定<rt>limited task</rt></ruby></h2>
@@ -517,6 +507,21 @@
           <h2 class="ruby-h"><ruby>最近のタムごと<rt>information</rt></rt></ruby></h2>
           <div id="homeInfoList" class="home-list-box"></div>
         </section>
+       <!--secondzの便利ツール紹介-->
+        <section class="home-card schedule-timely">
+          <h2 class="ruby-h"><ruby>secondzの便利ツール紹介<rt>secondz tools</rt></ruby></h2>
+          <div class="card-link">
+            <a href="https://timely-iota-eight.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) { if (/iPhone|iPad|iPod/.test(navigator.userAgent)) { event.preventDefault(); window.location.href = 'x-safari-https://timely-iota-eight.vercel.app/'; } else if (/Android/.test(navigator.userAgent)) { event.preventDefault(); window.location.href = 'intent://timely-iota-eight.vercel.app/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Ftimely-iota-eight.vercel.app%2F;end'; } }">
+              <img src="https://timely-iota-eight.vercel.app/icon-192.png" alt="Timely">
+              <span class="card-link-text">
+                <strong>Timely</strong>
+                <small>タムたちの予定を確認できるsecondz向けの非公式サポートアプリ。今日は何がTimelyかな？<br>
+                  ※外部サイトに移動します。<br>作成：かなで(@knd12310104)さん</small>
+              </span>
+            </a>
+          </div>
+        </section>
+
         <!--フィードバック-->
         <section class="home-card">
           <h2 class="ruby-h"><ruby>ご意見ご感想<rt>Feedback</rt></rt></ruby></h2>

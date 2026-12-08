@@ -92,10 +92,10 @@ function renderRadioMode() {
     meta.className = "radio-mode-meta";
     meta.textContent = timeFormat.format(date) + "頃 / " + item.stationName;
     const title = document.createElement("h4");
-    title.textContent = item.songName;
+    title.textContent = item.programName || "番組名不明";
     const program = document.createElement("p");
     program.className = "radio-mode-program";
-    program.textContent = item.programName || "";
+    program.textContent = item.songName;
     body.append(meta, title, program);
     card.append(body);
     if (/^https:\/\/radiko\.jp\//.test(item.radikoUrl || "")) {

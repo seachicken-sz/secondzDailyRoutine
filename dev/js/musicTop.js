@@ -16,10 +16,6 @@ function getMusicTopCacheKey() {
 async function loadRequestRanking() {
   const area = document.getElementById("requestRankingArea");
 
-  if (!area) {
-    return;
-  }
-
   try {
     const response = await fetch(MUSIC_TOP_API_URL);
 
@@ -46,12 +42,10 @@ async function loadRequestRanking() {
     // リクエスト曲だけを順位順で上位3件に絞り、メインランキングへ表示する。
     const recentRequestItems = getDefaultHomeRequestSong() ? [getDefaultHomeRequestSong()] : [];
     
-    area.innerHTML = renderRequestRanking({
-      recentRequestItems,
-      usenRankingItems,
-    });
-    // innerHTML反映後に「応援の成果を見る」ボタンのイベントを設定する。
-    setupRequestRankingToggle();
+    if (area) {
+      area.innerHTML = renderRequestRanking({ recentRequestItems, usenRankingItems });
+      setupRequestRankingToggle();
+    }
   } catch (error) {
     console.error("request ranking load error", error);
 
@@ -59,10 +53,9 @@ async function loadRequestRanking() {
     renderSpotifyListenerInfo(null);
     renderUsenRankingInfo([]);
 
-    area.innerHTML =
-      '<p class="request-ranking-empty">USEN順位の読み込みに失敗しました。</p>';
+    if (area) area.innerHTML = '<p class="request-ranking-empty">USEN順位の読み込みに失敗しました。</p>';
   }
-  await loadHomeRadioOnair();
+  if (area) await loadHomeRadioOnair();
 }
 
 // Spotifyの月間リスナー数と、取得できている場合のみ前日比を表示する。

@@ -116,6 +116,12 @@ function bindHomeEvents() {
   // おかわりDaily直行リンク
   // ==================================================
   bindHomeDailyJumpEvents();
+  document.querySelectorAll("[data-home-scroll-target]").forEach(button => {
+    button.addEventListener("click", () => {
+      const id = button.dataset.homeScrollTarget;
+      scrollHomeToElement(id === "homeDailyExtraCard" && !isVisibleHomeSection(id) ? "homeSubscriptionCard" : id);
+    });
+  });
 
   // ==================================================
   // ホーム限定：上に戻るボタン
@@ -1548,6 +1554,9 @@ function bindHomeMenuAnchorEvents() {
         homeStepElement.scrollTo({ top: 0, behavior: "smooth" });
       } else if (mode === "usen") {
         setUsenModeEnabled(true);
+        homeStepElement.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (mode === "radio") {
+        setRadioModeEnabled(true);
         homeStepElement.scrollTo({ top: 0, behavior: "smooth" });
       }
     });
