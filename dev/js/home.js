@@ -19,6 +19,7 @@ function bindHomeEvents() {
   }
   document.fonts?.ready.then(fitRoutineStartButtonLabel);
   document.getElementById("routineStartChoice")?.addEventListener("change", (event) => {
+    saveRoutineStartPreference(event.target.value);
     refreshRoutineModeChoice();
   });
   addClickEvent(document.getElementById("routineSelectSettingsLink"), () => {

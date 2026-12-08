@@ -432,21 +432,41 @@ function getRoutineStartStatus(settings = getSelectModeSettings()) {
   };
 }
 
+let routineStartPreference = null;
+let routineStartPreferenceLoaded = false;
+
+function getRoutineStartPreference() {
+  if (!routineStartPreferenceLoaded) {
+    routineStartPreferenceLoaded = true;
+    try { routineStartPreference = localStorage.getItem(STORAGE_KEYS.routineStartPreference); } catch (error) { console.warn("開始モードの読み込み失敗", error); }
+  }
+  return routineStartPreference;
+}
+
+function saveRoutineStartPreference(mode) {
+  routineStartPreference = ["auto", "restart"].includes(mode) ? "normal" : mode;
+  routineStartPreferenceLoaded = true;
+  try { localStorage.setItem(STORAGE_KEYS.routineStartPreference, routineStartPreference); } catch (error) { console.warn("開始モードの保存失敗", error); }
+}
+
 function updateStartRoutineButtonLabel() {
   if (!startRoutineButtonElement) return;
   const choice = document.getElementById("routineStartChoice");
   if (!choice) return;
   const previous = choice.value;
-  const settings = getSelectModeSettings();
   const remaining = getRemainingRoutineStatus();
   const done = (state.dailyGroups || []).some(group => !group.localFlag && group.items?.some(isDailyTaskDone)) || remaining.usenDone;
   const allClear = typeof getReward01Eligibility === "function" && getReward01Eligibility().eligible;
   const options = allClear ? [["reward","ALL CLEAR！"],["restart","最初から"],["select","セレクトモードで始める"]] : done ? [["restart","最初から"],["resume","もう少しやる？"]] : [["auto","開始する"]];
   if (!allClear) options.push(["select","セレクトモードで始める"],["easyRequest","簡単ラジリクだけで始める"],["broadcastRequest","放送に合わせてリクエスト"]);
   choice.replaceChildren(...options.map(([value,label]) => new Option(label,value)));
-  const preferred = allClear ? "reward" : settings.enabled && hasRunnableSelectModeSelection(settings) ? "select" : done ? "resume" : "auto";
+  const fallback = allClear || done ? "restart" : "auto";
+  const saved = getRoutineStartPreference();
+  const preferred = saved === "normal" ? fallback : saved;
   const newlyAllClear = allClear && choice.dataset.allClear !== "true";
-  choice.value = !newlyAllClear && options.some(x => x[0] === previous) && choice.dataset.initialized === "true" ? previous : preferred;
+  const keepReward = allClear && previous === "reward" && choice.dataset.initialized === "true";
+  choice.value = newlyAllClear || keepReward ? "reward" :
+    preferred && options.some(x => x[0] === preferred) && getRoutineModeAvailability(preferred).enabled ? preferred : fallback;
   choice.dataset.initialized = "true";
   choice.dataset.allClear = String(allClear);
   choice.parentElement.classList.remove("hidden");
@@ -462,8 +482,9 @@ function getRoutineModeAvailability(mode) {
     return { enabled, count: null, needsSetup: !enabled, setupStatus: configured && !settings.enabled ? "OFF" : "未設定" };
   }
   if (mode === "resume") {
-    const count = getRemainingRoutineStatus().remainingTaskKeys.length;
-    return { enabled: count > 0, count };
+    const remaining = getRemainingRoutineStatus();
+    const count = remaining.remainingTaskKeys.length + (remaining.usenDone ? 0 : 1);
+    return { enabled: remaining.enabled, count };
   }
   if (["easyRequest", "broadcastRequest"].includes(mode)) {
     const count = getSpecialRoutineItems(mode).length;

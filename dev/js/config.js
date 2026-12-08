@@ -42,6 +42,7 @@ const STORAGE_KEYS = {
   tverModeEnabled: "secondzDailyRoutineTverModeEnabled",
   tverModeDefault: "secondzDailyRoutineTverModeDefault",
   homeDefaultMode: "secondzDailyRoutineHomeDefaultMode",
+  routineStartPreference: "secondzDailyRoutineStartPreference",
 };
 // ==================================================
 // 定数 - 実行モード
