@@ -1360,15 +1360,20 @@
 .home-check-mode-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 360px) { .home-mode-switcher.check-mode-tab-nav .home-mode-button { gap: 2px; } .home-mode-switcher.check-mode-tab-nav .home-mode-button span { font-size: 9px; } }
 
-/* ホーム：日々の応援の後に成果と追加応援のショートカット */
+/* ホーム：成果と追加応援の目次カード */
 .home-shortcut-section { width: 100%; flex-shrink: 0; box-sizing: border-box; margin: 0; }
-.home-shortcut-section + .home-shortcut-section { border-top: 1px solid var(--color-border); margin-top: 14px; padding-top: 14px; }
+.home-shortcut-section + .home-shortcut-section { border-top: 1px solid var(--color-border); border-top-color: color-mix(in srgb, var(--color-border) 50%, transparent); margin-top: 14px; padding-top: 14px; }
 .home-shortcut-card .home-shortcut-section > h2 { margin: 0 0 10px; text-align: left; color: var(--color-text); font-size: 17px; font-weight: 800; }
-.home-shortcut-section .home-check-mode-links { margin: 0; padding: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.home-shortcut-section .home-check-mode-links .home-check-mode-link { flex-direction: column; gap: 4px; padding: 7px 2px; font-size: 11px; }
-.home-more-support-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0; }
-.home-more-support-links .home-check-mode-link { flex-direction: row; gap: 5px; padding: 9px 2px; font-size: 11px; }
-.home-more-support-links .home-shortcut-chevron { font-size: 10px; }
-@media (max-width: 350px) { .home-more-support-links { gap: 6px; } .home-more-support-links .home-check-mode-link { font-size: 10px; gap: 3px; } }
+.home-shortcut-section .home-check-mode-links { margin: 0; padding: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.home-shortcut-card .home-check-mode-link { background: transparent; border: 0; box-shadow: none; color: var(--color-text); font-size: 12px; }
+.home-shortcut-section .home-check-mode-links .home-check-mode-link { flex-direction: column; gap: 6px; min-height: 56px; padding: 5px 0; }
+.home-shortcut-card .home-check-mode-link i { color: var(--color-brand); }
+.home-shortcut-section .home-check-mode-links .home-check-mode-link i { font-size: 23px; }
+.home-more-support-links { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; }
+.home-shortcut-card .home-more-support-links .home-check-mode-link { display: flex; flex-direction: row; justify-content: flex-start; min-height: 44px; gap: 10px; padding: 8px 4px; border-radius: 6px; font-size: 13px; text-align: left; }
+.home-more-support-links .home-check-mode-link span { flex: 1; }
+.home-shortcut-card .home-more-support-links .home-shortcut-chevron { margin-left: auto; font-size: 12px; color: var(--color-text-muted); }
+.home-shortcut-card .home-check-mode-link:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+.home-shortcut-card .home-check-mode-link:active { background: var(--color-brand-soft); }
+@media (max-width: 350px) { .home-shortcut-card .home-check-mode-links .home-check-mode-link { font-size: 11px; } }
 
-.home-shortcut-card .home-check-mode-link { box-shadow: none; }
