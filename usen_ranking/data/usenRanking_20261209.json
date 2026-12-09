@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "dataType": "usen-ranking-history",
+  "period": {
+    "date": "20261209",
+    "startAt": "2026-12-09T18:00:00+09:00",
+    "endAt": "2026-12-16T18:00:00+09:00"
+  },
+  "latestCapturedAt": "2026-12-09T18:20:15+09:00",
+  "snapshotCount": 1,
+  "snapshots": [
+    "2026-12-09T18:20:15+09:00"
+  ],
+  "songs": [
+    {
+      "songId": "6981487",
+      "songTitle": "本当のことを言うと",
+      "url": "https://usen.oshireq.com/song/6981487",
+      "currentRank": 16,
+      "bestRank": 16,
+      "worstRank": 16,
+      "firstSeenAt": "2026-12-09T18:20:15+09:00",
+      "lastSeenAt": "2026-12-09T18:20:15+09:00",
+      "points": [
+        {
+          "capturedAt": "2026-12-09T18:20:15+09:00",
+          "rank": 16
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-09T18:21:04+09:00",
+  "rowCount": 1,
+  "songCount": 1
+}
