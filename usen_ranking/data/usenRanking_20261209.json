@@ -6,24 +6,25 @@
     "startAt": "2026-12-09T18:00:00+09:00",
     "endAt": "2026-12-16T18:00:00+09:00"
   },
-  "latestCapturedAt": "2026-12-09T21:20:13+09:00",
-  "snapshotCount": 4,
+  "latestCapturedAt": "2026-12-09T22:20:12+09:00",
+  "snapshotCount": 5,
   "snapshots": [
     "2026-12-09T18:20:15+09:00",
     "2026-12-09T19:20:14+09:00",
     "2026-12-09T20:20:13+09:00",
-    "2026-12-09T21:20:13+09:00"
+    "2026-12-09T21:20:13+09:00",
+    "2026-12-09T22:20:12+09:00"
   ],
   "songs": [
     {
       "songId": "6981487",
       "songTitle": "本当のことを言うと",
       "url": "https://usen.oshireq.com/song/6981487",
-      "currentRank": 8,
+      "currentRank": 9,
       "bestRank": 7,
       "worstRank": 16,
       "firstSeenAt": "2026-12-09T18:20:15+09:00",
-      "lastSeenAt": "2026-12-09T21:20:13+09:00",
+      "lastSeenAt": "2026-12-09T22:20:12+09:00",
       "points": [
         {
           "capturedAt": "2026-12-09T18:20:15+09:00",
@@ -40,11 +41,15 @@
         {
           "capturedAt": "2026-12-09T21:20:13+09:00",
           "rank": 8
+        },
+        {
+          "capturedAt": "2026-12-09T22:20:12+09:00",
+          "rank": 9
         }
       ]
     }
   ],
-  "updatedAt": "2026-12-09T21:20:57+09:00",
-  "rowCount": 4,
+  "updatedAt": "2026-12-09T22:21:00+09:00",
+  "rowCount": 5,
   "songCount": 1
 }
