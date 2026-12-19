@@ -11,7 +11,7 @@
       "url": "https://open.spotify.com/track/4J8JcQBWtKRpFC2ck4W0Fw",
       "count": 39,
       "users": 32,
-      "updatedAt": "2026/12/20 00:20:53"
+      "updatedAt": "2026/12/20 01:20:40"
     },
     {
       "rangeLabel": "過去3日",
@@ -24,10 +24,36 @@
       "url": "",
       "count": 143,
       "users": 75,
-      "updatedAt": "2026/12/20 00:20:53"
+      "updatedAt": "2026/12/20 01:20:40"
+    },
+    {
+      "rangeLabel": "過去3日",
+      "rangeStart": "2026/12/18 00:00:00",
+      "rangeEnd": "2026/12/20 00:00:00",
+      "taskType": "requestSong",
+      "rank": 2,
+      "itemId": "",
+      "title": "KNOCK KNOCK KNOCK",
+      "url": "",
+      "count": 1,
+      "users": 1,
+      "updatedAt": "2026/12/20 01:20:40"
     }
   ],
   "weeklyMusicTop": [
+    {
+      "weekLabel": "今週",
+      "weekStart": "2026/12/20 00:00:00",
+      "weekEnd": "2026/12/26 00:00:00",
+      "taskType": "requestSong",
+      "rank": 1,
+      "itemId": "",
+      "title": "KNOCK KNOCK KNOCK",
+      "url": "",
+      "count": 1,
+      "users": 1,
+      "updatedAt": "2026/12/20 01:20:40"
+    },
     {
       "weekLabel": "先週",
       "weekStart": "2026/12/13 00:00:00",
@@ -39,7 +65,7 @@
       "url": "https://open.spotify.com/track/4J8JcQBWtKRpFC2ck4W0Fw",
       "count": 182,
       "users": 83,
-      "updatedAt": "2026/12/20 00:20:53"
+      "updatedAt": "2026/12/20 01:20:40"
     },
     {
       "weekLabel": "先週",
@@ -52,7 +78,7 @@
       "url": "",
       "count": 593,
       "users": 163,
-      "updatedAt": "2026/12/20 00:20:53"
+      "updatedAt": "2026/12/20 01:20:40"
     },
     {
       "weekLabel": "先週",
@@ -65,22 +91,22 @@
       "url": "",
       "count": 2,
       "users": 2,
-      "updatedAt": "2026/12/20 00:20:53"
+      "updatedAt": "2026/12/20 01:20:40"
     }
   ],
   "latestUsenRanking": [
     {
       "date": "2026/12/20 00:00:00",
-      "hour": "1899/12/30 00:00:00",
-      "capturedHour": "2026-12-20T00:00:00+09:00",
+      "hour": "1899/12/30 01:00:00",
+      "capturedHour": "2026-12-20T01:00:00+09:00",
       "artist": "timelesz",
       "rank": 9,
       "songTitle": "本当のことを言うと",
       "songId": 6981487,
       "url": "https://usen.oshireq.com/song/6981487",
       "sourceUrl": "https://usen.oshireq.com/",
-      "createdAt": "2026-12-20T00:20:05+09:00",
-      "updatedAt": "2026/12/20 00:20:54"
+      "createdAt": "2026-12-20T01:20:11+09:00",
+      "updatedAt": "2026/12/20 01:20:42"
     }
   ],
   "spotifyListener": {
@@ -96,7 +122,7 @@
     "diff": 0,
     "sourceUrl": "https://open.spotify.com/intl-ja/artist/1ZFfhzyXjPvbzSYPlCIwo3",
     "createdAt": "2026-12-19T06:32:48+09:00",
-    "updatedAt": "2026/12/20 00:20:54"
+    "updatedAt": "2026/12/20 01:20:42"
   },
-  "updatedAt": "2026/12/20 00:20:55"
+  "updatedAt": "2026/12/20 01:20:43"
 }
