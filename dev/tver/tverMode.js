@@ -3,7 +3,8 @@
 function getHomeDefaultMode() {
   try {
     const mode = localStorage.getItem(STORAGE_KEYS.homeDefaultMode);
-    if (mode === "normal" || mode === "tver" || mode === "dreampass" || mode === "usen" || mode === "radio") return mode;
+    if (mode === "radio") { localStorage.setItem(STORAGE_KEYS.homeDefaultMode, "usen"); return "usen"; }
+    if (mode === "normal" || mode === "tver" || mode === "dreampass" || mode === "usen") return mode;
     // TVer単独だった旧設定から一度だけ移行する。
     const legacy = localStorage.getItem(STORAGE_KEYS.tverModeDefault);
     const migrated = legacy === "true" ||
@@ -115,8 +116,7 @@ function syncHomeModeButtons() {
   const dream = !document.getElementById("dreamPassModeContent")?.classList.contains("hidden");
   const tver = !document.getElementById("tverModeContent")?.classList.contains("hidden");
   const usen = !document.getElementById("usenModeContent")?.classList.contains("hidden");
-  const radio = !document.getElementById("radioModeContent")?.classList.contains("hidden");
-  const active = radio ? "radio" : usen ? "usen" : dream ? "dreampass" : tver ? "tver" : "home";
+  const active = usen ? "usen" : dream ? "dreampass" : tver ? "tver" : "home";
   document.querySelectorAll(".check-mode-tab-nav [data-home-mode]").forEach(button => {
     const selected = button.dataset.homeMode === active;
     button.setAttribute("aria-pressed", String(selected));

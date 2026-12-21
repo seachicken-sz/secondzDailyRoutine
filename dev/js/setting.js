@@ -416,7 +416,7 @@ function bindRoutineMusicSettingsEvents() {
     refreshRoutineMusicSettingsUi();
   });
   document.getElementById("settingOpenUsenModeButton")?.addEventListener("click", () => {
-    if (closeSettingModal() !== false) setUsenModeEnabled(true);
+    if (closeSettingModal() !== false) { usenModeSetTab("request"); setUsenModeEnabled(true); }
   });
 }
 function refreshSpotifyActionButtons() {

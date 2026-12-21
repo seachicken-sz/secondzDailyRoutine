@@ -55,3 +55,33 @@
 .usen-mode-search-clear:focus-visible { outline: 2px solid var(--color-brand); outline-offset: -2px; border-radius: 8px; }
 
 .usen-mode-extra-vote-item > [data-oshireq-map-favorite].secondary-button { border-radius: 999px; margin-top: 10px; box-sizing: border-box; }
+
+/* 統合オンエア実績 */
+#usenModeContent .usen-mode-filter-row { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#usenModeContent .usen-mode-filter-row button { padding-inline: 6px; }
+#usenModeContent .onair-song-group { min-width: 0; }
+#usenModeContent .onair-song-title { display:flex; align-items:center; flex:1; flex-wrap:wrap; gap:4px 8px; min-width:0; min-height:48px; padding:8px 0; text-align:left; border:0; background:transparent; color:var(--color-text); font:inherit; }
+#usenModeContent button.onair-song-title { cursor:pointer; }
+#usenModeContent .onair-song-title .usen-mode-song-name { flex:1 1 90px; }
+#usenModeContent .onair-song-title[aria-expanded="true"] > i { transform:rotate(180deg); }
+#usenModeContent .onair-result-label { flex:none; font-size:11px; font-weight:700; color:var(--color-brand); white-space:nowrap; }
+#usenModeContent .onair-request-link { padding:7px 6px; font-size:10px; white-space:nowrap; }
+#usenModeContent .onair-song-detail { border:1px solid var(--color-border); border-radius:8px; padding:10px; margin-top:4px; }
+#usenModeContent .onair-song-usen { display:grid; gap:4px; margin:0 0 8px; font-size:13px; }
+#usenModeContent .onair-song-radio { display:grid; gap:8px; }
+#usenModeContent .onair-song-radio h4 { margin:0; }
+#usenModeContent .radio-mode-card { gap:5px; padding:10px; flex-wrap:wrap; }
+#usenModeContent .radio-mode-card-body { flex:1 1 140px; }
+#usenModeContent .radio-mode-listen { padding:7px 8px; cursor:pointer; }
+#usenModeContent .onair-rank-row { padding:10px 4px; border-bottom:1px solid var(--color-border); }
+#usenModeContent .onair-rank-title { display:block; overflow-wrap:anywhere; }
+#usenModeContent .onair-rank-values { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px; margin-top:6px; color:var(--color-text-muted); }
+#usenModeContent .onair-rank-values b { color:var(--color-text); white-space:nowrap; }
+#usenModeContent .onair-broadcast { font-size:12px; color:var(--color-brand); margin:5px 0 0; }
+#usenModeContent .onair-results-controls { display:grid; gap:6px; margin-bottom:14px; }
+#usenModeContent .onair-results-controls .usen-mode-filter-row { margin:0; }
+#usenModeContent .onair-results-controls label { font-size:12px; }
+
+/* 統合後のモード数に合わせて余分な空き列をなくす */
+.home-mode-switcher.check-mode-tab-nav { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.home-check-mode-links, .home-shortcut-section .home-check-mode-links { grid-template-columns:repeat(3,minmax(0,1fr)); }
