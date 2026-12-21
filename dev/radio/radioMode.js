@@ -2,13 +2,28 @@
 let radioModeItems = [];
 let radioModeRequest = 0;
 let radioModeLoaded = false;
+const RADIO_MODE_DISPLAY_MS = 7 * 86400000;
+function getRecentRadioModeItems(now = Date.now()) {
+  return radioModeItems.filter(item => {
+    const age = now - Date.parse(item.onairAt);
+    return Number.isFinite(age) && age >= 0 && age < RADIO_MODE_DISPLAY_MS;
+  });
+}
 
 function initializeRadioMode() {
   document.getElementById("radioModeDefaultCheckbox")?.addEventListener("change", event => setHomeDefaultMode(event.target.checked ? "radio" : "normal", "radio"));
-  document.getElementById("radioModeSongFilter")?.addEventListener("change",()=>{usenModeRenderRanks();renderRadioMode();});
+  document.getElementById("radioModeSongFilter")?.addEventListener("change",renderRadioMode);
   document.getElementById("radioModeSortOrder")?.addEventListener("change", renderRadioMode);
   syncHomeDefaultModeCheckboxes();
-
+  // 画面を開いたまま放送期限を迎えた場合も表示を更新する。
+  let lastCount = getRecentRadioModeItems().length;
+  setInterval(() => {
+    const count = getRecentRadioModeItems().length;
+    if (lastCount === count) return;
+    lastCount = count;
+    if (document.getElementById("usenModeContent")?.classList.contains("hidden")) return;
+    usenModeRefreshResultFilter(); usenModeRenderSongs(); renderRadioMode();
+  }, 30000);
 }
 
 function hideRadioModeContent() {
@@ -46,7 +61,8 @@ function renderRadioMode() {
   const list = document.getElementById("radioModeList");
   if (!list || !radioModeLoaded) return;
   const oldest = document.getElementById("radioModeSortOrder")?.value === "oldest";
-  const items = radioModeItems.filter(item => usenModeResultVisible(item.songName)).sort((a,b) => (Date.parse(b.onairAt) - Date.parse(a.onairAt)) * (oldest ? -1 : 1));
+  const song = document.getElementById("radioModeSongFilter")?.value || "";
+  const items = getRecentRadioModeItems().filter(item => (!song || usenSongNameKey(item.songName) === usenSongNameKey(song)) && usenModeResultVisible(item.songName)).sort((a,b) => (Date.parse(b.onairAt) - Date.parse(a.onairAt)) * (oldest ? -1 : 1));
   const count = document.getElementById("radioModeCount");
   if (count) count.textContent = "確認済みのオンエア：" + items.length + "件";
   list.replaceChildren();
@@ -100,13 +116,5 @@ function createRadioModeCard(item,includeDate=false) {
       card.append(link);
     }
 
-  const share=document.createElement("button");
-  share.type="button";share.className="radio-mode-listen";share.textContent="共有";
-  share.addEventListener("click",async()=>{
-    const url=/^https:\/\/radiko\.jp\//.test(item.radikoUrl||"")?item.radikoUrl:"";
-    const text="📻 timelesz「"+item.songName+"」オンエア情報\n"+dayFormat.format(date)+" "+timeFormat.format(date)+" "+item.stationName+"\n"+(item.programName||"")+(url?"\n"+url:"")+"\n#SZラジOA";
-    try { if(navigator.share)await navigator.share({text});else {await navigator.clipboard.writeText(text);share.textContent="コピー済み";setTimeout(()=>{share.textContent="共有";},1500);} }catch(error){if(error.name!=="AbortError")alert("共有できませんでした。");}
-  });
-  card.append(share);
   return card;
 }

@@ -640,10 +640,10 @@
         <label class="usen-mode-default-setting" for="usenModeDefaultCheckbox"><input id="usenModeDefaultCheckbox" type="checkbox"><span>起動時にこの画面を表示する</span></label>
       </header>
       <nav class="usen-mode-inner-tabs" role="tablist" aria-label="オンエア実績の表示切り替え">
-        <button id="usenRankingTab" type="button" role="tab" aria-controls="usenRankingPanel" aria-selected="true">オンエア実績</button>
-        <button id="usenRequestTab" type="button" role="tab" aria-controls="usenRequestPanel" aria-selected="false">楽曲別</button>
+        <button id="usenRequestTab" type="button" role="tab" aria-controls="usenRequestPanel" aria-selected="true">楽曲別</button>
+        <button id="usenRankingTab" type="button" role="tab" aria-controls="usenRankingPanel" aria-selected="false">オンエア実績</button>
       </nav>
-      <section id="usenRequestPanel" class="hidden" role="tabpanel" aria-labelledby="usenRequestTab">
+      <section id="usenRequestPanel" role="tabpanel" aria-labelledby="usenRequestTab">
         <details class="usen-mode-extra-votes">
           <summary>もう一回投票チャンスがあるかも…？</summary>
           <div class="usen-mode-extra-votes-body">
@@ -669,25 +669,21 @@
         <div id="usenRequestSongs" class="usen-mode-song-list"></div>
         <p id="usenRequestStatus" class="usen-mode-caption" aria-live="polite"></p>
       </section>
-      <section id="usenRankingPanel" role="tabpanel" aria-labelledby="usenRankingTab">
+      <section id="usenRankingPanel" class="hidden" role="tabpanel" aria-labelledby="usenRankingTab">
         <div class="onair-results-controls">
           <div class="usen-mode-filter-row" role="group" aria-label="実績の種類"><button type="button" data-onair-service="all" class="active" aria-pressed="true">すべて</button><button type="button" data-onair-service="usen" aria-pressed="false">USEN</button><button type="button" data-onair-service="radio" aria-pressed="false">ラジオ</button></div>
-          <label class="check-mode-sort-label">楽曲<select id="radioModeSongFilter" class="check-mode-sort-select"><option value="">すべての曲</option></select></label>
           <label><input type="checkbox" id="onairFavoriteOnly"> お気に入りのみ</label>
         </div>
         <div id="onairUsenResults">
         <div class="usen-mode-section-heading usen-mode-ranking-heading"><h3>USEN推し活リクエスト</h3><span id="usenRankingUpdated">最終取得 --</span></div>
         <div id="usenCurrentRanks" class="usen-mode-rank-list"></div>
         <p id="usenFixedRankingStatus" class="usen-mode-caption" aria-live="polite"></p>
-        <div class="usen-mode-section-heading"><h3>今週分のグラフ</h3></div>
-        <div id="usenChartEmpty" class="usen-mode-caption hidden">今週の順位データはありません。</div>
-        <div class="usen-mode-chart-wrap"><canvas id="usenWeeklyChart" aria-label="今週分の順位推移グラフ" role="img"></canvas></div>
-        <div id="usenChartLegend" class="usen-mode-chart-legend"></div>
         <a class="primary-button usen-mode-details-link" href="../usen_ranking/">詳しく見る</a>
         </div>
         <div id="onairRadioResults"><div class="usen-mode-section-heading"><h3>ラジオオンエア</h3></div>
-      <p class="radio-mode-note">確認できたオンエア実績を掲載しています。すべての放送を網羅するものではありません。</p>
+      <p class="radio-mode-note">放送から1週間以内の確認できたオンエア実績を掲載しています。すべての放送を網羅するものではありません。</p>
       <div class="check-mode-controls radio-mode-controls">
+          <label class="check-mode-sort-label">楽曲<select id="radioModeSongFilter" class="check-mode-sort-select"><option value="">すべての曲</option></select></label>
         <label class="check-mode-sort-label">並び順<select id="radioModeSortOrder" class="check-mode-sort-select"><option value="newest">新しい順</option><option value="oldest">古い順</option></select></label>
       </div>
       <p id="radioModeCount" class="radio-mode-count" aria-live="polite"></p>

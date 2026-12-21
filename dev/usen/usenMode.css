@@ -85,3 +85,6 @@
 /* 統合後のモード数に合わせて余分な空き列をなくす */
 .home-mode-switcher.check-mode-tab-nav { grid-template-columns:repeat(4,minmax(0,1fr)); }
 .home-check-mode-links, .home-shortcut-section .home-check-mode-links { grid-template-columns:repeat(3,minmax(0,1fr)); }
+
+/* 順位詳細とラジオ実績の区切り */
+#usenModeContent .usen-mode-details-link { margin-bottom: 24px; }
