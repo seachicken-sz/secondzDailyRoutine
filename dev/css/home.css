@@ -1369,9 +1369,10 @@
 .home-shortcut-section .home-check-mode-links .home-check-mode-link { flex-direction: column; gap: 6px; min-height: 56px; padding: 5px 0; }
 .home-shortcut-card .home-check-mode-link i { color: var(--color-brand); }
 .home-shortcut-section .home-check-mode-links .home-check-mode-link i { font-size: 23px; }
-.home-more-support-links { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; }
+.home-more-support-links { display: flex; flex-wrap: wrap; gap: 0 8px; padding: 0; }
+.home-shortcut-card .home-more-support-links > .home-check-mode-link { flex: 1 1 160px; min-width: min(100%, 160px); }
 .home-shortcut-card .home-more-support-links .home-check-mode-link { display: flex; flex-direction: row; justify-content: flex-start; min-height: 44px; gap: 10px; padding: 8px 4px; border-radius: 6px; font-size: 13px; text-align: left; }
-.home-more-support-links .home-check-mode-link span { flex: 1; }
+.home-more-support-links .home-check-mode-link span { flex: 1; white-space: nowrap; }
 .home-shortcut-card .home-more-support-links .home-shortcut-chevron { margin-left: auto; font-size: 12px; color: var(--color-text-muted); }
 .home-shortcut-card .home-check-mode-link:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
 .home-shortcut-card .home-check-mode-link:active { background: var(--color-brand-soft); }
