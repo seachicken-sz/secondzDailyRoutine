@@ -120,7 +120,7 @@
             <button type="button" class="home-menu-item home-menu-page-link home-menu-mode-link" data-home-menu-mode="dreampass">
               <span><i class="bi bi-ticket-perforated"></i>ドリパスチェックモード</span>
             </button>
-            <button type="button" class="home-menu-item home-menu-page-link home-menu-mode-link" data-home-menu-mode="usen"><span><i class="bi bi-broadcast"></i>応援、届いてるかな？</span></button>
+            <button type="button" class="home-menu-item home-menu-page-link home-menu-mode-link" data-home-menu-mode="usen"><span><i class="bi bi-broadcast"></i>オンエアチェックモード</span></button>
 
           </section>
           <section class="home-menu-accordion">
@@ -336,7 +336,7 @@
           <button type="button" class="home-check-mode-link" data-home-mode="dreampass">
             <i class="bi bi-ticket-perforated" aria-hidden="true"></i><span>ドリパス</span>
           </button>
-          <button type="button" class="home-check-mode-link" data-home-mode="usen"><i class="bi bi-broadcast" aria-hidden="true"></i><span>オンエア</span></button>
+          <button type="button" class="home-check-mode-link" data-home-mode="usen" aria-label="オンエアチェックモードを表示"><i class="bi bi-broadcast" aria-hidden="true"></i><span>オンエア<wbr>チェックモード</span></button>
 
         </div>
         </div>
@@ -572,7 +572,7 @@
           <button id="dreamPassModeToggleButton" data-home-mode="dreampass" type="button" class="home-mode-button" aria-label="ドリパスチェックモードを表示" aria-pressed="false" title="ドリパス">
             <i class="bi bi-ticket-perforated" aria-hidden="true"></i><span>ドリパス</span>
           </button>
-          <button data-home-mode="usen" type="button" class="home-mode-button" aria-label="応援、届いてるかな？を表示" aria-pressed="false" title="オンエア実績"><i class="bi bi-broadcast" aria-hidden="true"></i><span>オンエア</span></button>
+          <button data-home-mode="usen" type="button" class="home-mode-button" aria-label="オンエアチェックモードを表示" aria-pressed="false" title="オンエアチェックモード"><i class="bi bi-broadcast" aria-hidden="true"></i><span>オンエア<wbr>チェックモード</span></button>
 
         </div>
         <div class="tver-mode-header-meta">
@@ -612,7 +612,7 @@
           <button data-home-mode="dreampass" type="button" class="home-mode-button" aria-label="ドリパスチェックモードを表示" aria-pressed="false" title="ドリパス">
             <i class="bi bi-ticket-perforated" aria-hidden="true"></i><span>ドリパス</span>
           </button>
-          <button data-home-mode="usen" type="button" class="home-mode-button" aria-label="応援、届いてるかな？を表示" aria-pressed="false" title="オンエア実績"><i class="bi bi-broadcast" aria-hidden="true"></i><span>オンエア</span></button>
+          <button data-home-mode="usen" type="button" class="home-mode-button" aria-label="オンエアチェックモードを表示" aria-pressed="false" title="オンエアチェックモード"><i class="bi bi-broadcast" aria-hidden="true"></i><span>オンエア<wbr>チェックモード</span></button>
 
         </div>
         <label class="dream-pass-default-setting" for="dreamPassModeDefaultCheckbox">
@@ -626,15 +626,15 @@
       <div id="dreamPassModeList"></div>
     </div>
     
-    <!-- 応援、届いてるかな？（devのみ） -->
+    <!-- オンエアチェックモード（devのみ） -->
     <div id="usenModeContent" class="hidden">
       <header class="usen-mode-header">
-        <h2>応援、届いてるかな？</h2>
+        <h2>オンエアチェックモード</h2>
         <div class="home-mode-switcher check-mode-tab-nav" role="group" aria-label="表示モード切り替え">
           <button data-home-mode="home" type="button" class="home-mode-button"><i class="bi bi-house" aria-hidden="true"></i><span>HOME</span></button>
           <button data-home-mode="tver" type="button" class="home-mode-button"><i class="bi bi-tv" aria-hidden="true"></i><span>TVer</span></button>
           <button data-home-mode="dreampass" type="button" class="home-mode-button"><i class="bi bi-ticket-perforated" aria-hidden="true"></i><span>ドリパス</span></button>
-          <button data-home-mode="usen" type="button" class="home-mode-button"><i class="bi bi-broadcast" aria-hidden="true"></i><span>オンエア</span></button>
+          <button data-home-mode="usen" aria-label="オンエアチェックモードを表示" type="button" class="home-mode-button"><i class="bi bi-broadcast" aria-hidden="true"></i><span>オンエア<wbr>チェックモード</span></button>
 
         </div>
         <label class="usen-mode-default-setting" for="usenModeDefaultCheckbox"><input id="usenModeDefaultCheckbox" type="checkbox"><span>起動時にこの画面を表示する</span></label>
@@ -1559,8 +1559,8 @@
           <label id="usenRoutineFavoritesOption" class="setting-radio-card"><input type="radio" name="usenRoutineSetting" value="favorites"><span><strong>お気に入り曲を固定表示する</strong><small>おすすめ曲の代わりにお気に入り曲を表示</small></span></label>
         </div></fieldset>
         <p class="select-mode-auto-save-note">変更内容は自動で保存されます。</p>
-        <p class="setting-routine-note">お気に入り曲は応援、届いてるかな？から設定できます。</p>
-        <button type="button" id="settingOpenUsenModeButton" class="secondary-button setting-routine-navigation">応援、届いてるかな？を開く</button>
+        <p class="setting-routine-note">お気に入り曲はオンエアチェックモードから設定できます。</p>
+        <button type="button" id="settingOpenUsenModeButton" class="secondary-button setting-routine-navigation">オンエアチェックモードを開く</button>
         <button type="button" class="primary-button setting-save-close-button" data-setting-save-close>保存して閉じる</button>
       </section>
       <section id="bgmRoutineSettingSection" class="setting-section hidden">
@@ -1838,7 +1838,7 @@
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./tver/tverMode.js") + '" defer><' + '/script>');</script>
 <!-- ドリパスチェックモード -->
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./dreampass/dreamPassMode.js") + '" defer><' + '/script>');</script>
-<!-- 応援、届いてるかな？ -->
+<!-- オンエアチェックモード -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./usen/usenMode.js") + '" defer><' + '/script>');</script>
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./radio/radioMode.js") + '" defer><' + '/script>');</script>

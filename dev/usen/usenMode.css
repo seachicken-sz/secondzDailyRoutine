@@ -86,3 +86,6 @@
 
 /* 順位詳細とラジオ実績の区切り */
 #usenModeContent .usen-mode-details-link { margin-bottom: 24px; }
+
+/* 正式名称が狭い画面でも収まるようにする */
+.check-mode-tab-nav [data-home-mode="usen"] span, .home-check-mode-links [data-home-mode="usen"] span { min-width:0; white-space:normal; overflow-wrap:anywhere; line-height:1.2; }
