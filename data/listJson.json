@@ -22,7 +22,7 @@
         "request-input": "メッセージ&リクエスト",
         "comment": "①ラジオネームなど、フォームの必須項目を入力\n②「メッセージ&リクエスト」にコピーされたリクエスト文を貼り付け",
         "input-flag": true,
-        "message-flag": false,
+        "message-flag": true,
         "resetType": "broadcast",
         "broadcast": [
           {
