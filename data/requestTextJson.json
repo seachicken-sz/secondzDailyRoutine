@@ -394,22 +394,42 @@
   },
   "text-luckyfm-sunday": {
     "programName": "Sundayミュージックオンリクエスト",
-    "text": [
-      "こんばんは！timeleszの「musicname」をリクエストします。",
-      "日曜日の夜に、timeleszの「musicname」をお願いします。",
-      "timeleszの「musicname」が聴きたいです！よろしくお願いします。",
-      "今夜の一曲に、timeleszの「musicname」をリクエストします。",
-      "timeleszの「musicname」を流していただけたら嬉しいです。"
-    ],
+    "text": "こんばんは！timeleszの「musicname」をリクエストします。",
     "localFlag": true
   },
   "text-fmy-sparkinmorning": {
     "programName": "SPARKIN' MORNING",
-    "text": [
-      "おはようございます！timeleszの「musicname」をリクエストします。",
-      "スパモニ Weekly Playlistに、timeleszの「musicname」をお願いします。",
-      "今週のプレイリストに、timeleszの「musicname」をリクエストします！"
-    ],
+    "text": "おはようございます！timeleszの「musicname」をリクエストします。",
+    "localFlag": true
+  },
+  "text-fmkagawa-medio": {
+    "programName": "786 SUPER MEDIO",
+    "text": "おはようございます！今日の朝に聴きたい一曲は、timeleszの「musicname」です。",
+    "localFlag": true
+  },
+  "text-rnc-mmusic": {
+    "programName": "みゆうじっく",
+    "text": "白井さん、こんばんは。一日の終わりにゆっくり聴きたい、timeleszの「musicname」をリクエストします。",
+    "localFlag": true
+  },
+  "text-fmnagasaki-colors": {
+    "programName": "Colors",
+    "text": "こんにちは！帰り道に聴きたい一曲としてリクエストします。",
+    "localFlag": true
+  },
+  "text-fmnagasaki-sunrise": {
+    "programName": "Sunrise Station",
+    "text": "おはようございます！timeleszの「musicname」で一日を始めたいです。",
+    "localFlag": true
+  },
+  "text-rok-darubar": {
+    "programName": "だーるばー",
+    "text": "ひーぷーさん、Kジャージさん、こんばんは。番組を聴いている皆さんにも知ってほしい一曲です。timeleszの「musicname」をリクエストします。",
+    "localFlag": true
+  },
+  "text-rok-hormel": {
+    "programName": "おしゃべりKitchen",
+    "text": "さーきーさん、こんにちは。お昼のひと休みに聴きたい、timeleszの「musicname」をリクエストします。",
     "localFlag": true
   }
 }
