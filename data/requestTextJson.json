@@ -391,5 +391,25 @@
     "programName": "",
     "text": "Anthem",
     "localFlag": false
+  },
+  "text-luckyfm-sunday": {
+    "programName": "Sundayミュージックオンリクエスト",
+    "text": [
+      "こんばんは！timeleszの「musicname」をリクエストします。",
+      "日曜日の夜に、timeleszの「musicname」をお願いします。",
+      "timeleszの「musicname」が聴きたいです！よろしくお願いします。",
+      "今夜の一曲に、timeleszの「musicname」をリクエストします。",
+      "timeleszの「musicname」を流していただけたら嬉しいです。"
+    ],
+    "localFlag": true
+  },
+  "text-fmy-sparkinmorning": {
+    "programName": "SPARKIN' MORNING",
+    "text": [
+      "おはようございます！timeleszの「musicname」をリクエストします。",
+      "スパモニ Weekly Playlistに、timeleszの「musicname」をお願いします。",
+      "今週のプレイリストに、timeleszの「musicname」をリクエストします！"
+    ],
+    "localFlag": true
   }
 }
