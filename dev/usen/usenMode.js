@@ -6,7 +6,7 @@ let usenModeData = null, usenModeFavorites = [], usenModeFilter = "all";
 let usenModeRequestSongs = [], usenModeLoadId = 0;
 let usenFixedData = null, usenOverrideSongs = [], usenExtraFavorites = [];
 const USEN_EXTRA_FAVORITES_KEY = "secondzDailyRoutineOnairExtraFavorites";
-let usenModeTab = "request", onairService="all";
+let usenModeTab = "request";
 function usenSongNameKey(name) { return String(name || "").normalize("NFKC").trim().toLocaleLowerCase("ja"); }
 function usenJstDate(date = new Date()) { const parts=new Intl.DateTimeFormat("en", {timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date);const get=t=>parts.find(p=>p.type===t).value;return get("year")+"-"+get("month")+"-"+get("day"); }
 function usenPreviousDate(today) { const date=new Date(today+"T00:00:00Z"); date.setUTCDate(date.getUTCDate()-1); return date.toISOString().slice(0,10); }
@@ -87,8 +87,6 @@ function initializeUsenMode() {
   document.getElementById("usenAllSongsFilter")?.addEventListener("click",()=>usenModeSetFilter("all"));
   document.getElementById("usenFavoriteSongsFilter")?.addEventListener("click",()=>usenModeSetFilter("favorites"));
   document.getElementById("usenResultsSongsFilter")?.addEventListener("click",()=>usenModeSetFilter("results"));
-  document.getElementById("onairFavoriteOnly")?.addEventListener("change",()=>{usenModeRenderRanks();renderRadioMode();});
-  document.querySelectorAll("[data-onair-service]").forEach(button=>button.addEventListener("click",()=>{onairService=button.dataset.onairService;document.querySelectorAll("[data-onair-service]").forEach(b=>{b.classList.toggle("active",b===button);b.setAttribute("aria-pressed",String(b===button));});document.getElementById("onairUsenResults")?.classList.toggle("hidden",onairService==="radio");document.getElementById("onairRadioResults")?.classList.toggle("hidden",onairService==="usen");if(onairService!=="usen"){usenModeRefreshResultFilter();renderRadioMode();}}));
   document.getElementById("usenModeContent")?.addEventListener("click",async event=>{
     const toggle=event.target.closest("[data-onair-toggle]");
     if(toggle){const song=usenModeAvailableSongs().find(s=>"onair-"+encodeURIComponent(usenSongNameKey(s.name))===toggle.dataset.onairToggle);if(song)usenModeToggleDetail(toggle,song);return;}
@@ -178,7 +176,7 @@ function usenModeSongRow(song) {
   const title='<span class="usen-mode-song-name member-work-link-title">'+label+'</span>';
   const detailId='onair-'+encodeURIComponent(usenSongNameKey(song.name));
   const row=hasResult?'<button type="button" class="onair-song-title" aria-expanded="false" data-onair-toggle="'+usenModeEscape(detailId)+'">'+title+'<span class="onair-result-label">実績あり</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>':'<div class="onair-song-title">'+title+'</div>';
-  return '<div class="onair-song-group" data-onair-group="'+usenModeEscape(detailId)+'"><div class="usen-mode-song-row member-work-link-card">'+heart+row+request+'</div>'+(hasResult?'<div class="onair-song-detail hidden" data-onair-detail="'+usenModeEscape(detailId)+'">'+(rank?'<p class="onair-song-usen"><strong>USEN推し活リクエスト</strong><span>前週 '+Number(rank.rank)+'位　放送中</span></p>':'')+'<div class="onair-song-radio"></div></div>':'')+'</div>';
+  return '<div class="onair-song-group" data-onair-group="'+usenModeEscape(detailId)+'"><div class="usen-mode-song-row member-work-link-card">'+heart+row+request+'</div>'+(hasResult?'<div class="onair-song-detail hidden" data-onair-detail="'+usenModeEscape(detailId)+'">'+(rank?'<section class="onair-song-usen"><h4 class="onair-song-service-heading">USEN推し活リクエスト</h4><article class="radio-mode-card"><div class="radio-mode-card-body"><p class="onair-song-usen-rank">前週 '+Number(rank.rank)+'位　放送中</p></div></article></section>':'')+'<div class="onair-song-radio"></div></div>':'')+'</div>';
 }
 function usenModeSyncFavoriteButtons() {
   document.querySelectorAll("#usenModeContent [data-usen-favorite]").forEach(button=>{
@@ -217,7 +215,7 @@ function usenModeToggleDetail(button,song) {
   const radio=usenModeRadioItems(song).sort((a,b)=>Date.parse(b.onairAt)-Date.parse(a.onairAt));
   body.replaceChildren();
   if(radio.length) {
-    const heading=document.createElement("h4");heading.textContent="ラジオオンエア";body.append(heading);
+    const heading=document.createElement("h4");heading.className="onair-song-service-heading";heading.textContent="ラジオオンエア";body.append(heading);
     radio.slice(0,3).forEach(item=>body.append(createRadioModeCard(item,true)));
     if(radio.length>3){const more=document.createElement("button");more.type="button";more.className="secondary-button";more.textContent="残り"+(radio.length-3)+"件を表示";more.onclick=()=>{radio.slice(3).forEach(item=>body.append(createRadioModeCard(item,true)));more.remove();};body.append(more);}
   }
@@ -248,11 +246,6 @@ async function usenModeLoad() {
   const songStatus=document.getElementById("usenRequestStatus");if(songStatus)songStatus.textContent=[songs.status==="rejected"?"USEN楽曲一覧を取得できませんでした。":"",overrides.status==="rejected"?"期間限定曲を取得できませんでした。":"",!usenFixedData?"USEN放送実績を取得できませんでした。":"",!radioModeLoaded?"ラジオ実績を取得できませんでした。":""].filter(Boolean).join(" ");
   usenModeRefreshResultFilter();usenModeRenderRanks();usenModeRenderSongs();renderRadioMode();
 }
-function usenModeResultVisible(name) {
-  if(!document.getElementById("onairFavoriteOnly")?.checked)return true;
-  const song=usenModeAvailableSongs().find(s=>usenSongNameKey(s.name)===usenSongNameKey(name));
-  return song?usenModeFavorite(song):usenExtraFavorites.includes(usenSongNameKey(name));
-}
 function usenModeRefreshResultFilter() {
   const select=document.getElementById("radioModeSongFilter");if(!select)return;
   const selected=select.value;
@@ -269,7 +262,7 @@ function usenModeRenderRanks() {
   const period=usenBroadcastPeriod(),broadcast=usenTimeleszSongs(period),weekly=usenTimeleszSongs(usenFixedData?.weekly),daily=usenTimeleszSongs(usenDailyPeriod()),current=usenModeCurrentRanks();
   const map=new Map();
   [...broadcast,...weekly,...daily,...current].forEach(r=>{const k=usenSongNameKey(r.songTitle);if(k&&!map.has(k))map.set(k,{name:r.songTitle,url:r.songId});});
-  const rows=[...map.values()].filter(song=>usenModeResultVisible(song.name)).sort((a,b)=>Number(!!usenMatchSong(b,broadcast))-Number(!!usenMatchSong(a,broadcast))||(usenMatchSong(a,current)?.currentRank||999)-(usenMatchSong(b,current)?.currentRank||999));
+  const rows=[...map.values()].sort((a,b)=>Number(!!usenMatchSong(b,broadcast))-Number(!!usenMatchSong(a,broadcast))||(usenMatchSong(a,current)?.currentRank||999)-(usenMatchSong(b,current)?.currentRank||999));
   el.innerHTML=rows.map(song=>{
     const airing=usenMatchSong(song,broadcast),prevWeek=airing||usenMatchSong(song,weekly),prevDay=usenMatchSong(song,daily),now=usenMatchSong(song,current);
     const diff=usenModeRankDiff(prevDay?.rank,now?.currentRank);

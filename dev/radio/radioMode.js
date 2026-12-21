@@ -62,7 +62,7 @@ function renderRadioMode() {
   if (!list || !radioModeLoaded) return;
   const oldest = document.getElementById("radioModeSortOrder")?.value === "oldest";
   const song = document.getElementById("radioModeSongFilter")?.value || "";
-  const items = getRecentRadioModeItems().filter(item => (!song || usenSongNameKey(item.songName) === usenSongNameKey(song)) && usenModeResultVisible(item.songName)).sort((a,b) => (Date.parse(b.onairAt) - Date.parse(a.onairAt)) * (oldest ? -1 : 1));
+  const items = getRecentRadioModeItems().filter(item => !song || usenSongNameKey(item.songName) === usenSongNameKey(song)).sort((a,b) => (Date.parse(b.onairAt) - Date.parse(a.onairAt)) * (oldest ? -1 : 1));
   const count = document.getElementById("radioModeCount");
   if (count) count.textContent = "確認済みのオンエア：" + items.length + "件";
   list.replaceChildren();
