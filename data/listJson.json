@@ -333,7 +333,7 @@
         "url": "https://fmosaka.futureartist.net/enquete/69139",
         "request-type": "text-marchecoucou",
         "request-input": "メッセージ",
-        "comment": "①フォームの必須項目を入力\\n②「曲名」に今日の曲名、「アーティスト名」に「timelesz」を入力\\n③「メッセージ」にコピーされた文章を貼り付け",
+        "comment": "①フォームの必須項目を入力\\n②「アーティスト名」に「timelesz」を入力\\n③「曲名」に貼り付け",
         "input-flag": true,
         "message-flag": true,
         "resetType": "broadcast",
@@ -347,6 +347,38 @@
             ],
             "start": "08:20",
             "end": "10:51"
+          }
+        ]
+      },
+      {
+        "id": "daily_hitstreet",
+        "name": "FM大阪 HIT STREET",
+        "short-name": "HIT STREET",
+        "url": "https://fmosaka.futureartist.net/enquete/358742",
+        "request-type": "music",
+        "request-input": "曲名",
+        "comment": "①フォームの必須項目を入力\\n②「アーティスト名」に「timelesz」を入力\\n③「曲名」に貼り付け",
+        "input-flag": true,
+        "message-flag": false
+      },
+      {
+        "id": "daily_otoshimono",
+        "name": "FM大阪 OTOSHIMONO",
+        "short-name": "OTOSHIMONO",
+        "url": "https://fmosaka.futureartist.net/enquete/358342",
+        "request-type": "music",
+        "request-input": "曲名",
+        "comment": "①フォームの必須項目を入力\\n②「アーティスト名」に「timelesz」と入力\\n③「曲名」に貼り付け",
+        "input-flag": true,
+        "message-flag": false,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              5
+            ],
+            "start": "20:00",
+            "end": "21:00"
           }
         ]
       }
@@ -461,6 +493,30 @@
             ],
             "start": "11:25",
             "end": "11:30"
+          }
+        ]
+      },
+      {
+        "id": "daily_actus",
+        "name": "FM FUJI ACTUS",
+        "short-name": "ACTUS",
+        "url": "https://www.fmfuji.jp/mail.php?cd=510",
+        "request-type": "music",
+        "request-input": "曲名",
+        "comment": "①番組名は「ACTUS」を選択\\n②曲名に貼り付け\\n③フォームの必須項目を入力",
+        "input-flag": true,
+        "message-flag": false,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "start": "06:00",
+            "end": "09:00"
           }
         ]
       }
@@ -845,6 +901,75 @@
             "end": "13:00"
           }
         ]
+      },
+      {
+        "id": "daily_eradio_catch",
+        "name": "e-radio キャッチ！",
+        "short-name": "キャッチ！",
+        "url": "https://www.e-radio.co.jp/form/index.php?id=11",
+        "request-type": "music",
+        "request-input": "曲名",
+        "comment": "①番組名は「キャッチ」を選択\n②「曲名」にコピーされた曲名を貼り付け\n③「アーティスト名」に「timelesz」と入力",
+        "input-flag": true,
+        "message-flag": false,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "start": "14:00",
+            "end": "19:00"
+          }
+        ]
+      },
+      {
+        "id": "daily_eradio_radiomax",
+        "name": "e-radio radiomax",
+        "short-name": "radiomax",
+        "url": "https://www.e-radio.co.jp/form/index.php?id=11",
+        "request-type": "music",
+        "request-input": "曲名",
+        "comment": "①番組名は「radiomax」を選択\\n②「曲名」に貼り付け\\n③「アーティスト名」に「timelesz」と入力",
+        "input-flag": true,
+        "message-flag": false,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              5
+            ],
+            "start": "15:00",
+            "end": "19:00"
+          }
+        ]
+      },
+      {
+        "id": "daily_kissfm_beatit",
+        "name": "Kiss FM BEAT IT",
+        "short-name": "BEAT IT",
+        "url": "https://www.kiss-fm.co.jp/requestmessage/request/2805/",
+        "request-type": "music",
+        "request-input": "リクエスト曲",
+        "comment": "①Kissネームなど必須項目を入力\\n②「リクエストアーティスト」に「timelesz」と入力\\n③「リクエスト曲」に貼り付け",
+        "input-flag": true,
+        "message-flag": false,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "start": "16:00",
+            "end": "19:00"
+          }
+        ]
       }
     ]
   },
@@ -897,6 +1022,86 @@
             ],
             "start": "12:30",
             "end": "16:30"
+          }
+        ]
+      },
+      {
+        "id": "daily_morningjam",
+        "name": "FM FUKUOKA MORNING JAM",
+        "short-name": "MORNING JAM",
+        "url": "https://fmfukuoka.co.jp/message/?m=reform",
+        "request-type": "music-slash-artist",
+        "request-input": "リクエスト(曲名／アーティスト名)",
+        "comment": "①番組名は「MORNING JAM」を選択\\n②「リクエスト(曲名／アーティスト名)」に貼り付け",
+        "input-flag": true,
+        "message-flag": false,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "start": "07:30",
+            "end": "12:30"
+          }
+        ]
+      },
+      {
+        "id": "daily_zeromorning",
+        "name": "FM FUKUOKA ZERO MORNING",
+        "short-name": "ZERO MORNING",
+        "url": "https://fmfukuoka.co.jp/message/?m=reform",
+        "request-type": "music-slash-artist",
+        "request-input": "リクエスト(曲名／アーティスト名)",
+        "comment": "①番組名は「ZERO MORNING」を選択\\n②「リクエスト(曲名／アーティスト名)」に貼り付け",
+        "input-flag": true,
+        "message-flag": false,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "start": "06:00",
+            "end": "06:40"
+          },
+          {
+            "days": [
+              5
+            ],
+            "start": "05:00",
+            "end": "06:40"
+          }
+        ]
+      },
+      {
+        "id": "daily_crossfm_newsic",
+        "name": "CROSS FM NEWSIC",
+        "short-name": "NEWSIC",
+        "url": "https://www.crossfm.co.jp/request/s_index.php",
+        "request-type": "music",
+        "request-input": "リクエスト曲",
+        "comment": "①番組名は「NEWSIC」を選択\\n②「アーティスト名」に「timelesz」と入力\\n③「リクエスト曲」に貼り付け",
+        "input-flag": true,
+        "message-flag": false,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "start": "06:30",
+            "end": "09:00"
           }
         ]
       }
