@@ -354,11 +354,7 @@ function tverModeGroupedCardHtml(item, nowJst) {
       `<div class="tver-mode-compact-rank"><span>${escapeTverModeHtml(rank.label)}<br class="tver-mode-rank-break">最高順位</span><strong>${rank.bestRank === null ? "記録なし" : tverModeRankText(rank.bestRank)}</strong></div>`
     ).join("") : "";
     const rankingSection = episode.hasReport
-      ? `<div class="tver-mode-rank-summary">${rankings || "順位データなし"}</div>
-         <div class="tver-mode-counts">
-           <div><span>いいね</span><strong>${escapeTverModeHtml(episode.likesText)}</strong></div>
-           <div><span>お気に入り</span><strong>${escapeTverModeHtml(episode.favoritesText)}</strong></div>
-         </div>`
+      ? `<div class="tver-mode-rank-summary">${rankings || "順位データなし"}</div>`
       : "";
     const graphLink = episode.graphUrl
       ? `<a href="${escapeTverModeHtml(episode.graphUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeTverModeHtml(episodeTitle)}のグラフ" title="グラフ"><i class="bi bi-graph-up-arrow"></i></a>`
@@ -369,6 +365,7 @@ function tverModeGroupedCardHtml(item, nowJst) {
         <span class="tver-mode-group-episode-title" title="${escapeTverModeHtml(episodeTitle)}">${escapeTverModeHtml(episodeTitle)}</span>
       </div>
       <div class="tver-mode-group-episode-actions">
+        ${episode.likesText ? `<span class="tver-mode-engagement tver-mode-like" title="いいね" aria-label="いいね ${escapeTverModeHtml(episode.likesText)}"><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>${escapeTverModeHtml(episode.likesText)}</span>` : ""}
         ${graphLink}
         <a href="${escapeTverModeHtml(episode.watchUrl || episode.seriesUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeTverModeHtml(episodeTitle)}をTVerで見る" title="TVerで見る" data-tver-series-link="${escapeTverModeHtml(watchKey)}"><i class="bi bi-play-btn"></i></a>
         <button type="button" data-tver-share="${escapeTverModeHtml(shareKey)}" aria-label="${escapeTverModeHtml(episodeTitle)}を共有" title="共有"><i class="bi bi-box-arrow-up"></i></button>
@@ -382,7 +379,7 @@ function tverModeGroupedCardHtml(item, nowJst) {
       ${tverModePinButtonHtml(item)}
     </div>
     <div class="tver-mode-card-heading"><h3>${escapeTverModeHtml(item.title)}</h3></div>
-    <p class="tver-mode-no-ranking"${isNew ? ' style="display:flex;justify-content:space-between;align-items:baseline;gap:4px;opacity:1"' : ""}>${item.groupedEpisodes.length}エピソード${isNew ? ' <span style="color:var(--color-brand);font-weight:800">NEW!</span>' : ""}</p>
+    <p class="tver-mode-no-ranking tver-mode-program-meta">${item.favoritesText ? `<span class="tver-mode-engagement" title="お気に入り" aria-label="お気に入り ${escapeTverModeHtml(item.favoritesText)}"><i class="bi bi-heart" aria-hidden="true"></i>${escapeTverModeHtml(item.favoritesText)}</span>` : ""}<span>${item.groupedEpisodes.length}エピソード</span>${isNew ? ' <span class="tver-mode-new" style="color:var(--color-brand);font-weight:800">NEW!</span>' : ""}</p>
     <div class="tver-mode-group-episodes">${episodeRows}</div>
   </article>`;
 }
