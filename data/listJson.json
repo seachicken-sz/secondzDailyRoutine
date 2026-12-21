@@ -10,6 +10,7 @@
         "url": "https://www.m-on.jp/request/?action_request_search=True&artist_id=19237",
         "comment": "「リクエスト」から楽曲名をタップ！",
         "input-flag": false,
+        "message-flag": false,
         "resetType": "daily"
       },
       {
@@ -21,6 +22,7 @@
         "request-input": "メッセージ&リクエスト",
         "comment": "①ラジオネームなど、フォームの必須項目を入力\n②「メッセージ&リクエスト」にコピーされたリクエスト文を貼り付け",
         "input-flag": true,
+        "message-flag": false,
         "resetType": "broadcast",
         "broadcast": [
           {
@@ -41,6 +43,7 @@
         "request-input": "タイトル",
         "comment": "※ページが開くまで時間がかかる場合があります。\n①ラジオネームを入力\n②「アーティスト」に「timelesz」と入力\n③「タイトル」にコピーされた曲名を貼り付け",
         "input-flag": true,
+        "message-flag": false,
         "resetType": "broadcast",
         "broadcast": [
           {
@@ -83,6 +86,7 @@
         "url": "https://www.tbsradio.jp/articles/program/and/",
         "comment": "最新記事を開いてチェックしよう！",
         "input-flag": false,
+        "message-flag": false,
         "resetType": "daily"
       }
     ]
@@ -148,6 +152,7 @@
         "request-input": "リクエスト(曲名／アーティスト名)",
         "comment": "①番組名は「BUTCH COUNTDOWN RADIO」を選択\n②「リクエスト(曲名／アーティスト名)」に貼り付け",
         "input-flag": true,
+        "message-flag": false,
         "resetType": "broadcast",
         "broadcast": [
           {
@@ -192,6 +197,7 @@
         "request-input": "■曲名",
         "comment": "①「リクエストの登録はこちら！」をタップ\n②リクエストニックネームを入力\n③「アーティスト名」に「timelesz」と入力\n④「曲名」にコピーされた曲名を貼り付け",
         "input-flag": true,
+        "message-flag": false,
         "resetType": "daily"
       }
     ]
@@ -278,6 +284,7 @@
         "request-input": "曲名",
         "comment": "①下にスクロール\n②「候補が見つからない場合」のアーティスト名にtimelesz、曲名にペースト！",
         "input-flag": true,
+        "message-flag": false,
         "resetType": "daily"
       },
       {
@@ -289,6 +296,7 @@
         "request-input": "曲名",
         "comment": "①下にスクロール\n②「候補が見つからない場合」のアーティスト名にtimelesz、曲名にペースト！",
         "input-flag": true,
+        "message-flag": false,
         "resetType": "daily"
       }
     ]
@@ -521,6 +529,7 @@
         "request-input": "リクエスト曲",
         "comment": "①番組名は「Morning Brush」を選択\n②「リクエスト曲」にコピーされた曲名を貼り付け\n③アーティスト名に「timelesz」と入力\n④ラジオネームとメールアドレスを入力",
         "input-flag": true,
+        "message-flag": false,
         "resetType": "broadcast",
         "broadcast": [
           {
@@ -545,6 +554,7 @@
         "request-input": "リクエスト曲",
         "comment": "①番組名は「響鳴乱舞 仙台 DATE-MON」を選択\n②「リクエスト曲」にコピーされた曲名を貼り付け\n③アーティスト名に「timelesz」と入力\n④ラジオネームとメールアドレスを入力",
         "input-flag": true,
+        "message-flag": false,
         "resetType": "broadcast",
         "broadcast": [
           {
@@ -571,6 +581,7 @@
         "request-input": "リクエスト曲",
         "comment": "①「リクエスト曲」にコピーされた曲名を貼り付け\n②「アーティスト名」に「timelesz」と入力\n③必須項目を入力",
         "input-flag": true,
+        "message-flag": false,
         "resetType": "broadcast",
         "broadcast": [
           {
@@ -595,6 +606,7 @@
         "request-input": "リクエスト曲",
         "comment": "①「リクエスト曲」にコピーされた曲名を貼り付け\n②「アーティスト名」に「timelesz」と入力\n③必須項目を入力",
         "input-flag": true,
+        "message-flag": false,
         "resetType": "broadcast",
         "broadcast": [
           {
@@ -749,6 +761,7 @@
         "request-input": "リクエスト曲",
         "comment": "①Kissネームなど必須項目を入力\n②「リクエストアーティスト」に「timelesz」と入力\n③「リクエスト曲」にコピーされた曲名を貼り付け",
         "input-flag": true,
+        "message-flag": false,
         "resetType": "broadcast",
         "broadcast": [
           {
@@ -769,6 +782,7 @@
         "request-input": "リクエスト曲",
         "comment": "①Kissネームなど必須項目を入力\n②「リクエストアーティスト」に「timelesz」と入力\n③「リクエスト曲」にコピーされた曲名を貼り付け",
         "input-flag": true,
+        "message-flag": false,
         "resetType": "broadcast",
         "broadcast": [
           {
@@ -817,6 +831,7 @@
         "request-input": "曲名",
         "comment": "①番組名は「style!」を選択\n②「曲名」にコピーされた曲名を貼り付け\n③「アーティスト名」に「timelesz」と入力",
         "input-flag": true,
+        "message-flag": true,
         "resetType": "broadcast",
         "broadcast": [
           {
@@ -846,6 +861,7 @@
         "request-input": "リクエスト曲",
         "comment": "①番組名が「DAY+」になっていることを確認\n②「アーティスト名」に「timelesz」と入力\n③「リクエスト曲」にコピーされた曲名を貼り付け",
         "input-flag": true,
+        "message-flag": false,
         "resetType": "broadcast",
         "broadcast": [
           {
@@ -869,6 +885,7 @@
         "request-input": "リクエスト(曲名／アーティスト名)",
         "comment": "①番組名は「DIG!!!!!!!! FUKUOKA」を選択\n②「リクエスト(曲名／アーティスト名)」に貼り付け",
         "input-flag": true,
+        "message-flag": false,
         "resetType": "broadcast",
         "broadcast": [
           {
