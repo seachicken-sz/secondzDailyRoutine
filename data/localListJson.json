@@ -543,10 +543,140 @@
     ]
   },
   {
+    "listName": "香川県",
+    "prefectureCode": 37,
+    "prefectureName": "香川県",
+    "lastFlag": false,
+    "items": [
+      {
+        "id": "local_fmkagawa_medio",
+        "name": "FM香川 786 SUPER MEDIO",
+        "short-name": "786 SUPER MEDIO",
+        "url": "mailto:medio-786@fmkagawa.co.jp?subject=楽曲リクエスト",
+        "request-type": "text-fmkagawa-medio",
+        "request-input": "メール本文",
+        "comment": "月～金 7:30～8:55放送\\n\\n①メール本文にコピーされたリクエスト文を貼り付け\\n②ラジオネームを添えて送信",
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "start": "07:30",
+            "end": "08:55"
+          }
+        ]
+      },
+      {
+        "id": "local_rnc_sawayaka",
+        "name": "RNC西日本放送 さわやかラジオ ラ・フレッシュ",
+        "short-name": "さわやかラジオ ラ・フレッシュ",
+        "url": "https://www.rnc.co.jp/radio/sawayaka/form_music/input.php",
+        "request-type": "music",
+        "request-input": "リクエスト曲",
+        "comment": "月～金 7:40～11:40放送\\n\\n①ラジオネームを入力\\n②「アーティスト」に「timelesz」と入力\\n③「リクエスト曲」にコピーされた曲名を貼り付け",
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "start": "07:40",
+            "end": "11:40"
+          }
+        ]
+      },
+      {
+        "id": "local_rnc_mmusic",
+        "name": "RNC西日本放送 白井みゆきのみゆうじっく",
+        "short-name": "みゆうじっく",
+        "url": "https://www.rnc.co.jp/radio/mmusic/form/input.php",
+        "request-type": "text-rnc-mmusic",
+        "request-input": "番組テーマやリクエスト、リクエスト曲にまつわるエピソードやメッセージをお書き下さい。",
+        "comment": "毎週水曜 23:00～23:30放送\\n\\n①リクエスト欄にコピーされた文章を貼り付け\\n②必要に応じて曲にまつわるエピソードを添える\\n③必須項目を入力",
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              3
+            ],
+            "start": "23:00",
+            "end": "23:30"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "listName": "長崎県",
+    "prefectureCode": 42,
+    "prefectureName": "長崎県",
+    "lastFlag": false,
+    "items": [
+      {
+        "id": "local_fmnagasaki_colors",
+        "name": "FM長崎 Colors",
+        "short-name": "Colors",
+        "url": "https://www.fmnagasaki.co.jp/request/",
+        "request-type": "text-fmnagasaki-colors",
+        "request-input": "メッセージ",
+        "comment": "月～木 16:00～18:54放送\\n\\n①番組名は「Colors」を選択\\n②曲名・アーティスト名を入力\\n③「メッセージ」に貼り付け",
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "start": "16:00",
+            "end": "18:54"
+          }
+        ]
+      },
+      {
+        "id": "local_fmnagasaki_sunrise",
+        "name": "FM長崎 Sunrise Station",
+        "short-name": "Sunrise Station",
+        "url": "https://www.fmnagasaki.co.jp/request/",
+        "request-type": "text-fmnagasaki-sunrise",
+        "request-input": "メッセージ",
+        "comment": "月～金 7:30～10:00放送\\n\\n①番組名は「Sunrise Station」を選択\\n②曲名・アーティスト名を入力\\n③「メッセージ」に貼り付け",
+        "input-flag": true,
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "start": "07:30",
+            "end": "10:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "listName": "宮崎県",
     "prefectureCode": 45,
     "prefectureName": "宮崎県",
-    "lastFlag": true,
+    "lastFlag": false,
     "items": [
       {
         "id": "local_joyfm_weekendjam",
@@ -565,6 +695,89 @@
             ],
             "start": "17:05",
             "end": "19:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "listName": "鹿児島県",
+    "prefectureCode": 46,
+    "prefectureName": "鹿児島県",
+    "lastFlag": false,
+    "items": [
+      {
+        "id": "local_mbc_popo",
+        "name": "MBC南日本放送 たんぽぽ倶楽部",
+        "short-name": "たんぽぽ倶楽部",
+        "url": "https://blogs.mbc.co.jp/article/popo_oubo/",
+        "request-type": "music-slash-artist",
+        "request-input": "リクエスト曲(歌手名も)",
+        "comment": "月～木 10:00～12:50放送\\n\\n①氏名・ラジオネーム・メールアドレス・電話番号を入力\\n②「リクエスト曲(歌手名も)」にコピーされた内容を貼り付け",
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "start": "10:00",
+            "end": "12:50"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "listName": "沖縄県",
+    "prefectureCode": 47,
+    "prefectureName": "沖縄県",
+    "lastFlag": true,
+    "items": [
+      {
+        "id": "local_rok_darubar",
+        "name": "ROKラジオ沖縄 ひーぷー・Ｋジャージのだーるばー",
+        "short-name": "だーるばー",
+        "url": "mailto:db864@rokinawa.co.jp?subject=楽曲リクエスト",
+        "request-type": "text-rok-darubar",
+        "request-input": "メール本文",
+        "comment": "毎週月曜 19:00～20:00放送\\n\\n①メール本文にコピーされたリクエスト文を貼り付け\\n②ラジオネームを添える\\n③選曲理由を確認・追記して送信",
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1
+            ],
+            "start": "19:00",
+            "end": "20:00"
+          }
+        ]
+      },
+      {
+        "id": "local_rok_hormel",
+        "name": "ROKラジオ沖縄 沖縄ホーメル おしゃべりKitchen",
+        "short-name": "おしゃべりKitchen",
+        "url": "mailto:hormel@rokinawa.co.jp?subject=楽曲リクエスト",
+        "request-type": "text-rok-hormel",
+        "request-input": "メール本文",
+        "comment": "月～金 12:50～13:00放送\\n\\n①メール本文にコピーされたリクエスト文を貼り付け\\n②ラジオネームと曲にまつわるエピソードを添えて送信",
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "start": "12:50",
+            "end": "13:00"
           }
         ]
       }
