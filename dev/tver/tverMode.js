@@ -117,6 +117,21 @@ function syncHomeModeButtons() {
   const tver = !document.getElementById("tverModeContent")?.classList.contains("hidden");
   const usen = !document.getElementById("usenModeContent")?.classList.contains("hidden");
   const active = usen ? "usen" : dream ? "dreampass" : tver ? "tver" : "home";
+  const logo = document.getElementById("homeLogoImage");
+  if (logo) {
+    const canReturnHome = active !== "home" || homeStepElement.classList.contains("radio-mode-active");
+    if (canReturnHome) {
+      logo.setAttribute("role", "button");
+      logo.setAttribute("tabindex", "0");
+      logo.setAttribute("aria-label", "HOMEに戻る");
+      logo.style.cursor = "pointer";
+    } else {
+      logo.removeAttribute("role");
+      logo.removeAttribute("tabindex");
+      logo.removeAttribute("aria-label");
+      logo.style.cursor = "";
+    }
+  }
   document.querySelectorAll(".check-mode-tab-nav [data-home-mode]").forEach(button => {
     const selected = button.dataset.homeMode === active;
     button.setAttribute("aria-pressed", String(selected));
@@ -124,6 +139,16 @@ function syncHomeModeButtons() {
   });
 }
 function initializeHomeModeNavigation() {
+  const logo = document.getElementById("homeLogoImage");
+  const returnHome = () => {
+    if (logo?.getAttribute("role") === "button") showNormalHomeMode();
+  };
+  logo?.addEventListener("click", returnHome);
+  logo?.addEventListener("keydown", event => {
+    if (logo.getAttribute("role") !== "button" || (event.key !== "Enter" && event.key !== " ")) return;
+    event.preventDefault();
+    returnHome();
+  });
   // 画面ごとに同じタブを配置するため、共通の遷移処理をイベント委譲する。
   document.querySelectorAll(".check-mode-tab-nav, .home-check-mode-links").forEach(nav => {
     nav.addEventListener("click", event => {
