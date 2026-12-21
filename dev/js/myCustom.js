@@ -157,6 +157,7 @@ function renderMyCustomLocalCopyPreview(task) {
 
 async function continueAfterMyCustom(continuation) {
   if (continuation === "afterUsen") {
+    if (isFullNormalRoutine()) return showRadioRequestSongOverrideStep();
     if (!state.selectedRequestSong) return showSelectModeDailyPartWithoutUsen();
     if (!hasExecutionDailyTasks()) return finishRoutineAfterDaily();
     return showRadioRequestSongOverrideStep();

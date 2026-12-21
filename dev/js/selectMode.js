@@ -826,6 +826,11 @@ async function showFirstSelectModeStep() {
   await runMyCustomTasks("afterSpotify","spotify");
 }
 
+// 通常モードの新規開始・最初からは、実行済みでも従来の全ルートを表示する。
+function isFullNormalRoutine() {
+  return state.routineMode === ROUTINE_MODES.normal && !state.remainingRoutineMode;
+}
+
 async function advanceRoutineFrom(completedStep, skipMyCustom = false) {
   if (!skipMyCustom && isSelectRoutine() && (completedStep === "spotify" || completedStep === "onceTask")) {
     markDailyTaskDone(getSelectModeFeatureDoneItem(completedStep),"selectMode");
@@ -838,7 +843,7 @@ async function advanceRoutineFrom(completedStep, skipMyCustom = false) {
     return runMyCustomTasks("afterLimited","onceTask");
   }
   if (completedStep === "onceTask") {
-    if ((!isSelectRoutine() || isSelectModeFeatureSelected("usen")) && !isDailyTaskDone({id:"home_usen_request"})) {
+    if ((!isSelectRoutine() || isSelectModeFeatureSelected("usen")) && (isFullNormalRoutine() || !isDailyTaskDone({id:"home_usen_request"}))) {
       state.requestSongMode = REQUEST_SONG_MODES.usen;
       return showRequestSongStep();
     }
