@@ -42,6 +42,7 @@ const STORAGE_KEYS = {
   tverModeEnabled: "secondzDailyRoutineTverModeEnabled",
   tverModeDefault: "secondzDailyRoutineTverModeDefault",
   homeDefaultMode: "secondzDailyRoutineHomeDefaultMode",
+  routineStartPreference: "secondzDailyRoutineStartPreference",
 };
 // ==================================================
 // 定数 - 実行モード
@@ -49,6 +50,8 @@ const STORAGE_KEYS = {
 const ROUTINE_MODES = Object.freeze({
   normal: "normal",
   select: "select",
+  easyRequest: "easyRequest",
+  broadcastRequest: "broadcastRequest",
 });
 
 const REQUEST_SONG_MODES = Object.freeze({

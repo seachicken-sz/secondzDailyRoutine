@@ -1705,3 +1705,74 @@
 .daily-request-edit-options #dailyRequestInsertSong { flex-shrink: 0; width: auto; margin: 0; padding: 4px 0.5em; border: 0; border-radius: 4px; background: var(--color-surface-soft); color: var(--color-brand); font: inherit; font-size: 0.8rem; white-space: nowrap; box-shadow: none; }
 
 .daily-request-edit-options .daily-request-small-button { flex-shrink: 0; width: auto; margin: 0; padding: 4px 0.5em; border: 0; border-radius: 4px; background: var(--color-surface-soft); color: var(--color-brand); font: inherit; font-size: 0.8rem; white-space: nowrap; box-shadow: none; }
+
+
+/* セレクトモード設定：既存の設定カードと見出しに統一 */
+#selectModeSettingSection .select-mode-editable-area {
+  border: 0; padding: 0; margin: 0; min-width: 0;
+}
+#selectModeSettingSection .select-mode-section-title {
+  margin: 0; color: var(--color-text); font-size: .95rem; font-weight: 800;
+}
+#selectModeSettingSection .select-mode-main-area,
+#selectModeSettingSection .select-mode-continue-area {
+  gap: 10px;
+}
+#selectModeSettingSection .select-mode-check-card {
+  align-items: center;
+}
+#selectModeSettingSection .select-mode-music-card {
+  border: 1px solid var(--color-border-soft); border-radius: 13px;
+  background: var(--color-surface); overflow: hidden;
+}
+#selectModeSettingSection .select-mode-music-card:has(#selectModeSpotifyCheckbox:checked) {
+  border-color: var(--color-brand-border); background: var(--color-brand-soft);
+}
+#selectModeSettingSection .select-mode-music-card .select-mode-check-card {
+  border: 0; border-radius: 0; background: transparent;
+}
+#selectModeSettingSection .select-mode-music-choice {
+  display: grid; gap: 8px; padding: 0 12px 12px 42px;
+}
+#selectModeSettingSection .select-mode-music-choice label {
+  display: flex; align-items: center; gap: 8px; margin: 0;
+  color: var(--color-text); font-size: .84rem; line-height: 1.45;
+}
+#selectModeSettingSection .select-mode-music-choice input {
+  flex: 0 0 auto; width: 18px; height: 18px; margin: 0;
+  accent-color: var(--color-brand);
+}
+#selectModeSettingSection .select-mode-music-card:not(:has(#selectModeSpotifyCheckbox:checked)) .select-mode-music-choice {
+  opacity: .45;
+}
+#selectModeSettingSection .select-mode-task-toggle {
+  position: relative; display: grid; gap: 3px; width: 100%; box-sizing: border-box;
+  text-align: left; padding: 12px 42px 12px 12px; margin: 0;
+  border: 1px solid var(--color-border-soft); border-radius: 13px;
+  background: var(--color-surface); color: var(--color-text) !important;
+  font-size: .86rem; line-height: 1.45; cursor: pointer;
+}
+#selectModeSettingSection .select-mode-task-toggle small {
+  color: var(--color-brand); font-size: .78rem; font-weight: 800;
+}
+#selectModeSettingSection .select-mode-task-toggle::after {
+  content: ""; position: absolute; right: 17px; top: 50%;
+  width: 8px; height: 8px; border-right: 2px solid var(--color-brand);
+  border-bottom: 2px solid var(--color-brand); transform: translateY(-75%) rotate(45deg);
+}
+#selectModeSettingSection .select-mode-task-toggle[aria-expanded="true"]::after {
+  transform: translateY(-25%) rotate(225deg);
+}
+#selectModeSettingSection .select-mode-continue-card {
+  display: grid; gap: 8px; padding: 12px; margin: 0;
+  border: 1px solid var(--color-border-soft); border-radius: 13px; background: var(--color-surface);
+}
+#selectModeSettingSection .select-mode-continue-card label {
+  font-size: .86rem; font-weight: 700; line-height: 1.45; margin: 0;
+}
+#selectModeSettingSection .select-mode-continue-card select {
+  width: 100%; margin: 0; box-sizing: border-box; font-size: .9rem;
+}
+#selectModeSettingSection #selectModeContinueDescription {
+  color: var(--color-text-description); margin: 0; padding: 0; font-size: .78rem; line-height: 1.5;
+}

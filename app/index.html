@@ -43,7 +43,7 @@
   <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./css/utility.css") + '">');</script>
   <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./tver/tverMode.css") + '">');</script>
   <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./dreampass/dreamPassMode.css") + '">');</script>
-  <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./usen/usenMode.css") + '">');</script>
+  <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./onair/onairMode.css") + '">');</script>
   
   <script>
     // 初期Loadingにも保存済みテーマを使う。テーマ本体の初期化は theme.js が行う。
@@ -119,7 +119,8 @@
             <button type="button" class="home-menu-item home-menu-page-link home-menu-mode-link" data-home-menu-mode="dreampass">
               <span><i class="bi bi-ticket-perforated"></i>ドリパスチェックモード</span>
             </button>
-            <button type="button" class="home-menu-item home-menu-page-link home-menu-mode-link" data-home-menu-mode="usen"><span><i class="bi bi-music-note-list"></i>USENチェックモード</span></button>
+            <button type="button" class="home-menu-item home-menu-page-link home-menu-mode-link" data-home-menu-mode="usen"><span><i class="bi bi-broadcast"></i>オンエアチェックモード</span></button>
+
           </section>
           <section class="home-menu-accordion">
             <button type="button" class="home-menu-item" data-home-menu-accordion="1minutes_moode">
@@ -253,24 +254,17 @@
 
       <div id="normalHomeContent">
       <section class="home-action-area">
-        <button id="startRoutineButton" class="primary-button">
-          開始する
+        <div id="routineModeInfo" aria-live="polite"><span id="routineModeCount"></span><button type="button" id="routineSelectSettingsLink" class="hidden">セレクトモードを設定する</button></div>
+        <div class="routine-start-controls">
+        <button id="startRoutineButton" class="primary-button routine-start-split">
+          <span id="startRoutineButtonLabel">応援を始める</span>
         </button>
-        <div class="routine-start-choice hidden">
+        <div class="routine-start-choice">
           <span aria-hidden="true">⌄</span>
           <select id="routineStartChoice" aria-label="開始方法"><option value="restart">最初から</option><option value="resume" selected>もう少しやる？</option></select>
         </div>
-        </section>
-        <div class="home-check-mode-links" role="group" aria-label="チェックモードへ移動">
-          <button type="button" class="home-check-mode-link" data-home-mode="tver">
-            <i class="bi bi-tv" aria-hidden="true"></i><span>TVerチェック</span>
-          </button>
-          <button type="button" class="home-check-mode-link" data-home-mode="dreampass">
-            <i class="bi bi-ticket-perforated" aria-hidden="true"></i><span>ドリパスチェック</span>
-          </button>
-          <button type="button" class="home-check-mode-link" data-home-mode="usen"><i class="bi bi-music-note-list" aria-hidden="true"></i><span>USENチェック</span></button>
         </div>
-    
+        </section>
         <section class="home-color-change-area">
       <div class="theme-heart-grid" aria-label="テーマカラー選択">
         <button type="button" class="theme-heart-button" data-theme-button="red" aria-label="赤">
@@ -331,6 +325,29 @@
           <h2 class="ruby-h"><ruby>お気に入りタスク<rt>favorite</rt></ruby></h2>
           <div id="homeFavoriteDailyList" class="home-extra-task-list"></div>
         </section>
+        <section class="home-card home-shortcut-card">
+        <div class="home-shortcut-section">
+          <h2 class="ruby-h"><ruby>応援の成果を見る！<rt>our support</rt></ruby></h2>
+        <div class="home-check-mode-links" role="group" aria-label="チェックモードへ移動">
+          <button type="button" class="home-check-mode-link" data-home-mode="tver">
+            <i class="bi bi-tv" aria-hidden="true"></i><span>TVer</span>
+          </button>
+          <button type="button" class="home-check-mode-link" data-home-mode="dreampass">
+            <i class="bi bi-ticket-perforated" aria-hidden="true"></i><span>ドリパス</span>
+          </button>
+          <button type="button" class="home-check-mode-link" data-home-mode="usen" aria-label="オンエアチェックモードを表示"><i class="bi bi-broadcast" aria-hidden="true"></i><span>オンエア</span></button>
+
+        </div>
+        </div>
+        <div class="home-shortcut-section">
+          <h2 class="ruby-h"><ruby>もっと応援する！<rt>more support</rt></ruby></h2>
+          <div class="home-more-support-links">
+            <button type="button" class="home-check-mode-link" data-home-scroll-target="memberWorksCard"><i class="bi bi-people" aria-hidden="true"></i><span>メンバーごと</span><i class="bi bi-chevron-down home-shortcut-chevron" aria-hidden="true"></i></button>
+            <button type="button" class="home-check-mode-link" data-home-scroll-target="homeDailyExtraCard"><i class="bi bi-plus-circle" aria-hidden="true"></i><span>おかわりDaily</span><i class="bi bi-chevron-down home-shortcut-chevron" aria-hidden="true"></i></button>
+          </div>
+        </div>
+        </section>
+
         <section id="homeInstallGuideCard" class="home-card home-install-guide-area hidden">
           <h2 class="ruby-h"><ruby>はじめに<rt>first step</rt></ruby></h2>
         
@@ -361,12 +378,6 @@
         
 
         </section>
-        <section class="request-ranking-card">
-          <div id="requestRankingArea" class="request-ranking-area">
-            <p class="request-ranking-loading">読み込み中...</p>
-          </div>
-        </section>
-
       <!--期間限定お知らせ：新曲応援ナビ（開発版のみ）-->
       <section class="home-card date-visible-block" data-fromdate="2026-11-16T00:00:00+09:00" data-todate="2026-12-21T23:59:59+09:00">
         <h2 class="ruby-h"><ruby>新曲応援ナビ<rt>new release</rt></ruby></h2>
@@ -401,44 +412,6 @@
               </span>
             </a>
           </div>
-        </section>
-      
-       <!--スケジュール-->
-        <section class="home-card schedule-timely">
-          <h2 class="ruby-h"><ruby>スケジュール<rt>schedule</rt></ruby></h2>
-          <div class="card-link">
-            <a href="https://timely-iota-eight.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) { if (/iPhone|iPad|iPod/.test(navigator.userAgent)) { event.preventDefault(); window.location.href = 'x-safari-https://timely-iota-eight.vercel.app/'; } else if (/Android/.test(navigator.userAgent)) { event.preventDefault(); window.location.href = 'intent://timely-iota-eight.vercel.app/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Ftimely-iota-eight.vercel.app%2F;end'; } }">
-              <img src="https://timely-iota-eight.vercel.app/icon-192.png" alt="Timely">
-              <span class="card-link-text">
-                <strong>Timely</strong>
-                <small>タムたちの予定を確認できるsecondz向けの非公式サポートアプリ。今日は何がTimelyかな？<br>
-                  ※外部サイトに移動します。<br>作成：かなで(@knd12310104)さん</small>
-              </span>
-            </a>
-          </div>
-        </section>
-
-        <!--サブスク再生-->
-        <section id="homeSubscriptionCard" class="home-card">
-          <h2 class="ruby-h">
-            <ruby>サブスク再生<rt>subscription</rt></ruby>
-          </h2>
-          <p class="home-extra-description">
-            せっかくなら1曲聞いていかない？<br><br>
-            ※Apple Music有料会員、Spotify Premium加入済みの方はStationheadもおすすめ！<br>
-            <button type="button" class="text-link-button open-stationhead-modal-button">詳しくはこちら</button>
-          </p>
-          <div class="home-subscription-select-area">
-            <select id="homeSubscriptionServiceSelect" class="home-request-song-select" aria-label="サブスクを選択">
-              <option value="spotify" selected>Spotify</option>
-              <option value="amazonMusic">Amazon Music</option>
-              <option value="appleMusic">Apple Music</option>
-              <option value="youtubeMusic">YouTube Music</option>
-              <option value="lineMusic">LINE MUSIC</option>
-            </select>
-            <select id="homeSubscriptionSongSelect" class="home-request-song-select" aria-label="曲を選択"></select>
-          </div>
-          <button id="homeSubscriptionPlayButton"  class="primary-button home-subscription-play-button" type="button">再生する</button>
         </section>
       
         <!--メンバーごと-->
@@ -498,6 +471,29 @@
           <div id="homeDailyExtraList" class="home-extra-task-list"></div>
         </section>
         
+        <!--サブスク再生-->
+        <section id="homeSubscriptionCard" class="home-card">
+          <h2 class="ruby-h">
+            <ruby>サブスク再生<rt>subscription</rt></ruby>
+          </h2>
+          <p class="home-extra-description">
+            せっかくなら1曲聞いていかない？<br><br>
+            ※Apple Music有料会員、Spotify Premium加入済みの方はStationheadもおすすめ！<br>
+            <button type="button" class="text-link-button open-stationhead-modal-button">詳しくはこちら</button>
+          </p>
+          <div class="home-subscription-select-area">
+            <select id="homeSubscriptionServiceSelect" class="home-request-song-select" aria-label="サブスクを選択">
+              <option value="spotify" selected>Spotify</option>
+              <option value="amazonMusic">Amazon Music</option>
+              <option value="appleMusic">Apple Music</option>
+              <option value="youtubeMusic">YouTube Music</option>
+              <option value="lineMusic">LINE MUSIC</option>
+            </select>
+            <select id="homeSubscriptionSongSelect" class="home-request-song-select" aria-label="曲を選択"></select>
+          </div>
+          <button id="homeSubscriptionPlayButton"  class="primary-button home-subscription-play-button" type="button">再生する</button>
+        </section>
+      
         <!--期間限定-->
         <section id="homeOnceMoreCard" class="home-card home-extra-task-card hidden">
           <h2 class="ruby-h"><ruby>期間限定<rt>limited task</rt></ruby></h2>
@@ -512,6 +508,21 @@
           <h2 class="ruby-h"><ruby>最近のタムごと<rt>information</rt></rt></ruby></h2>
           <div id="homeInfoList" class="home-list-box"></div>
         </section>
+       <!--スケジュール-->
+        <section class="home-card schedule-timely">
+          <h2 class="ruby-h"><ruby>スケジュール<rt>schedule</rt></ruby></h2>
+          <div class="card-link">
+            <a href="https://timely-iota-eight.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) { if (/iPhone|iPad|iPod/.test(navigator.userAgent)) { event.preventDefault(); window.location.href = 'x-safari-https://timely-iota-eight.vercel.app/'; } else if (/Android/.test(navigator.userAgent)) { event.preventDefault(); window.location.href = 'intent://timely-iota-eight.vercel.app/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Ftimely-iota-eight.vercel.app%2F;end'; } }">
+              <img src="https://timely-iota-eight.vercel.app/icon-192.png" alt="Timely">
+              <span class="card-link-text">
+                <strong>Timely</strong>
+                <small>タムたちの予定を確認できるsecondz向けの非公式サポートアプリ。今日は何がTimelyかな？<br>
+                  ※外部サイトに移動します。<br>作成：かなで(@knd12310104)さん</small>
+              </span>
+            </a>
+          </div>
+        </section>
+
         <!--フィードバック-->
         <section class="home-card">
           <h2 class="ruby-h"><ruby>ご意見ご感想<rt>Feedback</rt></rt></ruby></h2>
@@ -560,7 +571,8 @@
           <button id="dreamPassModeToggleButton" data-home-mode="dreampass" type="button" class="home-mode-button" aria-label="ドリパスチェックモードを表示" aria-pressed="false" title="ドリパス">
             <i class="bi bi-ticket-perforated" aria-hidden="true"></i><span>ドリパス</span>
           </button>
-          <button data-home-mode="usen" type="button" class="home-mode-button" aria-label="USENチェックモードを表示" aria-pressed="false" title="USEN"><i class="bi bi-music-note-list" aria-hidden="true"></i><span>USEN</span></button>
+          <button data-home-mode="usen" type="button" class="home-mode-button" aria-label="オンエアチェックモードを表示" aria-pressed="false" title="オンエア"><i class="bi bi-broadcast" aria-hidden="true"></i><span>オンエア</span></button>
+
         </div>
         <div class="tver-mode-header-meta">
           <label class="tver-mode-default-setting" for="tverModeDefaultCheckbox">
@@ -599,7 +611,8 @@
           <button data-home-mode="dreampass" type="button" class="home-mode-button" aria-label="ドリパスチェックモードを表示" aria-pressed="false" title="ドリパス">
             <i class="bi bi-ticket-perforated" aria-hidden="true"></i><span>ドリパス</span>
           </button>
-          <button data-home-mode="usen" type="button" class="home-mode-button" aria-label="USENチェックモードを表示" aria-pressed="false" title="USEN"><i class="bi bi-music-note-list" aria-hidden="true"></i><span>USEN</span></button>
+          <button data-home-mode="usen" type="button" class="home-mode-button" aria-label="オンエアチェックモードを表示" aria-pressed="false" title="オンエア"><i class="bi bi-broadcast" aria-hidden="true"></i><span>オンエア</span></button>
+
         </div>
         <label class="dream-pass-default-setting" for="dreamPassModeDefaultCheckbox">
           <input id="dreamPassModeDefaultCheckbox" type="checkbox">
@@ -612,21 +625,22 @@
       <div id="dreamPassModeList"></div>
     </div>
     
-    <!-- USENチェックモード（devのみ） -->
+    <!-- オンエアチェックモード（devのみ） -->
     <div id="usenModeContent" class="hidden">
       <header class="usen-mode-header">
-        <h2>USENチェックモード</h2>
+        <h2>オンエアチェックモード</h2>
         <div class="home-mode-switcher check-mode-tab-nav" role="group" aria-label="表示モード切り替え">
           <button data-home-mode="home" type="button" class="home-mode-button"><i class="bi bi-house" aria-hidden="true"></i><span>HOME</span></button>
           <button data-home-mode="tver" type="button" class="home-mode-button"><i class="bi bi-tv" aria-hidden="true"></i><span>TVer</span></button>
           <button data-home-mode="dreampass" type="button" class="home-mode-button"><i class="bi bi-ticket-perforated" aria-hidden="true"></i><span>ドリパス</span></button>
-          <button data-home-mode="usen" type="button" class="home-mode-button"><i class="bi bi-music-note-list" aria-hidden="true"></i><span>USEN</span></button>
+          <button data-home-mode="usen" aria-label="オンエアチェックモードを表示" type="button" class="home-mode-button"><i class="bi bi-broadcast" aria-hidden="true"></i><span>オンエア</span></button>
+
         </div>
         <label class="usen-mode-default-setting" for="usenModeDefaultCheckbox"><input id="usenModeDefaultCheckbox" type="checkbox"><span>起動時にこの画面を表示する</span></label>
       </header>
-      <nav class="usen-mode-inner-tabs" role="tablist" aria-label="USENモード内の表示">
-        <button id="usenRequestTab" type="button" role="tab" aria-controls="usenRequestPanel" aria-selected="true">リクエスト</button>
-        <button id="usenRankingTab" type="button" role="tab" aria-controls="usenRankingPanel" aria-selected="false">順位</button>
+      <nav class="usen-mode-inner-tabs" role="tablist" aria-label="オンエア実績の表示切り替え">
+        <button id="usenRequestTab" type="button" role="tab" aria-controls="usenRequestPanel" aria-selected="true">楽曲別</button>
+        <button id="usenRankingTab" type="button" role="tab" aria-controls="usenRankingPanel" aria-selected="false">オンエア実績</button>
       </nav>
       <section id="usenRequestPanel" role="tabpanel" aria-labelledby="usenRequestTab">
         <details class="usen-mode-extra-votes">
@@ -645,10 +659,8 @@
             </section>
           </div>
         </details>
-        <div class="usen-mode-section-heading"><h3>今日のおすすめ曲</h3></div>
-        <div id="usenRecommendedSongs" class="usen-mode-song-list"></div>
         <div class="usen-mode-section-heading"><h3>曲を探す</h3></div>
-        <div class="usen-mode-filter-row" role="group" aria-label="曲一覧の表示切替"><button id="usenAllSongsFilter" type="button" class="active" aria-pressed="true">すべて</button><button id="usenFavoriteSongsFilter" type="button" aria-pressed="false"><i class="bi bi-heart" aria-hidden="true"></i> お気に入り</button></div>
+        <div class="usen-mode-filter-row" role="group" aria-label="曲一覧の表示切替"><button id="usenAllSongsFilter" type="button" class="active" aria-pressed="true">すべて</button><button id="usenFavoriteSongsFilter" type="button" aria-pressed="false"><i class="bi bi-heart" aria-hidden="true"></i> お気に入り</button><button id="usenResultsSongsFilter" type="button" aria-pressed="false">実績あり</button></div>
         <div class="usen-mode-search-wrap">
           <input id="usenSongSearch" class="usen-mode-search" type="text" placeholder="曲名を検索" aria-label="曲名を検索" autocomplete="off">
           <button id="usenSongSearchClear" class="usen-mode-search-clear hidden" type="button" aria-label="検索内容をクリア" title="検索内容をクリア"><i class="bi bi-x-circle-fill" aria-hidden="true"></i></button>
@@ -657,15 +669,25 @@
         <p id="usenRequestStatus" class="usen-mode-caption" aria-live="polite"></p>
       </section>
       <section id="usenRankingPanel" class="hidden" role="tabpanel" aria-labelledby="usenRankingTab">
-        <div class="usen-mode-section-heading usen-mode-ranking-heading"><h3>現在のランクイン曲</h3><span id="usenRankingUpdated">最終取得 --</span></div>
+        <div id="onairUsenResults">
+        <div class="usen-mode-section-heading usen-mode-ranking-heading"><h3>🎵 USEN推し活リクエスト</h3><span id="usenRankingUpdated">最終取得 --</span></div>
         <div id="usenCurrentRanks" class="usen-mode-rank-list"></div>
-        <div class="usen-mode-section-heading"><h3>今週分のグラフ</h3></div>
-        <div id="usenChartEmpty" class="usen-mode-caption hidden">今週の順位データはありません。</div>
-        <div class="usen-mode-chart-wrap"><canvas id="usenWeeklyChart" aria-label="今週分の順位推移グラフ" role="img"></canvas></div>
-        <div id="usenChartLegend" class="usen-mode-chart-legend"></div>
-        <a class="primary-button usen-mode-details-link" href="../usen_ranking/">詳しく見る</a>
+        <p id="usenFixedRankingStatus" class="usen-mode-caption" aria-live="polite"></p>
+        <a class="secondary-button usen-mode-details-link" href="../usen_ranking/">詳しく見る</a>
+        </div>
+        <div id="onairRadioResults"><div class="usen-mode-section-heading"><h3>📻 ラジオオンエア</h3></div>
+      <p class="radio-mode-note">radikoで聞いて、共有ボタンからシェアラジコで応援の気持ちを伝えよう！<br>※確認できた範囲の放送から1週間以内の番組を掲載しております。すべての放送を網羅するものではありません。</p>
+      <div class="check-mode-controls radio-mode-controls">
+          <label class="check-mode-sort-label">楽曲<select id="radioModeSongFilter" class="check-mode-sort-select"><option value="">すべての曲</option></select></label>
+        <label class="check-mode-sort-label">並び順<select id="radioModeSortOrder" class="check-mode-sort-select"><option value="newest">新しい順</option><option value="oldest">古い順</option></select></label>
+      </div>
+      <p id="radioModeCount" class="radio-mode-count" aria-live="polite"></p>
+      <div id="radioModeList" class="radio-mode-list"></div>
+        </div>
       </section>
     </div>
+
+
 
     </section>
     <!--STEP 1 Spotify-->
@@ -926,7 +948,7 @@
         <p id="endedGroupName" class="group-label"></p>
         <h2 class="task-title">もうちょっと頑張る？</h2>
         <p id="remainingDailyTaskCount" class="group-label"></p>
-        <div class="home-request-song-select-area">
+        <div id="nextDailyGroupChoiceArea" class="home-request-song-select-area">
           <label class="home-request-song-label" for="nextDailyGroupSelect">次のタスク</label>
           <select id="nextDailyGroupSelect" class="home-request-song-select"></select>
           <p id="nextDailyGroupSingle" class="hidden"></p>
@@ -1473,7 +1495,7 @@
     <div class="modal-body setting-modal-body">
       <nav id="settingModalIndex" class="setting-modal-index" aria-label="設定項目">
         <button type="button" class="setting-modal-index-item" data-setting-open="push"><span class="setting-modal-index-icon"><i class="bi bi-bell"></i></span><span class="setting-modal-index-text"><span class="setting-modal-index-title"><strong>プッシュ通知設定</strong><span class="setting-modal-index-status is-off" data-setting-status="push" aria-label="プッシュ通知設定 OFF">OFF</span></span><small>リマインド通知の時刻・ON/OFFの設定</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-        <button type="button" class="setting-modal-index-item" data-setting-open="select"><span class="setting-modal-index-icon"><i class="bi bi-ui-checks-grid"></i></span><span class="setting-modal-index-text"><span class="setting-modal-index-title"><strong>セレクトモード設定</strong><span class="setting-modal-index-status is-off" data-setting-status="select" aria-label="セレクトモード設定 OFF">OFF</span></span><small>「開始する」で進むタスクを選ぶ</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+        <button type="button" class="setting-modal-index-item" data-setting-open="select"><span class="setting-modal-index-icon"><i class="bi bi-ui-checks-grid"></i></span><span class="setting-modal-index-text"><span class="setting-modal-index-title"><strong>セレクトモード設定</strong><span class="setting-modal-index-status is-off" data-setting-status="select" aria-label="セレクトモード設定 OFF">OFF</span></span><small>「応援を始める」で進むタスクを選ぶ</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
         <section class="setting-modal-index-group" aria-labelledby="myCustomIndexHeading">
           <h3 id="myCustomIndexHeading" class="setting-modal-index-heading">マイカスタム</h3>
           <button type="button" class="setting-modal-index-item" data-setting-open="custom"><span class="setting-modal-index-icon"><i class="bi bi-person-gear"></i></span><span class="setting-modal-index-text"><span class="setting-modal-index-title"><strong>加入サービス・追加タスク</strong><span class="setting-modal-index-status is-off" data-setting-status="custom" aria-label="加入サービス・追加タスク OFF">OFF</span></span><small>加入サービスに合わせてタスクを追加</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
@@ -1536,8 +1558,8 @@
           <label id="usenRoutineFavoritesOption" class="setting-radio-card"><input type="radio" name="usenRoutineSetting" value="favorites"><span><strong>お気に入り曲を固定表示する</strong><small>おすすめ曲の代わりにお気に入り曲を表示</small></span></label>
         </div></fieldset>
         <p class="select-mode-auto-save-note">変更内容は自動で保存されます。</p>
-        <p class="setting-routine-note">お気に入り曲はUSENチェックモードから設定できます。</p>
-        <button type="button" id="settingOpenUsenModeButton" class="secondary-button setting-routine-navigation">USENチェックモードを開く</button>
+        <p class="setting-routine-note">お気に入り曲はオンエアチェックモードから設定できます。</p>
+        <button type="button" id="settingOpenUsenModeButton" class="secondary-button setting-routine-navigation">オンエアチェックモードを開く</button>
         <button type="button" class="primary-button setting-save-close-button" data-setting-save-close>保存して閉じる</button>
       </section>
       <section id="bgmRoutineSettingSection" class="setting-section hidden">
@@ -1611,9 +1633,9 @@
         <div class="setting-section-header">
           <h3><i class="bi bi-ui-checks-grid"></i>セレクトモード</h3>
           <p>
-            セレクトモードをオンにすると選んだタスクのみでスタートします。<br>
-            通常のデイリータスクモードに戻したいときはオフにするだけでOK。<br>
-            自分の余力と元気に合わせて無理なく応援していきましょう！
+            やりたいタスクだけセレクト！<br>
+            <strong style="color:var(--color-brand)">自分専用の応援を作ろう！</strong><br>
+            自分の余力と元気に合わせて無理なくオーエンタム！
           </p>
         </div>
 
@@ -1629,28 +1651,29 @@
           </label>
         </div>
 
-        <p class="select-mode-auto-save-note">
-          <i class="bi bi-check-circle"></i>
-          変更内容は自動で保存されます。
-        </p>
+        <fieldset id="selectModeEditableArea" class="select-mode-editable-area">
 
-        <fieldset id="selectModeFeatureFieldset" class="select-mode-fieldset">
-          <legend>セレクトする内容</legend>
+        <section class="select-mode-daily-area select-mode-main-area">
+        <h4 class="select-mode-section-title">メインタスク</h4>
+        <fieldset id="selectModeFeatureFieldset" class="select-mode-fieldset" aria-label="メインタスク">
 
           <div class="select-mode-feature-list">
-            <label class="select-mode-check-card">
-              <input id="selectModeSpotifyCheckbox" type="checkbox">
-              <span class="select-mode-check-main">
-                <strong><i class="bi bi-headphones"></i> Spotify再生</strong>
-                <small>タスク消化中にSpotifyでBGMを再生します。</small>
-              </span>
-            </label>
-
+            <div class="select-mode-music-card">
+              <label class="select-mode-check-card">
+                <input id="selectModeSpotifyCheckbox" type="checkbox">
+                <span class="select-mode-check-main">
+                  <strong><i class="bi bi-headphones"></i> 音楽再生</strong>
+                </span>
+              </label>
+              <div id="selectModeMusicChoice" class="select-mode-music-choice">
+                <label><input type="radio" name="selectModeMusic" value="manual"> Spotify再生を表示</label>
+                <label><input type="radio" name="selectModeMusic" value="stationhead"> Stationhead接続確認を表示</label>
+              </div>
+            </div>
             <label class="select-mode-check-card">
               <input id="selectModeOnceTaskCheckbox" type="checkbox">
               <span class="select-mode-check-main">
                 <strong><i class="bi bi-clock"></i> 期間限定タスク</strong>
-                <small>現在実施中の期間限定タスクを表示します。</small>
               </span>
             </label>
 
@@ -1658,30 +1681,39 @@
               <input id="selectModeUsenCheckbox" type="checkbox">
               <span class="select-mode-check-main">
                 <strong><i class="bi bi-music-note-list"></i> USEN推し活リクエスト</strong>
-                <small>USENでリクエストできる曲を選んで進みます。</small>
               </span>
             </label>
           </div>
         </fieldset>
+        </section>
 
         <section class="select-mode-daily-area">
           <div class="select-mode-daily-header">
             <div>
               <h4>デイリータスク</h4>
-              <p>実行したいタスクを個別に選べます。</p>
             </div>
 
-            <p id="selectModeSelectionSummary" class="select-mode-selection-summary">
-              機能 0件 ＋ デイリー 0件を選択中
-            </p>
+            <button type="button" id="selectModeSelectionSummary" class="select-mode-selection-summary select-mode-task-toggle" aria-expanded="false" aria-controls="selectModeDailyTaskList"><span>タスクを選択</span><small id="selectModeSelectionCount">0タスクを選択中</small></button>
           </div>
 
-          <div id="selectModeDailyTaskList" class="select-mode-daily-list"></div>
+          <div id="selectModeDailyTaskList" class="select-mode-daily-list hidden"></div>
 
           <p id="selectModeDailyTaskEmptyText" class="select-mode-empty-text hidden">
             現在選べるデイリータスクがありません。
           </p>
         </section>
+        <section class="select-mode-daily-area select-mode-continue-area">
+          <div class="select-mode-daily-header">
+            <h4>デイリータスクの進め方</h4>
+            <p id="selectModeContinueCount">現在0タスクを選択中</p>
+          </div>
+          <div class="select-mode-continue-card">
+          <label for="selectModeContinueEvery">デイリータスクの途中で続けるか確認する</label>
+          <select id="selectModeContinueEvery" class="home-request-song-select"><option value="0">なし</option></select>
+          <p id="selectModeContinueDescription" class="description"></p>
+          </div>
+        </section>
+        </fieldset>
         <button type="button" class="primary-button setting-save-close-button" data-setting-save-close>保存して閉じる</button>
       </section>
     </div>
@@ -1805,9 +1837,9 @@
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./tver/tverMode.js") + '" defer><' + '/script>');</script>
 <!-- ドリパスチェックモード -->
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./dreampass/dreamPassMode.js") + '" defer><' + '/script>');</script>
-<!-- USENチェックモード -->
+<!-- オンエアチェックモード -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
-<script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./usen/usenMode.js") + '" defer><' + '/script>');</script>
+<script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./onair/onairMode.js") + '" defer><' + '/script>');</script>
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./js/rewardCard.js") + '" defer><' + '/script>');</script>
 <!-- 起動 -->
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./js/app.js") + '" defer><' + '/script>');</script>

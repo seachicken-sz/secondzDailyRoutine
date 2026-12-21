@@ -14,7 +14,7 @@
 .usen-mode-section-heading h3 { font-size: 15px; font-weight: 800; color: var(--color-brand); margin: 0; }
 .usen-mode-ranking-heading > span { color: var(--color-text-muted); font-size: 10px; white-space: nowrap; }
 .usen-mode-song-list { display: grid; gap: 8px; }
-.usen-mode-rank-list { width: 100%; }
+.usen-mode-rank-list { width: 100%; display:grid; gap:8px; }
 .usen-mode-song-row.member-work-link-card { width: 100%; box-sizing: border-box; gap: 9px; padding: 0 12px 0 9px; }
 .usen-mode-favorite { display: inline-flex; justify-content: center; align-items: center; flex: 0 0 34px; width: 34px; height: 44px; padding: 0; border: 0; background: transparent; color: var(--color-text-muted); font-size: 19px; cursor: pointer; }
 .usen-mode-favorite.is-favorite { color: var(--color-brand); }
@@ -55,3 +55,58 @@
 .usen-mode-search-clear:focus-visible { outline: 2px solid var(--color-brand); outline-offset: -2px; border-radius: 8px; }
 
 .usen-mode-extra-vote-item > [data-oshireq-map-favorite].secondary-button { border-radius: 999px; margin-top: 10px; box-sizing: border-box; }
+
+/* 統合オンエア実績 */
+#usenModeContent .usen-mode-filter-row { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#usenModeContent .usen-mode-filter-row button { padding-inline: 6px; }
+#usenModeContent .onair-song-group { min-width: 0; }
+#usenModeContent .onair-song-title { display:flex; align-items:center; flex:1; flex-wrap:wrap; gap:4px 8px; min-width:0; min-height:48px; padding:8px 0; text-align:left; border:0; background:transparent; color:var(--color-text); font:inherit; }
+#usenModeContent button.onair-song-title { cursor:pointer; }
+#usenModeContent .onair-song-title .usen-mode-song-name { flex:1 1 90px; }
+#usenModeContent .onair-song-title[aria-expanded="true"] > i { transform:rotate(180deg); }
+#usenModeContent .onair-result-label { flex:none; font-size:12px; line-height:1.4; font-weight:700; color:var(--color-brand); white-space:nowrap; }
+#usenModeContent .onair-request-link { padding:7px 6px; font-size:10px; white-space:nowrap; }
+#usenModeContent .onair-song-detail { padding:10px 4px 4px; margin-top:4px; }
+#usenModeContent .onair-song-usen, #usenModeContent .onair-song-radio { display:grid; gap:8px; }
+#usenModeContent .onair-song-usen + .onair-song-radio:not(:empty) { margin-top:14px; }
+#usenModeContent .onair-song-service-heading { margin:0; font-size:14px; line-height:1.4; font-weight:800; color:var(--color-brand); }
+#usenModeContent .onair-song-usen-rank { margin:0; font-size:14px; line-height:1.4; font-weight:700; color:var(--color-text); }
+#usenModeContent .radio-mode-card { gap:5px; padding:10px; flex-wrap:wrap; }
+#usenModeContent .radio-mode-card-body { flex:1 1 140px; }
+#usenModeContent .radio-mode-listen { padding:7px 8px; cursor:pointer; }
+#usenModeContent .onair-rank-row { min-width:0; }
+#usenModeContent .onair-rank-title { display:block; overflow-wrap:anywhere; }
+#usenModeContent .onair-rank-values { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px; margin-top:6px; color:var(--color-text-muted); }
+#usenModeContent .onair-rank-values b { color:var(--color-text); white-space:nowrap; }
+#usenModeContent .onair-broadcast { font-size:12px; color:var(--color-brand); margin:5px 0 0; }
+
+/* 統合後のモード数に合わせて余分な空き列をなくす */
+.home-mode-switcher.check-mode-tab-nav { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.home-check-mode-links, .home-shortcut-section .home-check-mode-links { grid-template-columns:repeat(3,minmax(0,1fr)); }
+
+/* 順位詳細とラジオ実績の区切り */
+#usenModeContent .usen-mode-details-link { margin-bottom: 24px; }
+
+/* 正式名称が狭い画面でも収まるようにする */
+.check-mode-tab-nav [data-home-mode="usen"] span, .home-check-mode-links [data-home-mode="usen"] span { min-width:0; white-space:normal; overflow-wrap:anywhere; line-height:1.2; }
+
+/* 共通チェック画面と同じ外枠なしレイアウト */
+#homeStep.radio-mode-active > .home-header { margin-bottom: 0; }
+#radioModeContent { width: 100%; flex-shrink: 0; padding: 3px 0 24px; }
+.radio-mode-header { margin: 0 0 14px; }
+.radio-mode-header h2 { margin: 0 0 14px; font-size: 19px; line-height: 1.4; font-weight: 800; color: var(--color-brand); text-align: center; }
+#radioModeContent .check-mode-tab-nav { margin-bottom: 28px; }
+.radio-mode-note { font-size: 11px; color: var(--color-text-muted); line-height: 1.6; margin: 0 0 14px; }
+.radio-mode-controls { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.radio-mode-controls .check-mode-sort-label { min-width: 0; white-space: nowrap; }
+#radioModeSongFilter { flex: 1; min-width: 0; max-width: 100%; }
+.radio-mode-count { font-size: 12px; color: var(--color-text-muted); margin: 0 0 12px; }
+.radio-mode-list { display: grid; gap: 16px; font-size: 13px; }
+.radio-mode-day { display: grid; gap: 8px; }
+.radio-mode-day h3 { margin: 0; font-size: 14px; color: var(--color-brand); }
+.radio-mode-card { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-card); }
+.radio-mode-card-body { min-width: 0; flex: 1; }
+.radio-mode-meta, .radio-mode-program { margin: 0; font-size: 11px; color: var(--color-text-muted); overflow-wrap: anywhere; }
+.radio-mode-card h4 { margin: 4px 0; font-size: 14px; color: var(--color-text); overflow-wrap: anywhere; }
+.radio-mode-listen { flex: none; border: 1px solid var(--color-brand-border); border-radius: 8px; padding: 9px 12px; color: var(--color-brand); background: var(--color-brand-soft); text-decoration: none; font-size: 12px; font-weight: 700; }
+@media (max-width: 350px) { .radio-mode-controls { grid-template-columns: 1fr; } }

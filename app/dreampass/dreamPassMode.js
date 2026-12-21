@@ -80,6 +80,7 @@ function setDreamPassModeEnabled(enabled) {
   }
 
   if (enabled) {
+    hideRadioModeContent();
     tver.classList.add("hidden");
     if (tverToggle) {
       tverToggle.setAttribute("aria-pressed", "false");

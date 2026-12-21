@@ -1322,9 +1322,22 @@
 #home-top-share-btn-wrap #refreshAllButton:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
 
 /* 開始ボタン：右端だけネイティブ選択UI */
-.home-action-area { position: relative; }
-#startRoutineButton.routine-start-split { padding-right: 60px; }
-.routine-start-choice { overflow: hidden; position: absolute; right: 16px; top: 24px; bottom: 16px; width: 52px; display: flex; align-items: center; justify-content: center; color: var(--color-text-inverse); border-radius: 0 var(--radius-button) var(--radius-button) 0; }
+.home-action-area { flex-direction: column; align-items: stretch; gap: 4px; }
+#routineModeInfo { height: 1.5em; line-height: 1.5; text-align: center; font-size: .85em; visibility: hidden; flex-shrink: 0; }
+.routine-start-controls { position: relative; width: 100%; min-width: 0; }
+#startRoutineButton { width: 100%; box-sizing: border-box; margin: 0; }
+#startRoutineButton.routine-start-split { padding-inline: 52px; font-size: clamp(13px, 4vw, 20px); line-height: 1.2; height: calc(28px + clamp(15.6px, 4.8vw, 24px)); display: flex; align-items: center; justify-content: center; white-space: nowrap; text-align: center; }
+#startRoutineButtonLabel { display: inline-block; flex: 0 0 auto; white-space: nowrap; line-height: 1.2; }
+#routineSelectSettingsLink { display: inline; padding: 0; margin: 0; border: 0; background: transparent; color: var(--color-brand); font: inherit; font-weight: 700; text-decoration: underline; box-shadow: none; cursor: pointer; }
+#routineSelectSettingsLink.is-configured { color: var(--color-button-gray-text); }
+#routineModeInfo.is-select-summary { white-space: nowrap; color: var(--color-button-gray-text); }
+#routineModeInfo.is-select-summary #routineModeCount { display: inline-block; }
+#routineModeInfo.is-select-summary #routineSelectSettingsLink { display: inline-block; }
+#routineSelectSettingsLink.hidden { display: none; }
+.routine-start-controls.is-start-disabled #startRoutineButton { background: var(--color-surface); color: var(--color-button-gray-text); border: 1px solid var(--color-border-soft); opacity: 1; box-shadow: none; cursor: not-allowed; transform: none; }
+.routine-start-controls.is-start-disabled .routine-start-choice { background: transparent; color: var(--color-brand); opacity: 1; }
+.routine-start-setup-icon { margin-right: .35em; }
+.routine-start-choice { overflow: hidden; position: absolute; right: 0; top: 0; bottom: 0; width: 52px; display: flex; align-items: center; justify-content: center; color: var(--color-text-inverse); border-radius: 0 var(--radius-button) var(--radius-button) 0; }
 .routine-start-choice::before { content: ""; position: absolute; left: 0; top: 25%; bottom: 25%; border-left: 1px solid currentColor; opacity: .45; }
 .routine-start-choice span { font-size: 0; width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
 .routine-start-choice select { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; max-width: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; font-size: 16px; }
@@ -1336,3 +1349,32 @@
 .home-extra-icon-row-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .home-extra-task-actions .home-extra-icon-row .secondary-button { min-width: 0; min-height: 44px; padding: 8px; font-size: 19px; border-radius: var(--radius-button); box-sizing: border-box; }
 .home-extra-icon-row .home-extra-favorite-icon[aria-pressed="true"] { color: var(--color-brand); }
+
+/* チェック画面共通：5項目を1行のタブにする */
+.home-mode-switcher.check-mode-tab-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-bottom: 1px solid var(--color-border); }
+.home-mode-switcher.check-mode-tab-nav .home-mode-button { flex-direction: row; gap: 3px; min-height: 40px; padding: 6px 1px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; box-shadow: none; color: var(--color-text-muted); }
+.home-mode-switcher.check-mode-tab-nav .home-mode-button i { font-size: 13px; flex: none; }
+.home-mode-switcher.check-mode-tab-nav .home-mode-button span { font-size: 10px; overflow: visible; }
+.home-mode-switcher.check-mode-tab-nav .home-mode-button.is-active,
+.home-mode-switcher.check-mode-tab-nav .home-mode-button[aria-pressed="true"] { background: transparent; color: var(--color-brand); border-bottom-color: var(--color-brand); }
+.home-check-mode-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 360px) { .home-mode-switcher.check-mode-tab-nav .home-mode-button { gap: 2px; } .home-mode-switcher.check-mode-tab-nav .home-mode-button span { font-size: 9px; } }
+
+/* ホーム：成果と追加応援の目次カード */
+.home-shortcut-section { width: 100%; flex-shrink: 0; box-sizing: border-box; margin: 0; }
+.home-shortcut-section + .home-shortcut-section { border-top: 1px solid var(--color-border); border-top-color: color-mix(in srgb, var(--color-border) 50%, transparent); margin-top: 14px; padding-top: 14px; }
+.home-shortcut-card .home-shortcut-section > h2 { margin: 0 0 10px; text-align: left; color: var(--color-text); font-size: 17px; font-weight: 800; }
+.home-shortcut-section .home-check-mode-links { margin: 0; padding: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.home-shortcut-card .home-check-mode-link { background: transparent; border: 0; box-shadow: none; color: var(--color-text); font-size: 12px; }
+.home-shortcut-section .home-check-mode-links .home-check-mode-link { flex-direction: column; gap: 6px; min-height: 56px; padding: 5px 0; }
+.home-shortcut-card .home-check-mode-link i { color: var(--color-brand); }
+.home-shortcut-section .home-check-mode-links .home-check-mode-link i { font-size: 23px; }
+.home-more-support-links { display: flex; flex-wrap: wrap; gap: 0 8px; padding: 0; }
+.home-shortcut-card .home-more-support-links > .home-check-mode-link { flex: 1 1 160px; min-width: min(100%, 160px); }
+.home-shortcut-card .home-more-support-links .home-check-mode-link { display: flex; flex-direction: row; justify-content: flex-start; min-height: 44px; gap: 10px; padding: 8px 4px; border-radius: 6px; font-size: 13px; text-align: left; }
+.home-more-support-links .home-check-mode-link span { flex: 1; white-space: nowrap; }
+.home-shortcut-card .home-more-support-links .home-shortcut-chevron { margin-left: auto; font-size: 12px; color: var(--color-text-muted); }
+.home-shortcut-card .home-check-mode-link:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+.home-shortcut-card .home-check-mode-link:active { background: var(--color-brand-soft); }
+@media (max-width: 350px) { .home-shortcut-card .home-check-mode-links .home-check-mode-link { font-size: 11px; } }
+

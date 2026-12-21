@@ -3,6 +3,7 @@
 function getHomeDefaultMode() {
   try {
     const mode = localStorage.getItem(STORAGE_KEYS.homeDefaultMode);
+    if (mode === "radio") { localStorage.setItem(STORAGE_KEYS.homeDefaultMode, "usen"); return "usen"; }
     if (mode === "normal" || mode === "tver" || mode === "dreampass" || mode === "usen") return mode;
     // TVer単独だった旧設定から一度だけ移行する。
     const legacy = localStorage.getItem(STORAGE_KEYS.tverModeDefault);
@@ -24,6 +25,8 @@ function syncHomeDefaultModeCheckboxes() {
   if (tver) tver.checked = mode === "tver";
   if (dreamPass) dreamPass.checked = mode === "dreampass";
   if (usen) usen.checked = mode === "usen";
+  const radio = document.getElementById("radioModeDefaultCheckbox");
+  if (radio) radio.checked = mode === "radio";
 }
 function setHomeDefaultMode(nextMode, changedMode) {
   // 選択中のチェックを解除した場合のみ通常ホームに戻す。
@@ -114,6 +117,21 @@ function syncHomeModeButtons() {
   const tver = !document.getElementById("tverModeContent")?.classList.contains("hidden");
   const usen = !document.getElementById("usenModeContent")?.classList.contains("hidden");
   const active = usen ? "usen" : dream ? "dreampass" : tver ? "tver" : "home";
+  const logo = document.getElementById("homeLogoImage");
+  if (logo) {
+    const canReturnHome = active !== "home" || homeStepElement.classList.contains("radio-mode-active");
+    if (canReturnHome) {
+      logo.setAttribute("role", "button");
+      logo.setAttribute("tabindex", "0");
+      logo.setAttribute("aria-label", "HOMEに戻る");
+      logo.style.cursor = "pointer";
+    } else {
+      logo.removeAttribute("role");
+      logo.removeAttribute("tabindex");
+      logo.removeAttribute("aria-label");
+      logo.style.cursor = "";
+    }
+  }
   document.querySelectorAll(".check-mode-tab-nav [data-home-mode]").forEach(button => {
     const selected = button.dataset.homeMode === active;
     button.setAttribute("aria-pressed", String(selected));
@@ -121,6 +139,16 @@ function syncHomeModeButtons() {
   });
 }
 function initializeHomeModeNavigation() {
+  const logo = document.getElementById("homeLogoImage");
+  const returnHome = () => {
+    if (logo?.getAttribute("role") === "button") showNormalHomeMode();
+  };
+  logo?.addEventListener("click", returnHome);
+  logo?.addEventListener("keydown", event => {
+    if (logo.getAttribute("role") !== "button" || (event.key !== "Enter" && event.key !== " ")) return;
+    event.preventDefault();
+    returnHome();
+  });
   // 画面ごとに同じタブを配置するため、共通の遷移処理をイベント委譲する。
   document.querySelectorAll(".check-mode-tab-nav, .home-check-mode-links").forEach(nav => {
     nav.addEventListener("click", event => {
@@ -130,6 +158,7 @@ function initializeHomeModeNavigation() {
       else if (button.dataset.homeMode === "tver") setTverModeEnabled(true);
       else if (button.dataset.homeMode === "dreampass") setDreamPassModeEnabled(true);
       else if (button.dataset.homeMode === "usen") setUsenModeEnabled(true);
+      else if (button.dataset.homeMode === "radio") setRadioModeEnabled(true);
     });
   });
 }
@@ -138,7 +167,8 @@ function showNormalHomeMode() {
   document.getElementById("tverModeContent")?.classList.add("hidden");
   document.getElementById("dreamPassModeContent")?.classList.add("hidden");
   document.getElementById("usenModeContent")?.classList.add("hidden");
-  homeStepElement.classList.remove("tver-mode-active", "dream-pass-mode-active", "usen-mode-active");
+  document.getElementById("radioModeContent")?.classList.add("hidden");
+  homeStepElement.classList.remove("tver-mode-active", "dream-pass-mode-active", "usen-mode-active", "radio-mode-active");
   syncHomeModeButtons();
 }
 
@@ -204,6 +234,7 @@ function setTverModeEnabled(enabled) {
     showOnlyStep(homeStepElement, { recordHistory: false, saveFlow: false });
   }
   if (enabled) {
+    hideRadioModeContent();
     const dreamContent = document.getElementById("dreamPassModeContent");
     const dreamToggle = document.getElementById("dreamPassModeToggleButton");
     if (dreamContent) dreamContent.classList.add("hidden");
@@ -348,11 +379,7 @@ function tverModeGroupedCardHtml(item, nowJst) {
       `<div class="tver-mode-compact-rank"><span>${escapeTverModeHtml(rank.label)}<br class="tver-mode-rank-break">最高順位</span><strong>${rank.bestRank === null ? "記録なし" : tverModeRankText(rank.bestRank)}</strong></div>`
     ).join("") : "";
     const rankingSection = episode.hasReport
-      ? `<div class="tver-mode-rank-summary">${rankings || "順位データなし"}</div>
-         <div class="tver-mode-counts">
-           <div><span>いいね</span><strong>${escapeTverModeHtml(episode.likesText)}</strong></div>
-           <div><span>お気に入り</span><strong>${escapeTverModeHtml(episode.favoritesText)}</strong></div>
-         </div>`
+      ? `<div class="tver-mode-rank-summary">${rankings || "順位データなし"}</div>`
       : "";
     const graphLink = episode.graphUrl
       ? `<a href="${escapeTverModeHtml(episode.graphUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeTverModeHtml(episodeTitle)}のグラフ" title="グラフ"><i class="bi bi-graph-up-arrow"></i></a>`
@@ -363,6 +390,7 @@ function tverModeGroupedCardHtml(item, nowJst) {
         <span class="tver-mode-group-episode-title" title="${escapeTverModeHtml(episodeTitle)}">${escapeTverModeHtml(episodeTitle)}</span>
       </div>
       <div class="tver-mode-group-episode-actions">
+        ${episode.likesText ? `<span class="tver-mode-engagement tver-mode-like" title="いいね" aria-label="いいね ${escapeTverModeHtml(episode.likesText)}"><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>${escapeTverModeHtml(episode.likesText)}</span>` : ""}
         ${graphLink}
         <a href="${escapeTverModeHtml(episode.watchUrl || episode.seriesUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeTverModeHtml(episodeTitle)}をTVerで見る" title="TVerで見る" data-tver-series-link="${escapeTverModeHtml(watchKey)}"><i class="bi bi-play-btn"></i></a>
         <button type="button" data-tver-share="${escapeTverModeHtml(shareKey)}" aria-label="${escapeTverModeHtml(episodeTitle)}を共有" title="共有"><i class="bi bi-box-arrow-up"></i></button>
@@ -376,7 +404,7 @@ function tverModeGroupedCardHtml(item, nowJst) {
       ${tverModePinButtonHtml(item)}
     </div>
     <div class="tver-mode-card-heading"><h3>${escapeTverModeHtml(item.title)}</h3></div>
-    <p class="tver-mode-no-ranking"${isNew ? ' style="display:flex;justify-content:space-between;align-items:baseline;gap:4px;opacity:1"' : ""}>${item.groupedEpisodes.length}エピソード${isNew ? ' <span style="color:var(--color-brand);font-weight:800">NEW!</span>' : ""}</p>
+    <p class="tver-mode-no-ranking tver-mode-program-meta">${item.favoritesText ? `<span class="tver-mode-engagement" title="お気に入り" aria-label="お気に入り ${escapeTverModeHtml(item.favoritesText)}"><i class="bi bi-heart" aria-hidden="true"></i>${escapeTverModeHtml(item.favoritesText)}</span>` : ""}<span>${item.groupedEpisodes.length}エピソード</span>${isNew ? ' <span class="tver-mode-new" style="color:var(--color-brand);font-weight:800">NEW!</span>' : ""}</p>
     <div class="tver-mode-group-episodes">${episodeRows}</div>
   </article>`;
 }

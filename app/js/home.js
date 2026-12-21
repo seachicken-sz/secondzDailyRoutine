@@ -12,14 +12,35 @@ function bindHomeEvents() {
   // 開始ボタン
   // ==================================================
 
+  window.addEventListener("resize", fitRoutineStartButtonLabel);
+  if (typeof ResizeObserver === "function" && startRoutineButtonElement) {
+    const observer = new ResizeObserver(fitRoutineStartButtonLabel);
+    observer.observe(startRoutineButtonElement);
+  }
+  document.fonts?.ready.then(fitRoutineStartButtonLabel);
   document.getElementById("routineStartChoice")?.addEventListener("change", (event) => {
-    startRoutineButtonElement.textContent = event.target.value === "restart" ? "最初から" : event.target.value === "reward" ? "ALL CLEAR！" : "もう少しやる？";
+    saveRoutineStartPreference(event.target.value);
+    refreshRoutineModeChoice();
+  });
+  addClickEvent(document.getElementById("routineSelectSettingsLink"), () => {
+    openSettingModal();
+    showSettingModalPage("select");
   });
   addClickEvent(startRoutineButtonElement, async () => {
     const choice = document.getElementById("routineStartChoice");
     const startChoice = choice && !choice.parentElement.classList.contains("hidden") ? choice.value : "auto";
+    const availability = getRoutineModeAvailability(startChoice);
+    if (availability.needsSetup) {
+      openSettingModal();
+      showSettingModalPage("select");
+      return;
+    }
+    if (!availability.enabled) {
+      refreshRoutineModeChoice();
+      return;
+    }
     // 全クリア後は、当日のカードを表示。未獲得ならFinish画面で獲得する。
-    if (startChoice !== "restart" && typeof getReward01Eligibility === "function" && getReward01Eligibility().eligible) {
+    if (startChoice === "reward" && typeof getReward01Eligibility === "function" && getReward01Eligibility().eligible) {
       const dayKey = getDailyTaskDayKey();
       const earned = loadReward01Cards().some((card) => card.dayKey === dayKey);
       if (earned) {
@@ -96,6 +117,12 @@ function bindHomeEvents() {
   // おかわりDaily直行リンク
   // ==================================================
   bindHomeDailyJumpEvents();
+  document.querySelectorAll("[data-home-scroll-target]").forEach(button => {
+    button.addEventListener("click", () => {
+      const id = button.dataset.homeScrollTarget;
+      scrollHomeToElement(id === "homeDailyExtraCard" && !isVisibleHomeSection(id) ? "homeSubscriptionCard" : id);
+    });
+  });
 
   // ==================================================
   // ホーム限定：上に戻るボタン
@@ -1528,6 +1555,9 @@ function bindHomeMenuAnchorEvents() {
         homeStepElement.scrollTo({ top: 0, behavior: "smooth" });
       } else if (mode === "usen") {
         setUsenModeEnabled(true);
+        homeStepElement.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (mode === "radio") {
+        setRadioModeEnabled(true);
         homeStepElement.scrollTo({ top: 0, behavior: "smooth" });
       }
     });

@@ -54,8 +54,8 @@ async function loadTverModeData() {
           graphUrl: report ? TVER_MODE_GRAPH_PATH + "?id=" + encodeURIComponent(seriesId) : "",
           hasReport: Boolean(report),
           rankings,
-          likesText: report?.likes == null ? "—" : String(report.likes),
-          favoritesText: report?.favorites == null ? "—" : String(report.favorites),
+          likesText: String(episode.likeText ?? episode.likeCount ?? "").trim(),
+          favoritesText: String(item.favoriteText ?? item.favoriteCount ?? "").trim(),
           likeImprovement: report ? getTverModeImprovement(report.likePoints, "likes", false) : null,
           previousLikes: report ? getTverModeComparable(report.previousLikePoints, report.likePoints, "likes") : null,
           previousBestLikes: report ? getTverModeMaximum(report.previousLikePoints, "likes") : null
@@ -71,7 +71,7 @@ async function loadTverModeData() {
 function getTverModeWorkEpisodes(item) {
   const seen = new Set();
   const result = [];
-  const add = (id, title, url, broadcastDate = "") => {
+  const add = (id, title, url, broadcastDate = "", likeText = null, likeCount = null) => {
     const episodeId = String(id || "").trim();
     if (!/^ep[a-zA-Z0-9]+$/.test(episodeId) || seen.has(episodeId)) return;
     seen.add(episodeId);
@@ -79,14 +79,15 @@ function getTverModeWorkEpisodes(item) {
       id: episodeId,
       title: String(title || "").trim(),
       url: String(url || "").trim() || "https://tver.jp/episodes/" + episodeId,
-      broadcastDate: String(broadcastDate || "").trim()
+      broadcastDate: String(broadcastDate || "").trim(),
+      likeText, likeCount
     });
   };
   if (Array.isArray(item.episodes)) {
     item.episodes.forEach(episode => {
       if (episode && typeof episode === "object")
         add(episode.id || episode.episodeId, episode.title || episode.episodeTitle,
-          episode.url || episode.episodeUrl, episode.broadcastDate);
+          episode.url || episode.episodeUrl, episode.broadcastDate, episode.likeText, episode.likeCount);
     });
   }
   const ids = Array.isArray(item.episodeIds) ? item.episodeIds :
