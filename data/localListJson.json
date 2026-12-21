@@ -236,6 +236,66 @@
     ]
   },
   {
+    "listName": "福島県",
+    "prefectureCode": 7,
+    "prefectureName": "福島県",
+    "lastFlag": false,
+    "items": [
+      {
+        "id": "local_fmf_morningfreeway",
+        "name": "ふくしまFM Morning Freeway ふくしま",
+        "short-name": "Morning Freeway ふくしま",
+        "url": "https://www.fmf.co.jp/form/2",
+        "request-type": "music",
+        "request-input": "リクエスト曲",
+        "comment": "月～金 7:30～10:00放送\\n\\n①ラジオネームを入力\\n②「アーティスト名」に「timelesz」と入力\\n③「リクエスト曲」にコピーされた曲名を貼り付け",
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "start": "07:30",
+            "end": "10:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "listName": "茨城県",
+    "prefectureCode": 8,
+    "prefectureName": "茨城県",
+    "lastFlag": false,
+    "items": [
+      {
+        "id": "local_luckyfm_sunday",
+        "name": "LuckyFM Sundayミュージックオンリクエスト",
+        "short-name": "Sundayミュージックオンリクエスト",
+        "url": "mailto:sun@lucky-ibaraki.com?subject=%E6%A5%BD%E6%9B%B2%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88",
+        "request-type": "text-luckyfm-sunday",
+        "request-input": "メール本文",
+        "comment": "毎週日曜 18:00～19:55放送\\n\\n①メール本文にコピーされたリクエスト文を貼り付け\\n②ラジオネームを添えて送信",
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              0
+            ],
+            "start": "18:00",
+            "end": "19:55"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "listName": "群馬県",
     "prefectureCode": 10,
     "prefectureName": "群馬県",
@@ -372,7 +432,7 @@
     "listName": "京都府",
     "prefectureCode": 26,
     "prefectureName": "京都府",
-    "lastFlag": true,
+    "lastFlag": false,
     "items": [
       {
         "id": "local_kbs_gogo",
@@ -391,6 +451,120 @@
             ],
             "start": "15:00",
             "end": "16:55"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "listName": "広島県",
+    "prefectureCode": 34,
+    "prefectureName": "広島県",
+    "lastFlag": false,
+    "items": [
+      {
+        "id": "local_hfm_goodjog",
+        "name": "広島FM GOOD JOG",
+        "short-name": "GOOD JOG",
+        "url": "https://hfm.jp/request/?program=p23",
+        "request-type": "music",
+        "request-input": "リクエスト曲",
+        "comment": "月～木 8:20～11:00放送\\n\\n①ラジオネームなど必須項目を入力\\n②「アーティスト名」に「timelesz」と入力\\n③「リクエスト曲」にコピーされた曲名を貼り付け",
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "start": "08:20",
+            "end": "11:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "listName": "山口県",
+    "prefectureCode": 35,
+    "prefectureName": "山口県",
+    "lastFlag": false,
+    "items": [
+      {
+        "id": "local_fmy_coziness",
+        "name": "FM山口 COZINESS",
+        "short-name": "COZINESS",
+        "url": "https://www.fmy.co.jp/coz-form/",
+        "request-type": "music",
+        "request-input": "リクエスト曲",
+        "comment": "月～木 15:00～18:55放送\\n\\n①コーナー名は「その他」を選択\\n②「アーティスト名」に「timelesz」と入力\\n③「リクエスト曲」にコピーされた曲名を貼り付け",
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "start": "15:00",
+            "end": "18:55"
+          }
+        ]
+      },
+      {
+        "id": "local_fmy_sparkinmorning",
+        "name": "FM山口 SPARKIN' MORNING",
+        "short-name": "SPARKIN' MORNING",
+        "url": "https://www.fmy.co.jp/spa-form/",
+        "request-type": "text-fmy-sparkinmorning",
+        "request-input": "メッセージ",
+        "comment": "月～金 7:30～11:00放送\\n\\n①コーナー名は「スパモニ Weekly Playlist」を選択\\n②今週のテーマに合う曲の場合のみ曲名とアーティスト名を入力\\n③「メッセージ」に貼り付け、テーマに合う理由を添える",
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "start": "07:30",
+            "end": "11:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "listName": "宮崎県",
+    "prefectureCode": 45,
+    "prefectureName": "宮崎県",
+    "lastFlag": true,
+    "items": [
+      {
+        "id": "local_joyfm_weekendjam",
+        "name": "FM宮崎 WEEKEND JAM",
+        "short-name": "WEEKEND JAM",
+        "url": "https://joyfm.co.jp/request/weekendjam/",
+        "request-type": "music",
+        "request-input": "曲名",
+        "comment": "毎週金曜 17:05～19:00放送\\n\\n①ラジオネームとメールアドレスを入力\\n②「アーティスト」に「timelesz」と入力\\n③「曲名」にコピーされた曲名を貼り付け",
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              5
+            ],
+            "start": "17:05",
+            "end": "19:00"
           }
         ]
       }
