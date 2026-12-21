@@ -14,7 +14,7 @@
 .usen-mode-section-heading h3 { font-size: 15px; font-weight: 800; color: var(--color-brand); margin: 0; }
 .usen-mode-ranking-heading > span { color: var(--color-text-muted); font-size: 10px; white-space: nowrap; }
 .usen-mode-song-list { display: grid; gap: 8px; }
-.usen-mode-rank-list { width: 100%; }
+.usen-mode-rank-list { width: 100%; display:grid; gap:8px; }
 .usen-mode-song-row.member-work-link-card { width: 100%; box-sizing: border-box; gap: 9px; padding: 0 12px 0 9px; }
 .usen-mode-favorite { display: inline-flex; justify-content: center; align-items: center; flex: 0 0 34px; width: 34px; height: 44px; padding: 0; border: 0; background: transparent; color: var(--color-text-muted); font-size: 19px; cursor: pointer; }
 .usen-mode-favorite.is-favorite { color: var(--color-brand); }
@@ -74,7 +74,7 @@
 #usenModeContent .radio-mode-card { gap:5px; padding:10px; flex-wrap:wrap; }
 #usenModeContent .radio-mode-card-body { flex:1 1 140px; }
 #usenModeContent .radio-mode-listen { padding:7px 8px; cursor:pointer; }
-#usenModeContent .onair-rank-row { padding:10px 4px; border-bottom:1px solid var(--color-border); }
+#usenModeContent .onair-rank-row { min-width:0; }
 #usenModeContent .onair-rank-title { display:block; overflow-wrap:anywhere; }
 #usenModeContent .onair-rank-values { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px; margin-top:6px; color:var(--color-text-muted); }
 #usenModeContent .onair-rank-values b { color:var(--color-text); white-space:nowrap; }
