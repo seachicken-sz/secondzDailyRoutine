@@ -20,18 +20,18 @@
   const onair = "#usenModeContent";
   const guideTitle = "便利なチェックモードの使い方";
   const completionKey = "tamugotoCheckModeGuideCompleted:" + location.pathname;
-  const radioRange = ["#onairRadioResults .usen-mode-section-heading", "#radioModeList .radio-mode-day:first-child > h3"];
+  const radioRange = ["#onairRadioResults .usen-mode-section-heading", "#radioModeList .radio-mode-day:first-child"];
   const hasCompleted = () => {
     try { return localStorage.getItem(completionKey) === "1"; } catch { return false; }
   };
   const steps = [
     { mode: "home", title: guideTitle, target: ".home-shortcut-section:has(.home-check-mode-links)", copy: "ここから3種類のチェックモードに移動できます！" },
     { mode: "home", title: guideTitle, target: '.home-check-mode-links [data-home-mode="tver"]', copy: "TVerボタンをタップして、TVerチェックモードを開いてみましょう！", tap: "TVer" },
-    { mode: "tver", title: "TVerチェックモードに移動しました！", copy: "次へを押して、チェックモード共通機能の説明を始めましょう。", fixed: true },
+    { mode: "tver", title: "TVerチェックモードに移動しました！", copy: "次へを押して、使い方を見てみましょう。", fixed: true },
     { mode: "tver", title: "チェックモード共通機能", fixed: true, target: tver+" .check-mode-tab-nav", copy: "上部のボタンから各モードに切り替えられます。" },
     { mode: "tver", title: "チェックモード共通機能", fixed: true, target: tver+" .tver-mode-default-setting", copy: "チェックを入れると、次回起動時からこの画面が表示されます。" },
     { mode: "tver", title: "チェックモード共通機能", fixed: true, target: [tver+' [data-home-mode="home"]', "#homeLogoImage"], copy: "HOMEボタンかロゴをタップすると、HOME画面に戻れます。" },
-    { mode: "tver", title: "TVerチェックモード", forceScroll: true, target: "#tverMemberFilter", copy: "出演メンバーで番組を絞り込めます。" },
+    { mode: "tver", title: "TVerチェックモード", target: "#tverMemberFilter", copy: "出演メンバーで番組を絞り込めます。" },
     { mode: "tver", title: "TVerチェックモード", target: "#tverUnwatchedOnly", copy: "まだ見ていない番組だけを表示できます。" },
     { mode: "tver", title: "TVerチェックモード", target: tver+" .check-mode-sort-label", copy: "新しい順・古い順に並び替えられます。" },
     { mode: "tver", title: "TVerチェックモード", target: tver+" [data-tver-pin]", fallback: ["bi-pin-angle","ピン留め"], copy: "お気に入りの番組を一覧の先頭に表示できます。" },
@@ -62,10 +62,10 @@
     { mode: "onair", tab: "request", title: "楽曲別", target: "#usenRequestSongs .usen-mode-song-row:has(.onair-result-label)", fallbackTarget: "#usenRequestSongs .usen-mode-song-row", copy: "オンエア実績のある曲には「実績あり」が表示されます。\n\nタップすると、USENやラジオのオンエア情報を確認できます。\n\nradikoで聞いたり、シェアラジコで応援の気持ちを伝えよう！" },
     { mode: "onair", tab: "request", title: "楽曲別", target: onair+" #usenRequestSongs .onair-request-link", fallback: ["","USEN"], copy: "その曲のUSEN推し活リクエストページに移動できます。" },
     { mode: "onair", tab: "request", title: "オンエア実績", target: "#usenRankingTab", copy: "オンエア実績ボタンをタップして、オンエア実績を見てみましょう！", tap: "オンエア実績" },
-    { mode: "onair", tab: "ranking", title: "オンエア実績", target: "#onairUsenResults", copy: "前週・前日・現在の順位から、みんなの応援の成果をチェック！" },
-    { mode: "onair", tab: "ranking", title: "オンエア実績", target: "#onairUsenResults", copy: "過去の順位の推移など、詳しい成績を確認できます。" },
+    { mode: "onair", tab: "ranking", title: "オンエア実績", target: "#onairUsenResults", copy: "USEN推し活リクエストの前週・前日・現在の順位をチェック！" },
+    { mode: "onair", tab: "ranking", title: "オンエア実績", target: "#onairUsenResults", copy: "過去の順位の推移などは「詳しく見る」ボタンから確認できます。" },
     { mode: "onair", tab: "ranking", title: "オンエア実績", target: radioRange, range: true, copy: "過去1週間の確認済みラジオオンエアを日付順にチェック！" },
-    { mode: "onair", tab: "ranking", title: "オンエア実績", target: radioRange, range: true, copy: "radikoで聞いたり、共有ボタンからシェアラジコで応援しよう！" },
+    { mode: "onair", tab: "ranking", title: "オンエア実績", target: radioRange, range: true, copy: "radikoで聞いたり、radikoの共有ボタンからシェアラジコで番組を応援しよう！" },
     { mode: "onair", tab: "ranking", title: guideTitle, target: onair+' [data-home-mode="home"]', copy: "HOMEボタンをタップして、いつもの画面に戻りましょう！", tap: "HOME" }
   ];
 
@@ -121,12 +121,17 @@
   }
   function scrollDestination(targets) {
     if (!targets.length) return homeStepElement.scrollTop;
-    const first = targets[0].getBoundingClientRect();
     const home = homeStepElement.getBoundingClientRect();
-    const targetHeight = Math.max(...targets.map(el=>el.getBoundingClientRect().bottom))-first.top;
-    const position = Math.min(90, Math.max(12, (home.height - panel.offsetHeight - targetHeight) / 2));
-    return Math.min(Math.max(0, homeStepElement.scrollHeight-homeStepElement.clientHeight),
-      Math.max(0, homeStepElement.scrollTop + first.top - home.top - position));
+    const top = Math.max(0, home.top), bottom = Math.min(overlay.clientHeight, home.bottom);
+    const rects = targets.map(el=>el.getBoundingClientRect());
+    const first = Math.min(...rects.map(r=>r.top)), last = Math.max(...rects.map(r=>r.bottom));
+    let delta = 0;
+    if (last-first > bottom-top) {
+      if (first >= bottom || last <= top) delta = first-top;
+    } else if (first < top) delta = first-top;
+    else if (last > bottom) delta = last-bottom;
+    return Math.min(Math.max(0,homeStepElement.scrollHeight-homeStepElement.clientHeight),
+      Math.max(0,homeStepElement.scrollTop+delta));
   }
   const alive = token => !!session && transition === token;
   const pause = ms => new Promise(resolve => setTimeout(resolve,ms));
@@ -169,7 +174,7 @@
     const targets=targetsFor(step);
     panel.style.maxHeight="";
     const destination = returnToTop?0:scrollDestination(targets);
-    if ((returnToTop || (!step.fixed && !keep && targets.length)) && Math.abs(destination-homeStepElement.scrollTop)>8) {
+    if ((returnToTop || (!step.fixed && !keep && targets.length)) && Math.abs(destination-homeStepElement.scrollTop)>1) {
       setPresenting(true);
       // 先に暗幕を消した状態を描画してからスクロールを始める。
       await pause(70);
@@ -194,14 +199,14 @@
     const targets = targetsFor(step);
     if (targets.length !== lastTargets.length || targets.some((el,i)=>el!==lastTargets[i])) {
       lastTargets = targets;
-      if (!step.fixed && targets.length && Math.abs(scrollDestination(targets)-homeStepElement.scrollTop)>8) {
+      if (!step.fixed && targets.length && Math.abs(scrollDestination(targets)-homeStepElement.scrollTop)>1) {
         void present(step);
         return;
       }
     }
     example.classList.toggle("hidden", targets.length > 0 || !step.fallback);
     const width = overlay.clientWidth, height = overlay.clientHeight;
-    cutouts.replaceChildren();
+
     let bounds = targets.map(el => el.getBoundingClientRect());
     if (step.range && bounds.length) bounds = [{left:Math.min(...bounds.map(r=>r.left)),top:Math.min(...bounds.map(r=>r.top)),right:Math.max(...bounds.map(r=>r.right)),bottom:Math.max(...bounds.map(r=>r.bottom))}];
     const rects = bounds.map(r => {
@@ -209,10 +214,11 @@
       const right = Math.min(width,r.right+3), bottom = Math.min(height,r.bottom+3);
       return {left,top,right,bottom};
     }).filter(r=>r.right>r.left && r.bottom>r.top);
-    rects.forEach(r => {
-      const shape = document.createElementNS(svgNS,"rect");
+    while (cutouts.children.length > rects.length) cutouts.lastElementChild.remove();
+    rects.forEach((r,i) => {
+      const shape = cutouts.children[i] || document.createElementNS(svgNS,"rect");
       Object.entries({x:r.left,y:r.top,width:r.right-r.left,height:r.bottom-r.top,rx:8,fill:"black"}).forEach(([k,v])=>shape.setAttribute(k,String(v)));
-      cutouts.append(shape);
+      if (!shape.parentNode) cutouts.append(shape);
     });
     hotspot.classList.toggle("hidden", !step.tap || !rects.length);
     if (step.tap && rects.length) {
@@ -283,8 +289,8 @@
     panel.scrollTop = 0;
     const previous = session.previousStep;
     session.previousStep=step;
-    const keep = !changed && !step.forceScroll && previous?.target === step.target;
-    void present(step,{preview:stepIndex===0 && !previous?400:changed?800:0,keep,returnToTop:!changed && !!step.fixed && !!previous && !previous.fixed});
+    const keep = !changed && previous?.target === step.target;
+    void present(step,{preview:stepIndex===0 && !previous?400:changed?800:0,keep,returnToTop:false});
   }
   function advance() {
     if (!session || presenting) return;
