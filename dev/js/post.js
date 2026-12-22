@@ -161,6 +161,8 @@ function showPostAskStep() {
 
   // メインフロー完了ログを送信する
   sendFinishLogOnPostAskStep();
+  // PWAの次回起動時にカスタマイズ案内を表示するための端末内フラグ。
+  window.tamugotoCustomization?.markComplete();
 
   // SNS共有確認画面を表示する
   showOnlyStep(postAskStepElement, { saveFlow: false });

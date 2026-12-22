@@ -371,6 +371,7 @@ async function init() {
     autoOpenFirstSetupModalIfNeeded();
     //PWA用初回モーダル表示
     autoOpenPwaFirstVisitModalIfNeeded();
+    window.tamugotoCustomization?.initialize();
     } catch (error) {
       // 初期化中に何か失敗した場合は、最低限ホームが壊れないようにする
       console.error(error);

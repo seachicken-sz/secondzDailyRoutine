@@ -77,6 +77,7 @@ function showOnlyStep(activeStepElement, options = {}) {
   if (activeStepElement === homeStepElement) {
     updateStartRoutineButtonLabel();
     renderHomeDailyExtraList(state.dailyGroups || []);
+    window.tamugotoCustomization?.onHome();
   }
 
   // ホーム以外では上部の「戻る」「使い方」バーを表示する

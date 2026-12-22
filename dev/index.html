@@ -38,6 +38,7 @@
   <!--CSS読み込み-->
   <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./css/style.css") + '">');</script>
   <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./css/modal.css") + '">');</script>
+  <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./css/customizationGuide.css") + '">');</script>
   <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./css/home.css") + '">');</script>
   <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./css/task.css") + '">');</script>
   <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./css/utility.css") + '">');</script>
@@ -1485,6 +1486,16 @@
 
   <!--設定-->
   <!--設定モーダル-->
+<div id="customizationGuideModal" class="modal-overlay hidden">
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="customizationGuideTitle">
+    <div class="modal-header">
+      <p id="customizationGuideProgress" aria-live="polite"></p>
+      <h2 id="customizationGuideTitle" tabindex="-1">かんたんカスタマイズ</h2>
+    </div>
+    <div id="customizationGuideBody" class="modal-body"></div>
+  </div>
+</div>
+
 <div id="settingModal" class="modal-overlay hidden">
   <div class="modal-content setting-modal-content" role="dialog" aria-modal="true" aria-labelledby="settingModalTitle">
     <div class="modal-header">
@@ -1494,6 +1505,7 @@
 
     <div class="modal-body setting-modal-body">
       <nav id="settingModalIndex" class="setting-modal-index" aria-label="設定項目">
+        <button type="button" id="openCustomizationGuideButton" class="setting-modal-index-item hidden"><span class="setting-modal-index-icon"><i class="bi bi-magic"></i></span><span class="setting-modal-index-text"><strong>かんたんカスタマイズ</strong><small>質問に答えて応援スタイルを設定</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
         <button type="button" class="setting-modal-index-item" data-setting-open="push"><span class="setting-modal-index-icon"><i class="bi bi-bell"></i></span><span class="setting-modal-index-text"><span class="setting-modal-index-title"><strong>プッシュ通知設定</strong><span class="setting-modal-index-status is-off" data-setting-status="push" aria-label="プッシュ通知設定 OFF">OFF</span></span><small>リマインド通知の時刻・ON/OFFの設定</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
         <button type="button" class="setting-modal-index-item" data-setting-open="select"><span class="setting-modal-index-icon"><i class="bi bi-ui-checks-grid"></i></span><span class="setting-modal-index-text"><span class="setting-modal-index-title"><strong>セレクトモード設定</strong><span class="setting-modal-index-status is-off" data-setting-status="select" aria-label="セレクトモード設定 OFF">OFF</span></span><small>「応援を始める」で進むタスクを選ぶ</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
         <section class="setting-modal-index-group" aria-labelledby="myCustomIndexHeading">
@@ -1842,6 +1854,7 @@
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./onair/onairMode.js") + '" defer><' + '/script>');</script>
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./js/rewardCard.js") + '" defer><' + '/script>');</script>
 <!-- 起動 -->
+<script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./js/customizationGuide.js") + '" defer><' + '/script>');</script>
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./js/app.js") + '" defer><' + '/script>');</script>
 <script>
   (function() {

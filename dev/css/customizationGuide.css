@@ -1,0 +1,72 @@
+#customizationGuideModal .modal-content {
+  width: min(100%, 440px);
+}
+#customizationGuideModal .modal-header {
+  display: block;
+}
+#customizationGuideTitle {
+  font-size: 1.12rem;
+}
+#customizationGuideProgress {
+  margin: 0 0 5px;
+  color: var(--color-brand);
+  font-size: .8rem;
+  font-weight: 700;
+}
+#customizationGuideProgress:empty {
+  display: none;
+}
+#customizationGuideBody h3 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+.customization-guide-copy {
+  margin: 0 0 12px;
+  line-height: 1.65;
+}
+.customization-guide-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 18px;
+  border-top: 1px solid var(--color-border-light);
+  padding-top: 10px;
+}
+.customization-guide-nav .secondary-button {
+  padding: 8px;
+  font-size: .85rem;
+  width: auto;
+  flex: 1;
+}
+.customization-guide-select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: var(--radius-button);
+  font-size: 16px;
+}
+.customization-guide-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.customization-guide-chip {
+  border: 1px solid var(--color-brand-border);
+  border-radius: 20px;
+  background: var(--color-brand-soft);
+  color: var(--color-text);
+  padding: 7px 10px;
+  font-size: .88rem;
+}
+.customization-guide-error {
+  color: var(--color-error, #b32424);
+  font-size: .9rem;
+}
+#customizationGuideModal button:disabled {
+  opacity: .55;
+  cursor: default;
+}
