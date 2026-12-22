@@ -1,10 +1,11 @@
 // 143 — annual 12/31 birthday share image (Last Note)
 async function renderBirthdayTera({canvas, ctx, theme, themeKey, tasks, userName = ""}) {
   const assetDir = "../img/shareImg/birthday/1231/";
-  const [peony, hollyhock, watercolor] = await Promise.all([
+  const [peony, hollyhock, watercolor, message] = await Promise.all([
     loadShareImageAsset(assetDir + "peony.PNG"),
     loadShareImageAsset(assetDir + "hollyhock.PNG"),
-    loadShareImageAsset(assetDir + "watercolor.PNG")
+    loadShareImageAsset(assetDir + "watercolor.PNG"),
+    loadShareImageAsset(assetDir + "message.PNG").catch(() => null)
   ]);
 
   // CanvasはCSSフォントを自動で待たないため、描画前にタイトル書体を読み込む。
@@ -112,10 +113,20 @@ async function renderBirthdayTera({canvas, ctx, theme, themeKey, tasks, userName
     ctx.fillRect(0, 0, w, h);
   }
 
+  // 誕生日メッセージは左下固定。素材の余白と傾きをそのまま使用する。
+  if (message) {
+    const mw = 802, mh = mw * message.naturalHeight / message.naturalWidth;
+    ctx.drawImage(message, 0, h - mh - 40, mw, mh);
+  }
+
   // 白線画は個別に、元の縦横比を保ったまま上下の端へ配置する。
   if (peony) {
-    const fw = 790, fh = fw * peony.naturalHeight / peony.naturalWidth;
-    ctx.drawImage(peony, -67, -27, fw, fh);
+    const fw = 530, fh = fw * peony.naturalHeight / peony.naturalWidth;
+    ctx.save();
+    ctx.translate(170, 240);
+    ctx.rotate(-25 * Math.PI / 180);
+    ctx.drawImage(peony, -fw / 2, -fh / 2, fw, fh);
+    ctx.restore();
   }
   if (hollyhock) {
     const fh = 735, fw = fh * hollyhock.naturalWidth / hollyhock.naturalHeight;
