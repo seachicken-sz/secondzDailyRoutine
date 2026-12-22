@@ -116,7 +116,7 @@ async function renderBirthdayTera({canvas, ctx, theme, themeKey, tasks, userName
   // 誕生日メッセージは左下固定。素材の余白と傾きをそのまま使用する。
   if (message) {
     const mw = 802, mh = mw * message.naturalHeight / message.naturalWidth;
-    ctx.drawImage(message, 0, h - mh - 40, mw, mh);
+    ctx.drawImage(message, 0, h - mh, mw, mh);
   }
 
   // 白線画は個別に、元の縦横比を保ったまま上下の端へ配置する。
