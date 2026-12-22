@@ -70,3 +70,102 @@
   opacity: .55;
   cursor: default;
 }
+
+#customizationGuideBody a.secondary-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+}
+#taskModeGuide {
+  z-index: 1100;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  background: rgba(0, 0, 0, .72);
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+#taskModeGuide.task-mode-guide-spotlight-active {
+  background: transparent;
+}
+#taskModeGuideSpotlight {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  border-radius: 12px;
+  box-shadow: 0 0 0 200vmax rgba(0, 0, 0, .72);
+}
+#taskModeGuide.task-mode-guide-spotlight-active #taskModeGuideSpotlight {
+  display: block;
+}
+#taskModeGuidePanel {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 420px);
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--color-page-bg, #fff);
+  color: var(--color-text, #222);
+  box-shadow: var(--shadow-modal);
+}
+#taskModeGuideProgress {
+  margin: 0 0 5px;
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--color-brand);
+}
+#taskModeGuideTitle {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+#taskModeGuideCopy {
+  margin: 12px 0;
+  line-height: 1.65;
+  font-size: .95rem;
+}
+#taskModeGuideChoices {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface, #fff);
+  padding: 4px;
+}
+.task-mode-guide-choice {
+  padding: 9px 8px;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  font-size: .87rem;
+  line-height: 1.4;
+  opacity: .6;
+}
+.task-mode-guide-choice.is-highlighted {
+  opacity: 1;
+  font-weight: 700;
+  background: var(--color-brand-soft);
+  border-color: var(--color-brand);
+}
+.task-mode-guide-actions {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+.task-mode-guide-actions button {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  padding: 8px 4px;
+  font-size: .85rem;
+}
+.task-mode-guide-actions button:disabled {
+  opacity: .5;
+  cursor: default;
+}

@@ -13,11 +13,13 @@
       text: "フォトコレクションのリマインドを毎日しますか？"
     }
   };
+  const musicServices = { spotifyPremium: "Spotify Premium", appleMusic: "Apple Music" };
   const modal = document.getElementById("customizationGuideModal");
   const body = document.getElementById("customizationGuideBody");
   const progress = document.getElementById("customizationGuideProgress");
   const heading = document.getElementById("customizationGuideTitle");
   const entry = document.getElementById("openCustomizationGuideButton");
+  const taskGuideEntry = document.getElementById("openTaskModeGuideButton");
   if (!modal || !body || !progress || !heading || !entry) return;
 
   let ready = false;
@@ -28,7 +30,7 @@
   let openedThisForeground = false;
   let previousFocus = null;
   let draft = null;
-  const phases = ["intro", "push", "pushTime", "services", "unext", "more", "bgm", "local", "done"];
+  const phases = ["intro", "push", "pushTime", "services", "unext", "more", "stationhead", "stationheadIntro", "bgm", "local", "taskGuide", "done"];
 
   function readGuide() {
     try {
@@ -53,6 +55,18 @@
     return Object.keys(serviceQuestions).filter(id => myCustomOptions.some(option => option.id === id));
   }
 
+  function getMembershipIds() {
+    return [...getServiceIds(), ...Object.keys(musicServices)];
+  }
+
+  function hasPaidMusic() {
+    return Object.keys(musicServices).some(id => draft.members.includes(id));
+  }
+
+  function canChooseStationhead() {
+    return hasPaidMusic() && draft.answers.stationhead === true;
+  }
+
   function newDraft() {
     const existing = loadMyCustomIds();
     return {
@@ -69,7 +83,7 @@
   function restoreDraft(saved) {
     if (!saved || !phases.includes(saved.phase) || saved.phase === "done") return newDraft();
     const base = newDraft();
-    const services = getServiceIds();
+    const services = getMembershipIds();
     return {
       ...base, ...saved,
       members: Array.isArray(saved.members) ? saved.members.filter(id => services.includes(id)) : base.members,
@@ -96,6 +110,10 @@
     if (!manual && (!saved.firstFinished || saved.finished || Date.now() < (saved.deferUntil || 0))) return;
     draft = restoreDraft(saved.draft);
     if (["unext", "more"].includes(draft.phase) && !draft.members.includes(draft.phase)) draft.phase = "services";
+    if (["stationhead", "stationheadIntro"].includes(draft.phase) && !hasPaidMusic()) draft.phase = "services";
+    // 旧バージョンでBGM以降まで進んだ下書きも、新しい加入確認を一度通す。
+    if (!draft.membershipConfirmed && ["unext", "more", "stationhead", "stationheadIntro", "bgm", "local", "taskGuide"].includes(draft.phase)) draft.phase = "services";
+    if (!canChooseStationhead() && draft.bgm === "stationhead") draft.bgm = "keep";
     previousFocus = document.activeElement;
     modal.classList.remove("hidden");
     openedThisForeground = true;
@@ -117,6 +135,7 @@
   function initialize() {
     ready = true;
     entry.classList.toggle("hidden", !isStandaloneMode());
+    taskGuideEntry?.classList.toggle("hidden", !isStandaloneMode());
     if (!isStandaloneMode()) return;
     runWithOneSignal(() => { pushReady = true; }).catch(() => {});
     maybeOpen();
@@ -211,7 +230,7 @@
 
   function nextService(current = "") {
     const order = getServiceIds().filter(id => draft.members.includes(id));
-    return order[order.indexOf(current) + 1] || "bgm";
+    return order[order.indexOf(current) + 1] || (hasPaidMusic() ? "stationhead" : "bgm");
   }
 
   function back() {
@@ -223,8 +242,12 @@
         const selected = getServiceIds().filter(id => draft.members.includes(id));
         return go(selected[selected.indexOf(draft.phase) - 1] || "services");
       }
-      case "bgm": return go(getServiceIds().filter(id => draft.members.includes(id)).at(-1) || "services");
+      case "stationhead": return go(getServiceIds().filter(id => draft.members.includes(id)).at(-1) || "services");
+      case "stationheadIntro": return go("stationhead");
+      case "bgm": return go(hasPaidMusic() ? (draft.answers.stationhead === false ? "stationheadIntro" : "stationhead") :
+        getServiceIds().filter(id => draft.members.includes(id)).at(-1) || "services");
       case "local": return go("bgm");
+      case "taskGuide": return go("local");
     }
   }
 
@@ -232,7 +255,7 @@
     message("Billboard Japanには反映されないラジオ局を県ごとにまとめています。チャートには直接影響はありませんが、地元にtimeleszの曲を流したい人はぜひ追加してみてください。");
     if (!state.localDailyGroupsLoaded || !state.localDailyGroups.length) {
       message("現在選択できる都道府県がありません。あとから設定画面で追加できます。");
-      button("次へ", () => { draft.applyLocal = false; finish(); }, body, true);
+      button("次へ", () => { draft.applyLocal = false; go("taskGuide"); }, body, true);
       return;
     }
     const groups = state.localDailyGroups;
@@ -245,8 +268,8 @@
     const count = addText("p", "", body, "customization-guide-copy");
     count.setAttribute("aria-live", "polite");
     body.append(picker, chips);
-    const add = button("追加する", () => { draft.applyLocal = true; finish(); }, body, true);
-    button("追加しない", () => { draft.applyLocal = false; finish(); });
+    const add = button("追加する", () => { draft.applyLocal = true; go("taskGuide"); }, body, true);
+    button("追加しない", () => { draft.applyLocal = false; go("taskGuide"); });
     function refresh() {
       picker.replaceChildren(new Option("都道府県を選択 ▼", ""));
       groups.forEach(group => {
@@ -278,7 +301,7 @@
     refresh();
   }
 
-  function finish() {
+  function finish(showTaskGuide = false) {
     try {
       // 未対応・未取得のサービスの設定はそのままにする。
       const known = getServiceIds();
@@ -315,7 +338,13 @@
       refreshSettingModalIndexStatus();
       if (!saveGuide({ finished: true, draft: null, deferUntil: 0 })) throw new Error("案内状態保存失敗");
       draft.phase = "done";
-      render();
+      if (showTaskGuide) {
+        closeGuide();
+        if (!openTaskModeGuide()) {
+          modal.classList.remove("hidden");
+          render();
+        }
+      } else render();
     } catch (e) {
       console.warn("かんたんカスタマイズ：保存失敗", e);
       error("設定を保存できませんでした。もう一度お試しください。");
@@ -324,8 +353,8 @@
 
   function render() {
     const phase = draft.phase;
-    const stage = { push: 1, pushTime: 1, services: 2, unext: 2, more: 2, bgm: 3, local: 4 }[phase];
-    progress.textContent = stage ? "STEP " + stage + " / 4" : "";
+    const stage = { push: 1, pushTime: 1, services: 2, unext: 2, more: 2, stationhead: 2, stationheadIntro: 2, bgm: 3, local: 4, taskGuide: 5 }[phase];
+    progress.textContent = stage ? "STEP " + stage + " / 5" : "";
     heading.textContent = phase === "intro" ? "もっと自分に合ったタムごとDailyに！" :
       phase === "done" ? "カスタマイズ完了！" : "かんたんカスタマイズ";
     body.replaceChildren();
@@ -362,7 +391,7 @@
       }
       case "services": {
         addText("h3", "加入しているサービスはありますか？");
-        const ids = getServiceIds();
+        const ids = getMembershipIds();
         const list = document.createElement("div");
         list.className = "select-mode-feature-list";
         ids.forEach(id => {
@@ -372,17 +401,24 @@
           input.type = "checkbox";
           input.checked = draft.members.includes(id);
           label.append(input);
-          addText("strong", serviceQuestions[id].name, label, "select-mode-check-main");
+          addText("strong", serviceQuestions[id]?.name || musicServices[id], label, "select-mode-check-main");
           input.addEventListener("change", () => {
             draft.members = draft.members.filter(member => member !== id);
             if (input.checked) draft.members.push(id);
+            if (!serviceQuestions[id]) {
+              delete draft.answers.stationhead;
+              if (draft.bgm === "stationhead") draft.bgm = "keep";
+            }
             persistDraft();
           });
           list.append(label);
         });
         body.append(list);
-        if (!ids.length) message("現在設定できるサービスがありません。");
-        button("次へ", () => go(nextService()), body, true);
+        button("次へ", () => {
+          draft.membershipConfirmed = true;
+          if (!canChooseStationhead() && draft.bgm === "stationhead") draft.bgm = "keep";
+          go(nextService());
+        }, body, true);
         break;
       }
       case "unext":
@@ -394,13 +430,39 @@
         button("いいえ", () => { draft.answers[phase] = false; go(nextService(phase)); }, row);
         break;
       }
+      case "stationhead": {
+        addText("h3", "Stationhead（ステへ）を使用していますか？");
+        const row = actions();
+        button("はい", () => { draft.answers.stationhead = true; go("bgm"); }, row, true);
+        button("いいえ", () => {
+          draft.answers.stationhead = false;
+          if (draft.bgm === "stationhead") draft.bgm = "keep";
+          go("stationheadIntro");
+        }, row);
+        break;
+      }
+      case "stationheadIntro": {
+        addText("h3", "Stationhead（ステへ）について");
+        message("Stationhead（ステへ）はSpotify PremiumまたはApple Music会員なら追加料金なしで使えます！");
+        message("再生回数が反映されやすいプレイリスト作り（毎日変更必須）の必要もなし！");
+        message("ラジオ感覚で繋ぐだけで超簡単！");
+        message("良かったら導入してみてください！");
+        const link = addText("a", "詳しくはこちら", body, "secondary-button");
+        link.href = "https://www.universal-music.co.jp/other/umjstationhead/";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        button("次へ", () => go("bgm"), body, true);
+        break;
+      }
       case "bgm": {
         addText("h3", "今日のBGMについて");
-        const list = radioList([
+        const options = [
           ["keep", "今のままでいい"],
-          ["recommended", "おすすめ曲からランダム再生"],
-          ["stationhead", "Stationheadへの接続確認のみ表示"]
-        ], "customizationBgm", draft.bgm);
+          ["recommended", "おすすめ曲からランダム再生"]
+        ];
+        if (canChooseStationhead()) options.push(["stationhead", "Stationheadへの接続確認のみ表示"]);
+        else if (draft.bgm === "stationhead") draft.bgm = "keep";
+        const list = radioList(options, "customizationBgm", draft.bgm);
         list.addEventListener("change", event => { draft.bgm = event.target.value; persistDraft(); });
         button("次へ", () => go("local"), body, true);
         break;
@@ -409,6 +471,13 @@
         addText("h3", "毎日のタスクにローカルタスクを追加しますか？");
         renderLocal();
         break;
+      case "taskGuide": {
+        addText("h3", "タスクモードの説明を見ますか？");
+        const row = actions();
+        button("はい", () => finish(true), row, true);
+        button("いいえ", () => finish(false), row);
+        break;
+      }
       case "done":
         message("設定はいつでも設定画面から変更できます。");
         button("閉じる", closeGuide, body, true);
@@ -424,6 +493,167 @@
     heading.focus({ preventScroll: true });
   }
 
+  // 実際の開始ボタンやselectにはイベントを送らない。メニューはガイド専用の見本。
+  const tutorial = document.getElementById("taskModeGuide");
+  const tutorialPanel = document.getElementById("taskModeGuidePanel");
+  const spotlight = document.getElementById("taskModeGuideSpotlight");
+  const tutorialTitle = document.getElementById("taskModeGuideTitle");
+  const tutorialCopy = document.getElementById("taskModeGuideCopy");
+  const tutorialProgress = document.getElementById("taskModeGuideProgress");
+  const tutorialChoices = document.getElementById("taskModeGuideChoices");
+  const tutorialBack = document.getElementById("taskModeGuideBack");
+  const tutorialNext = document.getElementById("taskModeGuideNext");
+  const tutorialSkip = document.getElementById("taskModeGuideSkip");
+  const modeExamples = [
+    ["応援を始める／最初から", "いつもの応援タスクを最初から進めます。完了したタスクにももう一度取り組めます。"],
+    ["もう少しやる？", "応援を始めたあとに表示されます。まだ終わっていないUSEN推し活リクエストやデイリータスクに取り組めます。"],
+    ["セレクトモードで始める", "設定画面で自分が取り組みたいタスクを選んでおくと、そのタスクを中心に進められます。"],
+    ["簡単ラジリクだけで始める", "メッセージの入力が不要な、まだ終わっていない簡単なリクエストタスクに取り組めます。"],
+    ["放送に合わせてリクエスト", "番組の放送スケジュールに合わせて、まだリクエストしていない番組を自動でピックアップします。"]
+  ];
+  const lastTutorialStep = modeExamples.length + 1;
+  let tutorialStep = 0;
+  let tutorialState = null;
+  let layoutFrame = 0;
+
+  function tutorialTarget() {
+    if (tutorialStep === 0) return document.querySelector(".routine-start-choice");
+    if (tutorialStep === lastTutorialStep) return document.querySelector(".routine-start-controls");
+    return null;
+  }
+
+  function layoutTutorial() {
+    layoutFrame = 0;
+    if (!tutorialState) return;
+    const target = tutorialTarget();
+    const width = tutorial.clientWidth;
+    const height = tutorial.clientHeight;
+    const panelHeight = tutorialPanel.offsetHeight;
+    const rect = target?.getBoundingClientRect();
+    const visible = rect && rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < height;
+    tutorial.classList.toggle("task-mode-guide-spotlight-active", !!visible);
+    if (visible) {
+      const left = Math.max(4, rect.left - 4);
+      const top = Math.max(4, rect.top - 4);
+      const right = Math.min(width - 4, rect.right + 4);
+      const bottom = Math.min(height - 4, rect.bottom + 4);
+      Object.assign(spotlight.style, { left: left + "px", top: top + "px", width: (right - left) + "px", height: (bottom - top) + "px" });
+      const below = bottom + 12;
+      const above = top - panelHeight - 12;
+      const panelTop = below + panelHeight <= height - 12 ? below :
+        above >= 12 ? above : Math.max(12, height - panelHeight - 12);
+      tutorialPanel.style.top = panelTop + "px";
+    } else {
+      tutorialPanel.style.top = Math.max(12, (height - panelHeight) / 2) + "px";
+    }
+  }
+
+  function queueTutorialLayout() {
+    if (tutorialState && !layoutFrame) layoutFrame = requestAnimationFrame(layoutTutorial);
+  }
+
+  function renderTutorial() {
+    const example = modeExamples[tutorialStep - 1];
+    tutorialProgress.textContent = (tutorialStep + 1) + " / " + (lastTutorialStep + 1);
+    tutorialTitle.textContent = example ? example[0] : "タスクモードの使い方";
+    tutorialCopy.textContent = example ? example[1] : tutorialStep === 0
+      ? "開始ボタンの右側の「⌄」から、応援方法を選べます。次へを押して、それぞれの使い方を見てみましょう。"
+      : "応援方法を選んだら、開始ボタンを押すだけ！表示される選択肢は、その日のタスクの進み具合によって変わります。";
+    tutorialChoices.replaceChildren();
+    tutorialChoices.classList.toggle("hidden", !example);
+    if (example) {
+      modeExamples.forEach(([label], index) => {
+        const row = addText("div", label, tutorialChoices, "task-mode-guide-choice");
+        if (index === tutorialStep - 1) {
+          row.classList.add("is-highlighted");
+          row.setAttribute("aria-current", "true");
+        }
+      });
+    }
+    tutorialBack.disabled = tutorialStep === 0;
+    tutorialNext.textContent = tutorialStep === lastTutorialStep ? "完了" : "次へ";
+    tutorialSkip.classList.toggle("hidden", tutorialStep === lastTutorialStep);
+    tutorialPanel.scrollTop = 0;
+    tutorialTarget()?.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+    layoutTutorial();
+    queueTutorialLayout();
+    tutorialTitle.focus({ preventScroll: true });
+  }
+
+  function openTaskModeGuide() {
+    if (!ready || !isStandaloneMode() || tutorialState || !tutorial || state.currentStepElement !== homeStepElement) return false;
+    const normal = document.getElementById("normalHomeContent");
+    const views = ["normalHomeContent", "tverModeContent", "dreamPassModeContent", "usenModeContent", "radioModeContent"]
+      .map(id => document.getElementById(id)).filter(Boolean);
+    const modeClasses = ["tver-mode-active", "dream-pass-mode-active", "usen-mode-active", "radio-mode-active"];
+    tutorialState = {
+      focus: document.activeElement,
+      scrollTop: homeStepElement.scrollTop,
+      windowX: window.scrollX, windowY: window.scrollY,
+      views: views.map(el => [el, el.classList.contains("hidden")]),
+      modeClasses: modeClasses.map(name => [name, homeStepElement.classList.contains(name)]),
+      inert: []
+    };
+    if (normal?.classList.contains("hidden")) showNormalHomeMode();
+    // 背景のタップ・キーボード操作を無効化。開始ボタンの選択値は変更しない。
+    [...tutorial.parentElement.children].forEach(el => {
+      if (el === tutorial || el.inert || ["SCRIPT", "STYLE", "LINK"].includes(el.tagName)) return;
+      el.inert = true;
+      tutorialState.inert.push(el);
+    });
+    tutorial.classList.remove("hidden");
+    tutorialStep = 0;
+    window.addEventListener("resize", queueTutorialLayout);
+    window.addEventListener("scroll", queueTutorialLayout, true);
+    window.visualViewport?.addEventListener("resize", queueTutorialLayout);
+    renderTutorial();
+    return true;
+  }
+
+  function closeTaskModeGuide() {
+    if (!tutorialState) return;
+    const saved = tutorialState;
+    tutorialState = null;
+    cancelAnimationFrame(layoutFrame);
+    layoutFrame = 0;
+    window.removeEventListener("resize", queueTutorialLayout);
+    window.removeEventListener("scroll", queueTutorialLayout, true);
+    window.visualViewport?.removeEventListener("resize", queueTutorialLayout);
+    tutorial.classList.add("hidden");
+    saved.inert.forEach(el => { el.inert = false; });
+    saved.views.forEach(([el, hidden]) => el.classList.toggle("hidden", hidden));
+    saved.modeClasses.forEach(([name, enabled]) => homeStepElement.classList.toggle(name, enabled));
+    if (typeof syncHomeModeButtons === "function") syncHomeModeButtons();
+    homeStepElement.scrollTo({ top: saved.scrollTop, behavior: "instant" });
+    window.scrollTo({ left: saved.windowX, top: saved.windowY, behavior: "instant" });
+    if (saved.focus instanceof HTMLElement && saved.focus.isConnected && !saved.focus.closest(".hidden")) saved.focus.focus({ preventScroll: true });
+    else document.getElementById("settingButton")?.focus({ preventScroll: true });
+  }
+
+  tutorialBack?.addEventListener("click", () => {
+    if (tutorialStep > 0) { tutorialStep--; renderTutorial(); }
+  });
+  tutorialNext?.addEventListener("click", () => {
+    if (tutorialStep === lastTutorialStep) closeTaskModeGuide();
+    else { tutorialStep++; renderTutorial(); }
+  });
+  tutorialSkip?.addEventListener("click", closeTaskModeGuide);
+  tutorial?.addEventListener("keydown", event => {
+    if (event.key === "Escape") { event.preventDefault(); closeTaskModeGuide(); }
+    if (event.key !== "Tab") return;
+    const focusable = [tutorialBack, tutorialNext, tutorialSkip].filter(el => !el.disabled && !el.classList.contains("hidden"));
+    const first = focusable[0], last = focusable.at(-1);
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === tutorialTitle)) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault(); first.focus();
+    }
+  });
+  taskGuideEntry?.addEventListener("click", () => {
+    if (!isStandaloneMode() || state.currentStepElement !== homeStepElement || closeSettingModal() === false) return;
+    openTaskModeGuide();
+  });
+
   entry.addEventListener("click", () => {
     if (!isStandaloneMode() || closeSettingModal() === false) return;
     openGuide(true);
@@ -436,7 +666,7 @@
       return;
     }
     if (event.key !== "Tab") return;
-    const focusable = [...modal.querySelectorAll("button:not(:disabled), input:not(:disabled), select:not(:disabled)")];
+    const focusable = [...modal.querySelectorAll("button:not(:disabled), input:not(:disabled), select:not(:disabled), a[href]")];
     const first = focusable[0];
     const last = focusable.at(-1);
     if (!first) return;
