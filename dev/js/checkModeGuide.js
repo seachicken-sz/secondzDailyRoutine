@@ -19,23 +19,32 @@
   const dream = "#dreamPassModeContent";
   const onair = "#usenModeContent";
   const guideTitle = "便利なチェックモードの使い方";
+  const completionKey = "tamugotoCheckModeGuideCompleted:" + location.pathname;
+  const radioRange = ["#onairRadioResults .usen-mode-section-heading", "#radioModeList .radio-mode-day:first-child > h3"];
+  const hasCompleted = () => {
+    try { return localStorage.getItem(completionKey) === "1"; } catch { return false; }
+  };
   const steps = [
     { mode: "home", title: guideTitle, target: ".home-shortcut-section:has(.home-check-mode-links)", copy: "ここから3種類のチェックモードに移動できます！" },
-    { mode: "home", title: guideTitle, target: '.home-check-mode-links [data-home-mode="tver"]', copy: "まずはTVerチェックモードを開いてみましょう！", tap: "TVer" },
-    { mode: "tver", title: "共通機能", target: tver+" .check-mode-tab-nav", copy: "上部のボタンから各モードに切り替えられます。" },
-    { mode: "tver", title: "共通機能", target: tver+" .tver-mode-default-setting", copy: "チェックを入れると、次回起動時からこの画面が表示されます。" },
-    { mode: "tver", title: "共通機能", target: [tver+' [data-home-mode="home"]', "#homeLogoImage"], copy: "HOMEボタンかロゴをタップすると、HOME画面に戻れます。" },
-    { mode: "tver", title: "TVerチェックモード", target: "#tverMemberFilter", copy: "出演メンバーで番組を絞り込めます。" },
+    { mode: "home", title: guideTitle, target: '.home-check-mode-links [data-home-mode="tver"]', copy: "TVerボタンをタップして、TVerチェックモードを開いてみましょう！", tap: "TVer" },
+    { mode: "tver", title: "TVerチェックモードに移動しました！", copy: "次へを押して、チェックモード共通機能の説明を始めましょう。", fixed: true },
+    { mode: "tver", title: "チェックモード共通機能", fixed: true, target: tver+" .check-mode-tab-nav", copy: "上部のボタンから各モードに切り替えられます。" },
+    { mode: "tver", title: "チェックモード共通機能", fixed: true, target: tver+" .tver-mode-default-setting", copy: "チェックを入れると、次回起動時からこの画面が表示されます。" },
+    { mode: "tver", title: "チェックモード共通機能", fixed: true, target: [tver+' [data-home-mode="home"]', "#homeLogoImage"], copy: "HOMEボタンかロゴをタップすると、HOME画面に戻れます。" },
+    { mode: "tver", title: "TVerチェックモード", forceScroll: true, target: "#tverMemberFilter", copy: "出演メンバーで番組を絞り込めます。" },
     { mode: "tver", title: "TVerチェックモード", target: "#tverUnwatchedOnly", copy: "まだ見ていない番組だけを表示できます。" },
     { mode: "tver", title: "TVerチェックモード", target: tver+" .check-mode-sort-label", copy: "新しい順・古い順に並び替えられます。" },
     { mode: "tver", title: "TVerチェックモード", target: tver+" [data-tver-pin]", fallback: ["bi-pin-angle","ピン留め"], copy: "お気に入りの番組を一覧の先頭に表示できます。" },
     { mode: "tver", title: "TVerチェックモード", target: tver+" .tver-mode-check", fallback: ["bi-check-square","見た"], copy: "タムごとからTVerに移動すると自動でチェックされます。自分でチェックを入れてもOK！視聴管理にご活用ください。" },
-    { mode: "tver", title: "TVerチェックモード", details: [
+    { mode: "tver", title: "TVerチェックモード", target: tver+" .tver-mode-group-episode-actions", buttonDetails: true, details: [
+      ["bi-hand-thumbs-up","いいね","エピソードのいいね数を確認できます。"],
+      ["bi-graph-up-arrow","グラフボタン","詳しいランキングの推移を確認できます。"],
       ["bi-play-btn","再生ボタン","TVerで番組を再生できます。"],
       ["bi-box-arrow-up","シェアボタン","番組情報をSNSなどで共有できます。"],
-      ["bi-graph-up-arrow","グラフボタン","一部の番組では、詳しいランキングの推移を確認できます。"]
+      ["","ランキング","一部のエピソードではランキングも表示されます。"]
     ] },
-    { mode: "tver", title: "ドリパスチェックモード", target: tver+' [data-home-mode="dreampass"]', copy: "次はドリパスチェックモードを開いてみましょう！", tap: "ドリパス" },
+    { mode: "tver", title: "ドリパスチェックモード", target: tver+' [data-home-mode="dreampass"]', copy: "ドリパスボタンをタップして、ドリパスチェックモードを開いてみましょう！", tap: "ドリパス" },
+    { mode: "dream", title: "ドリパスチェックモードに移動しました！", copy: "次へを押して、使い方を見てみましょう。", fixed: true },
     { mode: "dream", title: "ドリパスチェックモード", target: "#dreamPassMemberFilter", copy: "出演メンバーで作品を絞り込めます。" },
     { mode: "dream", title: "ドリパスチェックモード", target: dream+" .check-mode-sort-label", fallback: ["bi-sort-numeric-down","順位昇順／順位降順"], copy: "投票中の作品を順位昇順・降順に並び替えられます。" },
     { mode: "dream", title: "ドリパスチェックモード", target: dream+" [data-dreampass-pin]", fallback: ["bi-pin-angle","ピン留め"], copy: "気になる作品をお気に入りに登録できます。" },
@@ -45,19 +54,22 @@
       ["bi-film","チケット販売中","チケット販売が決定！チケット情報をチェックしよう！"],
       ["bi-ticket-perforated","チケット情報","上映の成立状況やチケット情報を確認できます。"]
     ] },
-    { mode: "dream", title: "オンエアチェックモード", target: dream+' [data-home-mode="usen"]', copy: "次はオンエアチェックモードを開いてみましょう！", tap: "オンエア" },
+    { mode: "dream", title: "オンエアチェックモード", target: dream+' [data-home-mode="usen"]', copy: "オンエアボタンをタップして、オンエアチェックモードを開いてみましょう！", tap: "オンエア" },
+    { mode: "onair", tab: "request", title: "オンエアチェックモードに移動しました！", copy: "次へを押して、使い方を見てみましょう。", fixed: true },
     { mode: "onair", tab: "request", title: "オンエアチェックモード", target: onair+" .usen-mode-inner-tabs", copy: "楽曲ごとの情報と、オンエア実績の一覧を切り替えられます。" },
-    { mode: "onair", tab: "request", title: "楽曲別", target: onair+" #usenRequestSongs .usen-mode-favorite", fallback: ["bi-heart","お気に入り"], copy: "好きな曲をお気に入りに登録できます。" },
+    { mode: "onair", tab: "request", title: "オンエアチェックモード", target: onair+" .usen-mode-inner-tabs", copy: "まずは楽曲別タブからご案内します！" },
+    { mode: "onair", tab: "request", title: "楽曲別", target: onair+" #usenRequestSongs .usen-mode-favorite[data-usen-favorite]", fallbackTarget: onair+" #usenRequestSongs .usen-mode-favorite", fallback: ["bi-heart","お気に入り"], copy: "好きな曲をお気に入りに登録できます。\n登録した曲はホーム画面に固定表示されます。" },
+    { mode: "onair", tab: "request", title: "楽曲別", target: "#usenRequestSongs .usen-mode-song-row:has(.onair-result-label)", fallbackTarget: "#usenRequestSongs .usen-mode-song-row", copy: "オンエア実績のある曲には「実績あり」が表示されます。\n\nタップすると、USENやラジオのオンエア情報を確認できます。\n\nradikoで聞いたり、シェアラジコで応援の気持ちを伝えよう！" },
     { mode: "onair", tab: "request", title: "楽曲別", target: onair+" #usenRequestSongs .onair-request-link", fallback: ["","USEN"], copy: "その曲のUSEN推し活リクエストページに移動できます。" },
-    { mode: "onair", tab: "request", title: "楽曲別", copy: "オンエア実績のある曲には「実績あり」が表示されます。\n\nタップすると、USENやラジオのオンエア情報を確認できます。\n\nradikoで聞いたり、シェアラジコで応援の気持ちを伝えよう！" },
-    { mode: "onair", tab: "request", title: "オンエア実績", target: "#usenRankingTab", copy: "次はオンエア実績を見てみましょう！", tap: "オンエア実績" },
-    { mode: "onair", tab: "ranking", title: "オンエア実績", target: "#usenCurrentRanks .onair-rank-row", fallback: ["bi-music-note-list","前週・前日・現在"], copy: "前週・前日・現在の順位から、みんなの応援の成果をチェック！" },
-    { mode: "onair", tab: "ranking", title: "オンエア実績", target: "#onairUsenResults .usen-mode-details-link", copy: "過去の順位の推移など、詳しい成績を確認できます。" },
-    { mode: "onair", tab: "ranking", title: "オンエア実績", target: "#onairRadioResults .usen-mode-section-heading", copy: "過去1週間の確認済みラジオオンエアを日付順にチェック！" },
-    { mode: "onair", tab: "ranking", title: "オンエア実績", target: "#radioModeList .radio-mode-listen", fallback: ["bi-broadcast","radiko"], copy: "radikoで聞いたり、共有ボタンからシェアラジコで応援しよう！" }
+    { mode: "onair", tab: "request", title: "オンエア実績", target: "#usenRankingTab", copy: "オンエア実績ボタンをタップして、オンエア実績を見てみましょう！", tap: "オンエア実績" },
+    { mode: "onair", tab: "ranking", title: "オンエア実績", target: "#onairUsenResults", copy: "前週・前日・現在の順位から、みんなの応援の成果をチェック！" },
+    { mode: "onair", tab: "ranking", title: "オンエア実績", target: "#onairUsenResults", copy: "過去の順位の推移など、詳しい成績を確認できます。" },
+    { mode: "onair", tab: "ranking", title: "オンエア実績", target: radioRange, range: true, copy: "過去1週間の確認済みラジオオンエアを日付順にチェック！" },
+    { mode: "onair", tab: "ranking", title: "オンエア実績", target: radioRange, range: true, copy: "radikoで聞いたり、共有ボタンからシェアラジコで応援しよう！" },
+    { mode: "onair", tab: "ranking", title: guideTitle, target: onair+' [data-home-mode="home"]', copy: "HOMEボタンをタップして、いつもの画面に戻りましょう！", tap: "HOME" }
   ];
 
-  let session = null, stepIndex = 0, frame = 0, observer = null, lastTargets = [];
+  let session = null, stepIndex = 0, frame = 0, observer = null, lastTargets = [], transition = 0, presenting = false;
   const svgNS = "http://www.w3.org/2000/svg";
   function element(tag, value, parent, className = "") {
     const el = document.createElement(tag);
@@ -76,8 +88,13 @@
     return r.width > 0 && r.height > 0;
   }
   function targetsFor(step) {
-    return (Array.isArray(step.target) ? step.target : step.target ? [step.target] : [])
+    const targets = (Array.isArray(step.target) ? step.target : step.target ? [step.target] : [])
       .map(selector => [...document.querySelectorAll(selector)].find(isShown)).filter(Boolean);
+    if (!targets.length && step.fallbackTarget) {
+      const fallback = [...document.querySelectorAll(step.fallbackTarget)].find(isShown);
+      if (fallback) targets.push(fallback);
+    }
+    return targets;
   }
   function visibleMode() {
     if (!byId("tverModeContent")?.classList.contains("hidden")) return "tver";
@@ -86,7 +103,9 @@
     return "home";
   }
   function showStepMode(step) {
+    let changed = false;
     if (visibleMode() !== step.mode) {
+      changed = true;
       if (step.mode === "home") showNormalHomeMode();
       else if (step.mode === "tver") setTverModeEnabled(true);
       else if (step.mode === "dream") setDreamPassModeEnabled(true);
@@ -94,35 +113,98 @@
       homeStepElement.scrollTo({top:0,behavior:"instant"});
     }
     if (step.mode === "onair" && step.tab && usenModeTab !== step.tab) {
+      changed = true;
       usenModeSetTab(step.tab);
       homeStepElement.scrollTo({top:0,behavior:"instant"});
     }
+    return changed;
   }
-  function scrollToTargets(targets) {
-    if (!targets.length) return;
+  function scrollDestination(targets) {
+    if (!targets.length) return homeStepElement.scrollTop;
     const first = targets[0].getBoundingClientRect();
     const home = homeStepElement.getBoundingClientRect();
-    // ハイライト対象の下に案内パネルを置けるように余裕を確保する。
-    const position = Math.min(90, Math.max(12, (home.height - panel.offsetHeight - first.height) / 2));
-    homeStepElement.scrollTo({top: Math.max(0, homeStepElement.scrollTop + first.top - home.top - position), behavior:"instant"});
+    const targetHeight = Math.max(...targets.map(el=>el.getBoundingClientRect().bottom))-first.top;
+    const position = Math.min(90, Math.max(12, (home.height - panel.offsetHeight - targetHeight) / 2));
+    return Math.min(Math.max(0, homeStepElement.scrollHeight-homeStepElement.clientHeight),
+      Math.max(0, homeStepElement.scrollTop + first.top - home.top - position));
+  }
+  const alive = token => !!session && transition === token;
+  const pause = ms => new Promise(resolve => setTimeout(resolve,ms));
+  const reducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  function setPresenting(value) {
+    presenting = value;
+    overlay.classList.toggle("is-presenting",value);
+    if (value) {
+      overlay.setAttribute("tabindex","-1");
+      overlay.focus({preventScroll:true});
+    }
+  }
+  function animateScroll(destination, token) {
+    const start = homeStepElement.scrollTop;
+    if (reducedMotion()) {
+      homeStepElement.scrollTo({top:destination,behavior:"instant"});
+      return Promise.resolve();
+    }
+    const duration = Math.min(1000,Math.max(600,Math.abs(destination-start)*0.65));
+    return new Promise(resolve=>{
+      let began;
+      const tick = now => {
+        if (!alive(token)) { resolve(); return; }
+        if (began === undefined) began = now;
+        const t = Math.min(1,(now-began)/duration);
+        const ease = t*t*(3-2*t);
+        homeStepElement.scrollTo({top:start+(destination-start)*ease,behavior:"instant"});
+        if(t<1) requestAnimationFrame(tick); else resolve();
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+  async function present(step, {preview=0, keep=false, returnToTop=false}={}) {
+    const token=++transition;
+    if(preview) {
+      setPresenting(true);
+      await pause(preview);
+      if(!alive(token)) return;
+    }
+    const targets=targetsFor(step);
+    panel.style.maxHeight="";
+    const destination = returnToTop?0:scrollDestination(targets);
+    if ((returnToTop || (!step.fixed && !keep && targets.length)) && Math.abs(destination-homeStepElement.scrollTop)>8) {
+      setPresenting(true);
+      // 先に暗幕を消した状態を描画してからスクロールを始める。
+      await pause(70);
+      if(!alive(token)) return;
+      await animateScroll(destination,token);
+      if(!alive(token)) return;
+      await pause(130);
+      if(!alive(token)) return;
+    }
+    lastTargets=targets;
+    setPresenting(false);
+    layout();
+    title.focus({preventScroll:true});
   }
   function queueLayout() {
-    if (session && !frame) frame = requestAnimationFrame(layout);
+    if (session && !presenting && !frame) frame = requestAnimationFrame(layout);
   }
   function layout() {
     frame = 0;
-    if (!session) return;
+    if (!session || presenting) return;
     const step = steps[stepIndex];
     const targets = targetsFor(step);
     if (targets.length !== lastTargets.length || targets.some((el,i)=>el!==lastTargets[i])) {
       lastTargets = targets;
-      scrollToTargets(targets);
+      if (!step.fixed && targets.length && Math.abs(scrollDestination(targets)-homeStepElement.scrollTop)>8) {
+        void present(step);
+        return;
+      }
     }
     example.classList.toggle("hidden", targets.length > 0 || !step.fallback);
     const width = overlay.clientWidth, height = overlay.clientHeight;
     cutouts.replaceChildren();
-    const rects = targets.map(el => {
-      const r = el.getBoundingClientRect();
+    let bounds = targets.map(el => el.getBoundingClientRect());
+    if (step.range && bounds.length) bounds = [{left:Math.min(...bounds.map(r=>r.left)),top:Math.min(...bounds.map(r=>r.top)),right:Math.max(...bounds.map(r=>r.right)),bottom:Math.max(...bounds.map(r=>r.bottom))}];
+    const rects = bounds.map(r => {
       const left = Math.max(0,r.left-3), top = Math.max(0,r.top-3);
       const right = Math.min(width,r.right+3), bottom = Math.min(height,r.bottom+3);
       return {left,top,right,bottom};
@@ -151,19 +233,36 @@
     const available = Math.max(0,below?spaceBelow:spaceAbove);
     // 短い画面ではパネル内をスクロール可能にする。
     if (available >= 116) panel.style.maxHeight = available+"px";
+    else if (!step.tap && lower-upper > height/2) {
+      panel.style.top = Math.max(12,height-panel.offsetHeight-12)+"px";
+      return;
+    }
     panel.style.top = Math.max(12,Math.min(height-panel.offsetHeight-12, below?lower+12:upper-panel.offsetHeight-12))+"px";
   }
   function render() {
     if (!session) return;
     const step = steps[stepIndex];
-    showStepMode(step);
+    const changed = showStepMode(step);
     progress.textContent = (stepIndex+1)+" / "+steps.length;
     title.textContent = step.title;
     copy.textContent = step.copy || "";
     copy.classList.toggle("hidden",!step.copy);
     details.replaceChildren();
     details.classList.toggle("hidden",!step.details);
+    details.classList.toggle("is-button-details",!!step.buttonDetails);
     (step.details || []).forEach(([symbol,label,description])=>{
+      if (step.buttonDetails) {
+        const row = element("div","",details,"check-mode-guide-button-detail");
+        const labelBox = element("div","",row,"check-mode-guide-button-label");
+        if(symbol) {
+          const sample = element("span","",labelBox,symbol==="bi-hand-thumbs-up"?"tver-mode-engagement":"check-mode-guide-tver-button");
+          icon(sample,symbol);
+          sample.setAttribute("aria-hidden","true");
+        }
+        element("strong",label,labelBox);
+        element("p",description,row);
+        return;
+      }
       const row = element("div","",details,"check-mode-guide-detail");
       icon(row,symbol);
       const labelBox = element("div","",row);
@@ -178,18 +277,21 @@
     }
     example.classList.toggle("hidden",!step.fallback);
     back.disabled = stepIndex === 0;
-    next.textContent = stepIndex === steps.length-1 ? "閉じる" : "次へ";
-    skip.classList.toggle("hidden",stepIndex===steps.length-1);
+    next.textContent = "次へ";
+    next.disabled = !!step.tap;
+    skip.classList.remove("hidden");
     panel.scrollTop = 0;
-    lastTargets = [];
-    layout();
-    queueLayout();
-    title.focus({preventScroll:true});
+    const previous = session.previousStep;
+    session.previousStep=step;
+    const keep = !changed && !step.forceScroll && previous?.target === step.target;
+    void present(step,{preview:stepIndex===0 && !previous?400:changed?800:0,keep,returnToTop:!changed && !!step.fixed && !!previous && !previous.fixed});
   }
   function advance() {
-    if (!session) return;
-    if (stepIndex === steps.length-1) close();
-    else { stepIndex++; render(); }
+    if (!session || presenting) return;
+    if (stepIndex === steps.length-1) {
+      try { localStorage.setItem(completionKey,"1"); } catch {}
+      close();
+    } else { stepIndex++; render(); }
   }
   function open() {
     if (session || !isStandaloneMode() || state.currentStepElement !== homeStepElement) return false;
@@ -215,6 +317,8 @@
     if (!session) return;
     const saved=session;
     session=null;
+    transition++;
+    setPresenting(false);
     observer?.disconnect(); observer=null;
     cancelAnimationFrame(frame); frame=0;
     window.removeEventListener("resize",queueLayout);
@@ -229,16 +333,17 @@
     else byId("settingButton")?.focus({preventScroll:true});
   }
   hotspot.addEventListener("click",()=>{if(session && steps[stepIndex].tap) advance();});
-  next.addEventListener("click",advance);
-  back.addEventListener("click",()=>{if(session&&stepIndex>0){stepIndex--;render();}});
+  next.addEventListener("click",()=>{if(session && !steps[stepIndex].tap) advance();});
+  back.addEventListener("click",()=>{if(session&&!presenting&&stepIndex>0){stepIndex--;render();}});
   skip.addEventListener("click",close);
   overlay.addEventListener("keydown",event=>{
     if(event.key==="Escape"){event.preventDefault();close();return;}
     if(event.key!=="Tab")return;
+    if(presenting){event.preventDefault();return;}
     const focusable=[...overlay.querySelectorAll("button:not(:disabled)")].filter(el=>!el.closest(".hidden"));
     const first=focusable[0],last=focusable.at(-1);
     if(event.shiftKey&&(document.activeElement===first||document.activeElement===title)){event.preventDefault();last?.focus();}
     else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
   });
-  window.tamugotoCheckModeGuide={open};
+  window.tamugotoCheckModeGuide={open,hasCompleted};
 })();

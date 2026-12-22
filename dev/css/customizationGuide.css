@@ -354,3 +354,37 @@
 #checkModeGuideExample > small { margin-left: auto; color: var(--color-text-muted); }
 #checkModeGuideTarget:focus-visible,
 .check-mode-guide-skip:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+/* モード移動・スクロール中は画面だけを見せる。背景操作は引き続き無効。 */
+#checkModeGuide.is-presenting #checkModeGuideShade,
+#checkModeGuide.is-presenting #checkModeGuidePanel,
+#checkModeGuide.is-presenting #checkModeGuideTarget {
+  visibility: hidden;
+  pointer-events: none;
+}
+#checkModeGuideNext:disabled { opacity: .45; cursor: default; }
+
+/* TVerの実際の操作欄と同じサイズ・枠線の、操作しない説明用の見本。 */
+#checkModeGuideDetails.is-button-details { gap: 8px; }
+.check-mode-guide-button-label { display: flex; align-items: center; gap: 8px; }
+.check-mode-guide-tver-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 32px;
+  border: 1px solid var(--color-border, #ddd);
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+}
+.check-mode-guide-button-detail p {
+  margin: 3px 0 0;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+@media (max-width: 375px) {
+  .check-mode-guide-tver-button { width: 26px; }
+}
+#taskModeGuideProgress:empty { display: none; }

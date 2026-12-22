@@ -514,9 +514,11 @@
   const lastTutorialStep = modeExamples.length + 1;
   let tutorialStep = 0;
   let tutorialState = null;
+  let tutorialFollowup = false;
   let layoutFrame = 0;
 
   function tutorialTarget() {
+    if (tutorialFollowup) return null;
     if (tutorialStep === 0) return document.querySelector(".routine-start-choice");
     if (tutorialStep === lastTutorialStep) return document.getElementById("startRoutineButton");
     return null;
@@ -568,6 +570,22 @@
   }
 
   function renderTutorial(focusChoice = false) {
+    tutorialBack.textContent = "戻る";
+    if (tutorialFollowup) {
+      tutorialProgress.textContent = "";
+      tutorialTitle.textContent = "続けて便利なチェックモードの使い方を確認しますか？";
+      tutorialCopy.textContent = "みんなの応援の成果や、TVer・ドリパスのランキングなどを手軽にチェックできる機能をご紹介します。";
+      tutorialChoices.classList.add("hidden");
+      tutorialPanel.classList.remove("is-mode-example");
+      tutorialBack.disabled = false;
+      tutorialBack.textContent = "あとで確認する";
+      tutorialNext.textContent = "確認する";
+      tutorialSkip.classList.add("hidden");
+      tutorialPanel.scrollTop = 0;
+      layoutTutorial();
+      tutorialTitle.focus({ preventScroll: true });
+      return;
+    }
     const example = modeExamples[tutorialStep - 1];
     tutorialProgress.textContent = (tutorialStep + 1) + " / " + (lastTutorialStep + 1);
     tutorialTitle.replaceChildren();
@@ -637,6 +655,7 @@
     });
     tutorial.classList.remove("hidden");
     tutorialStep = 0;
+    tutorialFollowup = false;
     window.addEventListener("resize", queueTutorialLayout);
     window.addEventListener("scroll", queueTutorialLayout, true);
     window.visualViewport?.addEventListener("resize", queueTutorialLayout);
@@ -648,6 +667,7 @@
     if (!tutorialState) return;
     const saved = tutorialState;
     tutorialState = null;
+    tutorialFollowup = false;
     cancelAnimationFrame(layoutFrame);
     layoutFrame = 0;
     window.removeEventListener("resize", queueTutorialLayout);
@@ -664,16 +684,36 @@
     else document.getElementById("settingButton")?.focus({ preventScroll: true });
   }
 
+  function finishTaskGuideFollowup(openCheck) {
+    closeTaskModeGuide();
+    showNormalHomeMode();
+    homeStepElement.scrollTo({top:0,behavior:"instant"});
+    if (openCheck) window.tamugotoCheckModeGuide?.open();
+  }
   tutorialBack?.addEventListener("click", () => {
-    if (tutorialStep > 0) { tutorialStep--; renderTutorial(); }
+    if (!tutorialState) return;
+    if (tutorialFollowup) finishTaskGuideFollowup(false);
+    else if (tutorialStep > 0) { tutorialStep--; renderTutorial(); }
   });
   tutorialNext?.addEventListener("click", () => {
-    if (tutorialStep === lastTutorialStep) closeTaskModeGuide();
-    else { tutorialStep++; renderTutorial(); }
+    if (!tutorialState) return;
+    if (tutorialFollowup) finishTaskGuideFollowup(true);
+    else if (tutorialStep === lastTutorialStep) {
+      const checkGuide = window.tamugotoCheckModeGuide;
+      if (checkGuide?.open && checkGuide.hasCompleted && !checkGuide.hasCompleted()) {
+        tutorialFollowup = true;
+        renderTutorial();
+      } else closeTaskModeGuide();
+    } else { tutorialStep++; renderTutorial(); }
   });
   tutorialSkip?.addEventListener("click", closeTaskModeGuide);
   tutorial?.addEventListener("keydown", event => {
-    if (event.key === "Escape") { event.preventDefault(); closeTaskModeGuide(); }
+    if (event.key === "Escape") {
+      event.preventDefault();
+      if (tutorialFollowup) finishTaskGuideFollowup(false);
+      else closeTaskModeGuide();
+      return;
+    }
     if (event.key !== "Tab") return;
     const focusable = [...tutorial.querySelectorAll("button:not(:disabled)")].filter(el => !el.closest(".hidden"));
     const first = focusable[0], last = focusable.at(-1);
