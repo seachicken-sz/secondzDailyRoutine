@@ -190,7 +190,7 @@
 
   function actions() {
     const row = document.createElement("div");
-    row.className = "button-row";
+    row.className = "customization-guide-actions";
     body.append(row);
     return row;
   }
@@ -505,11 +505,11 @@
   const tutorialNext = document.getElementById("taskModeGuideNext");
   const tutorialSkip = document.getElementById("taskModeGuideSkip");
   const modeExamples = [
-    ["応援を始める／最初から", "いつもの応援タスクを最初から進めます。完了したタスクにももう一度取り組めます。"],
-    ["もう少しやる？", "応援を始めたあとに表示されます。まだ終わっていないUSEN推し活リクエストやデイリータスクに取り組めます。"],
-    ["セレクトモードで始める", "設定画面で自分が取り組みたいタスクを選んでおくと、そのタスクを中心に進められます。"],
-    ["簡単ラジリクだけで始める", "メッセージの入力が不要な、まだ終わっていない簡単なリクエストタスクに取り組めます。"],
-    ["放送に合わせてリクエスト", "番組の放送スケジュールに合わせて、まだリクエストしていない番組を自動でピックアップします。"]
+    ["応援を始める／最初から", "毎日の応援を順番に進める【基本のモード】です。\n「最初から」を選ぶと、実行済みのタスクももう一度行えます。"],
+    ["もう少しやる？", "その日、まだ実行していないタスクを進められます。\n【空いた時間に少しずつ応援】したいときに便利！"],
+    ["セレクトモードで始める", "【やりたいタスクが決まってる人向け！】\n\nタムごとのタスクの中から好きなタスクを組み合わせて、【オリジナルのルーチン】を作ろう！"],
+    ["簡単ラジリクだけで始める", "メッセージ入力不要、【手軽にリクエストできるタスク】をピックアップ！\n気軽にリクエストを送りたいときにおすすめです。"],
+    ["放送に合わせてリクエスト", "放送に合わせて【1放送1リクエスト】になるよう自動設定！\n空いた時間にちょこちょこ応援しよう！\n※タムごとDailyを使用しないリクエストについては感知しません。\n※タスクの種別によって出現頻度が変わります。"]
   ];
   const lastTutorialStep = modeExamples.length + 1;
   let tutorialStep = 0;
@@ -518,7 +518,7 @@
 
   function tutorialTarget() {
     if (tutorialStep === 0) return document.querySelector(".routine-start-choice");
-    if (tutorialStep === lastTutorialStep) return document.querySelector(".routine-start-controls");
+    if (tutorialStep === lastTutorialStep) return document.getElementById("startRoutineButton");
     return null;
   }
 
@@ -533,9 +533,12 @@
     const visible = rect && rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < height;
     tutorial.classList.toggle("task-mode-guide-spotlight-active", !!visible);
     if (visible) {
-      const left = Math.max(4, rect.left - 4);
+      const isLast = tutorialStep === lastTutorialStep;
+      const choiceRect = isLast ? document.querySelector(".routine-start-choice")?.getBoundingClientRect() : null;
+      // 開始ボタンは右側のプルダウンと重なっているため、境界で切る。
+      const left = Math.max(0, rect.left);
       const top = Math.max(4, rect.top - 4);
-      const right = Math.min(width - 4, rect.right + 4);
+      const right = Math.min(width, isLast && choiceRect?.width > 0 ? choiceRect.left : rect.right);
       const bottom = Math.min(height - 4, rect.bottom + 4);
       Object.assign(spotlight.style, { left: left + "px", top: top + "px", width: (right - left) + "px", height: (bottom - top) + "px" });
       const below = bottom + 12;
@@ -552,32 +555,63 @@
     if (tutorialState && !layoutFrame) layoutFrame = requestAnimationFrame(layoutTutorial);
   }
 
-  function renderTutorial() {
+  function addTutorialCopy(parent, copy) {
+    copy.split("\n").forEach(line => {
+      const lineElement = addText("span", "", parent, "task-mode-guide-line");
+      if (line.startsWith("※")) lineElement.classList.add("task-mode-guide-note");
+      // 指定の強調表記だけを安全にテキストノードとして描画する。
+      line.split(/(【[^】]+】)/g).filter(Boolean).forEach(part => {
+        const emphasis = part.startsWith("【") && part.endsWith("】");
+        addText(emphasis ? "strong" : "span", emphasis ? part.slice(1, -1) : part, lineElement);
+      });
+    });
+  }
+
+  function renderTutorial(focusChoice = false) {
     const example = modeExamples[tutorialStep - 1];
     tutorialProgress.textContent = (tutorialStep + 1) + " / " + (lastTutorialStep + 1);
-    tutorialTitle.textContent = example ? example[0] : "タスクモードの使い方";
-    tutorialCopy.textContent = example ? example[1] : tutorialStep === 0
-      ? "開始ボタンの右側の「⌄」から、応援方法を選べます。次へを押して、それぞれの使い方を見てみましょう。"
-      : "応援方法を選んだら、開始ボタンを押すだけ！表示される選択肢は、その日のタスクの進み具合によって変わります。";
+    tutorialTitle.replaceChildren();
+    tutorialCopy.replaceChildren();
     tutorialChoices.replaceChildren();
     tutorialChoices.classList.toggle("hidden", !example);
+    tutorialPanel.classList.toggle("is-mode-example", !!example);
     if (example) {
-      modeExamples.forEach(([label], index) => {
-        const row = addText("div", label, tutorialChoices, "task-mode-guide-choice");
-        if (index === tutorialStep - 1) {
-          row.classList.add("is-highlighted");
-          row.setAttribute("aria-current", "true");
-        }
+      modeExamples.forEach(([label, description], index) => {
+        const active = index === tutorialStep - 1;
+        // 非表示の説明も同じグリッドセルで高さ計算に参加させ、
+        // 最長の説明（注意書きを含む）に合わせて一覧・操作位置を一定にする。
+        const title = addText("span", label, tutorialTitle, "task-mode-guide-variant");
+        const copy = addText("div", "", tutorialCopy, "task-mode-guide-variant");
+        addTutorialCopy(copy, description);
+        [title, copy].forEach(el => {
+          el.classList.toggle("is-inactive", !active);
+          el.setAttribute("aria-hidden", String(!active));
+        });
+        const row = addText("button", label, tutorialChoices, "task-mode-guide-choice");
+        row.type = "button";
+        row.setAttribute("aria-pressed", String(active));
+        if (active) row.classList.add("is-highlighted");
+        row.addEventListener("click", () => {
+          if (!tutorialState || active) return;
+          tutorialStep = index + 1;
+          renderTutorial(true);
+        });
       });
+    } else {
+      tutorialTitle.textContent = tutorialStep === 0 ? "タスクモードの切り替え方" : "タスクモードの使い方";
+      addTutorialCopy(tutorialCopy, tutorialStep === 0
+        ? "開始ボタンの右側の「⌄」から、応援方法を切り替えられます。それぞれの特徴を見てみましょう！"
+        : "モードを選んだらボタンを押して始めるだけ！\nご自身のスタイルに合わせて無理なく応援！");
     }
     tutorialBack.disabled = tutorialStep === 0;
-    tutorialNext.textContent = tutorialStep === lastTutorialStep ? "完了" : "次へ";
+    tutorialNext.textContent = tutorialStep === lastTutorialStep ? "閉じる" : "次へ";
     tutorialSkip.classList.toggle("hidden", tutorialStep === lastTutorialStep);
-    tutorialPanel.scrollTop = 0;
+    if (!focusChoice) tutorialPanel.scrollTop = 0;
     tutorialTarget()?.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
     layoutTutorial();
     queueTutorialLayout();
-    tutorialTitle.focus({ preventScroll: true });
+    if (focusChoice) tutorialChoices.querySelector(".is-highlighted")?.focus({ preventScroll: true });
+    else tutorialTitle.focus({ preventScroll: true });
   }
 
   function openTaskModeGuide() {
@@ -641,7 +675,7 @@
   tutorial?.addEventListener("keydown", event => {
     if (event.key === "Escape") { event.preventDefault(); closeTaskModeGuide(); }
     if (event.key !== "Tab") return;
-    const focusable = [tutorialBack, tutorialNext, tutorialSkip].filter(el => !el.disabled && !el.classList.contains("hidden"));
+    const focusable = [...tutorial.querySelectorAll("button:not(:disabled)")].filter(el => !el.closest(".hidden"));
     const first = focusable[0], last = focusable.at(-1);
     if (event.shiftKey && (document.activeElement === first || document.activeElement === tutorialTitle)) {
       event.preventDefault(); last.focus();
@@ -649,9 +683,67 @@
       event.preventDefault(); first.focus();
     }
   });
+  // チュートリアル選択画面：追加する場合はこの一覧へ登録する。
+  const tutorialPicker = document.getElementById("tutorialPickerModal");
+  const tutorialPickerTitle = document.getElementById("tutorialPickerTitle");
+  const tutorialPickerList = document.getElementById("tutorialPickerList");
+  const tutorialPickerBack = document.getElementById("tutorialPickerBack");
+  const tutorialCatalog = [
+    { id: "taskMode", title: "タスクモードの使い方", subtitle: "応援方法の切り替え方と各モードの特徴", icon: "bi-ui-checks-grid", open: openTaskModeGuide }
+  ];
+
+  function openTutorialPicker() {
+    if (!tutorialPicker || !tutorialPickerList || !tutorialPickerTitle) return openTaskModeGuide();
+    tutorialPickerList.replaceChildren();
+    tutorialCatalog.forEach(item => {
+      const row = addText("button", "", tutorialPickerList, "setting-modal-index-item");
+      row.type = "button";
+      row.dataset.tutorialId = item.id;
+      const icon = addText("span", "", row, "setting-modal-index-icon");
+      addText("i", "", icon, "bi " + item.icon).setAttribute("aria-hidden", "true");
+      const label = addText("span", "", row, "setting-modal-index-text");
+      addText("strong", item.title, label);
+      addText("small", item.subtitle, label);
+      addText("i", "", row, "bi bi-chevron-right").setAttribute("aria-hidden", "true");
+      row.addEventListener("click", () => {
+        tutorialPicker.classList.add("hidden");
+        if (item.open() === false) {
+          tutorialPicker.classList.remove("hidden");
+          row.focus();
+        }
+      });
+    });
+    tutorialPicker.classList.remove("hidden");
+    tutorialPickerTitle.focus({ preventScroll: true });
+  }
+
+  function backFromTutorialPicker() {
+    tutorialPicker?.classList.add("hidden");
+    openSettingModal();
+    taskGuideEntry?.focus({ preventScroll: true });
+  }
+
+  tutorialPickerBack?.addEventListener("click", backFromTutorialPicker);
+  tutorialPicker?.addEventListener("click", event => {
+    if (event.target === tutorialPicker) backFromTutorialPicker();
+  });
+  tutorialPicker?.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      event.preventDefault(); backFromTutorialPicker(); return;
+    }
+    if (event.key !== "Tab") return;
+    const focusable = [...tutorialPicker.querySelectorAll("button:not(:disabled)")];
+    const first = focusable[0], last = focusable.at(-1);
+    if (!first) return;
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === tutorialPickerTitle)) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault(); first.focus();
+    }
+  });
   taskGuideEntry?.addEventListener("click", () => {
     if (!isStandaloneMode() || state.currentStepElement !== homeStepElement || closeSettingModal() === false) return;
-    openTaskModeGuide();
+    openTutorialPicker();
   });
 
   entry.addEventListener("click", () => {

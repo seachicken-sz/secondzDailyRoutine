@@ -1496,17 +1496,30 @@
   </div>
 </div>
 
+<div id="tutorialPickerModal" class="modal-overlay hidden">
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="tutorialPickerTitle">
+    <div class="modal-header"><h2 id="tutorialPickerTitle" tabindex="-1">チュートリアルを見る</h2></div>
+    <div class="modal-body">
+      <p class="customization-guide-copy">タムごとDailyの便利な使い方をチェック！</p>
+      <div id="tutorialPickerList" class="setting-modal-index"></div>
+      <button type="button" class="secondary-button" id="tutorialPickerBack">戻る</button>
+    </div>
+  </div>
+</div>
+
 <div id="taskModeGuide" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="taskModeGuideTitle" aria-describedby="taskModeGuideCopy">
   <div id="taskModeGuideSpotlight" aria-hidden="true"></div>
   <section id="taskModeGuidePanel">
-    <p id="taskModeGuideProgress" aria-live="polite"></p>
+    <div class="task-mode-guide-header">
+      <p id="taskModeGuideProgress" aria-live="polite"></p>
+      <button id="taskModeGuideSkip" type="button">スキップ</button>
+    </div>
     <h2 id="taskModeGuideTitle" tabindex="-1">タスクモードの使い方</h2>
     <div id="taskModeGuideChoices" class="hidden"></div>
-    <p id="taskModeGuideCopy"></p>
+    <div id="taskModeGuideCopy"></div>
     <div class="task-mode-guide-actions">
       <button id="taskModeGuideBack" type="button" class="secondary-button">戻る</button>
       <button id="taskModeGuideNext" type="button" class="primary-button">次へ</button>
-      <button id="taskModeGuideSkip" type="button" class="secondary-button">スキップ</button>
     </div>
   </section>
 </div>
@@ -1521,11 +1534,11 @@
     <div class="modal-body setting-modal-body">
       <nav id="settingModalIndex" class="setting-modal-index" aria-label="設定項目">
         <button type="button" id="openCustomizationGuideButton" class="setting-modal-index-item hidden"><span class="setting-modal-index-icon"><i class="bi bi-magic"></i></span><span class="setting-modal-index-text"><strong>かんたんカスタマイズ</strong><small>質問に答えて応援スタイルを設定</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-        <button type="button" id="openTaskModeGuideButton" class="setting-modal-index-item hidden"><span class="setting-modal-index-icon"><i class="bi bi-question-circle"></i></span><span class="setting-modal-index-text"><strong>タスクモードの使い方</strong><small>5種類の応援方法を確認</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-        <button type="button" class="setting-modal-index-item" data-setting-open="push"><span class="setting-modal-index-icon"><i class="bi bi-bell"></i></span><span class="setting-modal-index-text"><span class="setting-modal-index-title"><strong>プッシュ通知設定</strong><span class="setting-modal-index-status is-off" data-setting-status="push" aria-label="プッシュ通知設定 OFF">OFF</span></span><small>リマインド通知の時刻・ON/OFFの設定</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-        <button type="button" class="setting-modal-index-item" data-setting-open="select"><span class="setting-modal-index-icon"><i class="bi bi-ui-checks-grid"></i></span><span class="setting-modal-index-text"><span class="setting-modal-index-title"><strong>セレクトモード設定</strong><span class="setting-modal-index-status is-off" data-setting-status="select" aria-label="セレクトモード設定 OFF">OFF</span></span><small>「応援を始める」で進むタスクを選ぶ</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-        <section class="setting-modal-index-group" aria-labelledby="myCustomIndexHeading">
-          <h3 id="myCustomIndexHeading" class="setting-modal-index-heading">マイカスタム</h3>
+        <button type="button" id="openTaskModeGuideButton" class="setting-modal-index-item hidden"><span class="setting-modal-index-icon"><i class="bi bi-question-circle"></i></span><span class="setting-modal-index-text"><strong>チュートリアルを見る</strong><small>タムごとDailyの便利な使い方をチェック！</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+        <section class="setting-modal-index-group" aria-labelledby="settingsIndexHeading">
+          <h3 id="settingsIndexHeading" class="setting-modal-index-heading">設定</h3>
+          <button type="button" class="setting-modal-index-item" data-setting-open="push"><span class="setting-modal-index-icon"><i class="bi bi-bell"></i></span><span class="setting-modal-index-text"><span class="setting-modal-index-title"><strong>プッシュ通知設定</strong><span class="setting-modal-index-status is-off" data-setting-status="push" aria-label="プッシュ通知設定 OFF">OFF</span></span><small>リマインド通知の時刻・ON/OFFの設定</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+          <button type="button" class="setting-modal-index-item" data-setting-open="select"><span class="setting-modal-index-icon"><i class="bi bi-ui-checks-grid"></i></span><span class="setting-modal-index-text"><span class="setting-modal-index-title"><strong>セレクトモード設定</strong><span class="setting-modal-index-status is-off" data-setting-status="select" aria-label="セレクトモード設定 OFF">OFF</span></span><small>「応援を始める」で進むタスクを選ぶ</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
           <button type="button" class="setting-modal-index-item" data-setting-open="custom"><span class="setting-modal-index-icon"><i class="bi bi-person-gear"></i></span><span class="setting-modal-index-text"><span class="setting-modal-index-title"><strong>加入サービス・追加タスク</strong><span class="setting-modal-index-status is-off" data-setting-status="custom" aria-label="加入サービス・追加タスク OFF">OFF</span></span><small>加入サービスに合わせてタスクを追加</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
           <button type="button" class="setting-modal-index-item" data-setting-open="bgm"><span class="setting-modal-index-icon"><i class="bi bi-headphones"></i></span><span class="setting-modal-index-text"><span class="setting-modal-index-title"><strong>Spotify設定</strong><span class="setting-modal-index-status is-off" data-setting-status="bgm" aria-label="Spotify設定 OFF">OFF</span></span><small>タスク中に聴ける音楽の設定</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
           <button type="button" class="setting-modal-index-item" data-setting-open="usen"><span class="setting-modal-index-icon"><i class="bi bi-music-note-list"></i></span><span class="setting-modal-index-text"><span class="setting-modal-index-title"><strong>USEN推しリク設定</strong><span class="setting-modal-index-status is-off" data-setting-status="usen" aria-label="USEN推しリク設定 OFF">OFF</span></span><small>USEN推し活リクエストの設定</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>

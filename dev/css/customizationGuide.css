@@ -169,3 +169,85 @@
   opacity: .5;
   cursor: default;
 }
+
+/* 設定の入口と、カスタマイズ案内の主操作を統一。 */
+#settingModal #openCustomizationGuideButton {
+  background: var(--color-brand-soft);
+  background: color-mix(in srgb, var(--color-brand) 12%, var(--color-surface));
+  border-color: var(--color-brand);
+}
+#customizationGuideBody .customization-guide-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+#customizationGuideBody .customization-guide-actions > button {
+  width: 100%;
+}
+#tutorialPickerModal .modal-content {
+  width: min(100%, 440px);
+}
+
+/* チュートリアルのナビゲーションと説明の安定した高さ。 */
+.task-mode-guide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  margin-bottom: 4px;
+}
+#taskModeGuideProgress { margin: 0; }
+#taskModeGuideSkip {
+  border: 0;
+  padding: 5px 2px 5px 10px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: .75rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+#taskModeGuidePanel.is-mode-example #taskModeGuideTitle,
+#taskModeGuidePanel.is-mode-example #taskModeGuideCopy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.task-mode-guide-variant {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.task-mode-guide-variant.is-inactive { visibility: hidden; }
+#taskModeGuideCopy {
+  min-height: 6.6em;
+  min-height: 4lh;
+}
+.task-mode-guide-line {
+  display: block;
+  min-height: 1lh;
+}
+.task-mode-guide-line:empty { min-height: 1.65em; }
+.task-mode-guide-line strong {
+  font-weight: 700;
+  color: var(--color-accent-text, var(--color-brand));
+}
+.task-mode-guide-note {
+  font-size: .85em;
+  line-height: 1.55;
+}
+.task-mode-guide-choice {
+  display: block;
+  width: 100%;
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.task-mode-guide-choice:focus-visible,
+#taskModeGuideSkip:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+.task-mode-guide-actions button { flex: 1 1 0; }
