@@ -101,6 +101,7 @@ function setDreamPassModeEnabled(enabled) {
   toggle.title = enabled ? "通常モードに戻る" : "ドリパスチェックモードに切り替え";
   syncHomeModeButtons();
   if (enabled) {
+    if (wasHidden) homeStepElement.scrollTo({ top: 0, behavior: "instant" });
     if (wasHidden && typeof sendCheckModeLog === "function")
       void sendCheckModeLog("dreampass", "open");
     void loadDreamPassMode();

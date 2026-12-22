@@ -689,7 +689,8 @@
   const tutorialPickerList = document.getElementById("tutorialPickerList");
   const tutorialPickerBack = document.getElementById("tutorialPickerBack");
   const tutorialCatalog = [
-    { id: "taskMode", title: "タスクモードの使い方", subtitle: "応援方法の切り替え方と各モードの特徴", icon: "bi-ui-checks-grid", open: openTaskModeGuide }
+    { id: "taskMode", title: "タスクモードの使い方", subtitle: "応援方法の切り替え方と各モードの特徴", icon: "bi-ui-checks-grid", open: openTaskModeGuide },
+    { id: "checkMode", title: "便利なチェックモードの使い方", subtitle: "みんなの応援の成果を手軽にチェック！", icon: "bi-broadcast", open: () => window.tamugotoCheckModeGuide?.open() ?? false }
   ];
 
   function openTutorialPicker() {

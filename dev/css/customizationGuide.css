@@ -251,3 +251,106 @@
   outline-offset: 2px;
 }
 .task-mode-guide-actions button { flex: 1 1 0; }
+
+/* チェックモードガイド：実際の画面を覆う操作案内。 */
+#checkModeGuide {
+  z-index: 1100;
+  padding: 0;
+  display: block;
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+#checkModeGuideShade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#checkModeGuideTarget {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+#checkModeGuidePanel {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 420px);
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--color-page-bg, #fff);
+  color: var(--color-text, #222);
+  box-shadow: var(--shadow-modal);
+}
+#checkModeGuideProgress {
+  margin: 0;
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--color-brand);
+}
+.check-mode-guide-skip {
+  border: 0;
+  padding: 5px 2px 5px 10px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: .75rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+#checkModeGuideTitle {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+#checkModeGuideCopy {
+  white-space: pre-line;
+  margin: 12px 0;
+  line-height: 1.65;
+  font-size: .95rem;
+}
+#checkModeGuideDetails {
+  display: grid;
+  gap: 10px;
+}
+.check-mode-guide-detail {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+}
+.check-mode-guide-detail > i {
+  flex: 0 0 24px;
+  color: var(--color-accent-text, var(--color-brand));
+  font-size: 1.2rem;
+}
+.check-mode-guide-detail p {
+  margin: 4px 0 0;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+#checkModeGuideExample {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--color-brand-border);
+  border-radius: 10px;
+  background: var(--color-brand-soft);
+}
+#checkModeGuideExample > i { color: var(--color-accent-text, var(--color-brand)); }
+#checkModeGuideExample > small { margin-left: auto; color: var(--color-text-muted); }
+#checkModeGuideTarget:focus-visible,
+.check-mode-guide-skip:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
