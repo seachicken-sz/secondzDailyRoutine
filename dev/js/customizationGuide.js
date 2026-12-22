@@ -700,7 +700,7 @@
     if (tutorialFollowup) finishTaskGuideFollowup(true);
     else if (tutorialStep === lastTutorialStep) {
       const checkGuide = window.tamugotoCheckModeGuide;
-      if (checkGuide?.open && checkGuide.hasCompleted && !checkGuide.hasCompleted()) {
+      if (checkGuide?.open) {
         tutorialFollowup = true;
         renderTutorial();
       } else closeTaskModeGuide();
