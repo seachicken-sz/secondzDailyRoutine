@@ -337,9 +337,9 @@
       close();
     } else { stepIndex++; render(); }
   }
-  function open() {
+  function open(onClose) {
     if (session || !isStandaloneMode() || state.currentStepElement !== homeStepElement) return false;
-    session = { focus:document.activeElement, inert:[], tab:usenModeTab };
+    session = { focus:document.activeElement, inert:[], tab:usenModeTab, onClose };
     showNormalHomeMode();
     homeStepElement.scrollTo({top:0,behavior:"instant"});
     [...overlay.parentElement.children].forEach(el=>{
@@ -375,6 +375,7 @@
     homeStepElement.scrollTo({top:0,behavior:"instant"});
     if (saved.focus instanceof HTMLElement && saved.focus.isConnected && !saved.focus.closest(".hidden")) saved.focus.focus({preventScroll:true});
     else byId("settingButton")?.focus({preventScroll:true});
+    if (typeof saved.onClose === "function") saved.onClose();
   }
   hotspot.addEventListener("click",()=>{if(session && steps[stepIndex].tap) advance();});
   next.addEventListener("click",()=>{if(session && !steps[stepIndex].tap) advance();});

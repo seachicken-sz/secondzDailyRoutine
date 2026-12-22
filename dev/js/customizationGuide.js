@@ -2,6 +2,7 @@
 // 案内の進捗だけを専用キーに保存し、設定は既存の保存先を利用する。
 (() => {
   const key = "tamugotoCustomizationGuide:" + location.pathname;
+  const guideVersion = 2;
   const deferMs = 3 * 24 * 60 * 60 * 1000;
   const serviceQuestions = {
     unext: {
@@ -10,7 +11,7 @@
     },
     more: {
       name: "more…",
-      text: "フォトコレクションのリマインドを毎日しますか？"
+      text: "フォトコレクションのリマインドを毎日のタスクに追加しますか？"
     }
   };
   const musicServices = { spotifyPremium: "Spotify Premium", appleMusic: "Apple Music" };
@@ -26,11 +27,13 @@
   let pushReady = false;
   let busy = false;
   let hiddenAfterFinish = false;
-  let pendingForeground = false;
   let openedThisForeground = false;
   let previousFocus = null;
   let draft = null;
-  const phases = ["intro", "push", "pushTime", "services", "unext", "more", "stationhead", "stationheadIntro", "bgm", "local", "taskGuide", "done"];
+  let requestSectionHome = null;
+  let customizationTutorialPending = false;
+  const phases = ["intro", "push", "pushTime", "services", "unext", "more", "stationhead", "stationheadIntro", "bgm", "local", "requestText", "requestEditor", "settingsInfo", "taskGuide", "tutorialInfo", "done"];
+  const postSettingsPhases = ["settingsInfo", "taskGuide", "tutorialInfo", "done"];
 
   function readGuide() {
     try {
@@ -81,7 +84,7 @@
   }
 
   function restoreDraft(saved) {
-    if (!saved || !phases.includes(saved.phase) || saved.phase === "done") return newDraft();
+    if (!saved || !phases.includes(saved.phase) || postSettingsPhases.includes(saved.phase)) return newDraft();
     const base = newDraft();
     const services = getMembershipIds();
     return {
@@ -95,7 +98,7 @@
   }
 
   function persistDraft() {
-    saveGuide({ draft });
+    saveGuide({ draft, draftVersion: guideVersion });
   }
 
   function go(phase) {
@@ -107,17 +110,25 @@
   function openGuide(manual = false) {
     if (busy || !ready || !isStandaloneMode() || !modal.classList.contains("hidden")) return;
     const saved = readGuide();
-    if (!manual && (!saved.firstFinished || saved.finished || Date.now() < (saved.deferUntil || 0))) return;
-    draft = restoreDraft(saved.draft);
+    if (!manual && (!hasTaskHistory(saved) || saved.completedVersion >= guideVersion ||
+        saved.dismissedVersion >= guideVersion ||
+        (saved.draftVersion === guideVersion && Date.now() < (saved.deferUntil || 0)))) return;
+    draft = restoreDraft(saved.draftVersion === guideVersion ? saved.draft : null);
     if (["unext", "more"].includes(draft.phase) && !draft.members.includes(draft.phase)) draft.phase = "services";
     if (["stationhead", "stationheadIntro"].includes(draft.phase) && !hasPaidMusic()) draft.phase = "services";
     // 旧バージョンでBGM以降まで進んだ下書きも、新しい加入確認を一度通す。
-    if (!draft.membershipConfirmed && ["unext", "more", "stationhead", "stationheadIntro", "bgm", "local", "taskGuide"].includes(draft.phase)) draft.phase = "services";
+    if (!draft.membershipConfirmed && ["unext", "more", "stationhead", "stationheadIntro", "bgm", "local", "requestText", "requestEditor"].includes(draft.phase)) draft.phase = "services";
     if (!canChooseStationhead() && draft.bgm === "stationhead") draft.bgm = "keep";
     previousFocus = document.activeElement;
     modal.classList.remove("hidden");
     openedThisForeground = true;
     render();
+  }
+
+  function hasTaskHistory(saved) {
+    return saved.firstFinished === true || Object.values(getDailyLastRunMap() || {}).some(Boolean) ||
+      Object.values(loadDailyTaskDoneMap()).some(day => Object.values(day || {}).some(Boolean)) ||
+      Object.values(loadOnceTaskDoneMap()).some(Boolean);
   }
 
   function maybeOpen() {
@@ -127,8 +138,6 @@
   }
 
   function onHome() {
-    if (!pendingForeground) return;
-    pendingForeground = false;
     maybeOpen();
   }
 
@@ -142,6 +151,7 @@
   }
 
   function closeGuide() {
+    restoreRequestSection();
     modal.classList.add("hidden");
     if (previousFocus instanceof HTMLElement && previousFocus.isConnected &&
         !previousFocus.closest(".hidden")) previousFocus.focus();
@@ -150,7 +160,10 @@
 
   function later() {
     if (busy) return;
-    saveGuide({ draft, deferUntil: Date.now() + deferMs });
+    if (!saveGuide({ draft, draftVersion: guideVersion, deferUntil: Date.now() + deferMs })) {
+      error("案内状態を保存できませんでした。もう一度お試しください。");
+      return;
+    }
     closeGuide();
   }
 
@@ -167,6 +180,70 @@
     el.type = "button";
     el.addEventListener("click", () => { if (!busy) handler(); });
     return el;
+  }
+
+  function emphasized(parent, copy) {
+    parent.replaceChildren();
+    copy.split(/(【[^】]+】)/g).filter(Boolean).forEach(part => {
+      const bold = part.startsWith("【") && part.endsWith("】");
+      addText(bold ? "strong" : "span", bold ? part.slice(1, -1) : part, parent,
+        bold ? "customization-guide-emphasis" : "");
+    });
+  }
+  function emphasisMessage(copy) {
+    emphasized(addText("p", "", body, "customization-guide-copy"), copy);
+  }
+  function subtextButton(label, subtext, handler) {
+    const el = button(label, handler);
+    el.classList.add("customization-guide-subtext-button");
+    addText("small", subtext, el, "customization-guide-button-subtext");
+    return el;
+  }
+  function settingsMessage(before, after) {
+    const line = addText("p", before, body, "customization-guide-copy");
+    addText("i", "", line, "bi bi-gear").setAttribute("aria-label", "設定");
+    addText("span", after, line);
+  }
+
+  function restoreRequestSection() {
+    if (!requestSectionHome) return;
+    const section = document.getElementById("requestTextSettingSection");
+    section.querySelector("[data-setting-save-close]").classList.remove("hidden");
+    section.classList.add("hidden");
+    requestSectionHome.parent.insertBefore(section, requestSectionHome.next);
+    requestSectionHome = null;
+  }
+
+  async function renderRequestEditor() {
+    addText("h3", "リクエスト文章をカスタマイズしよう！");
+    emphasisMessage("番組ごとに、【使用したいリクエスト文章】を設定できます。");
+    message("複数選択するとランダムに、1つだけ選択すると毎回同じ文章が使用されます。");
+    emphasisMessage("【「オリジナル文章を使う」にチェックすると、自分で作った文章も使用できます。】");
+    emphasisMessage("オリジナル文章の編集中に【曲名を挿入】ボタンを押すと、カーソルの位置にリクエストする曲の名前が自動で入るよう設定できます。");
+    const section = document.getElementById("requestTextSettingSection");
+    const status = document.getElementById("requestTextSettingStatus");
+    const originalButton = section.querySelector("[data-setting-save-close]");
+    requestSectionHome = { parent: section.parentElement, next: section.nextSibling };
+    body.append(section);
+    section.classList.remove("hidden");
+    originalButton.classList.add("hidden");
+    const next = button("保存して次へ", () => {
+      if (originalButton.disabled || status.textContent.includes("保存できません")) {
+        error("文章を保存できませんでした。もう一度お試しください。");
+        return;
+      }
+      finish();
+    }, body, true);
+    next.disabled = true;
+    busy = true;
+    try {
+      await openRequestTextSettings(draft.applyLocal ? draft.localCodes : undefined);
+    } catch {
+      status.textContent = "番組を読み込めませんでした。設定を開き直してください。";
+    } finally {
+      busy = false;
+      next.disabled = false;
+    }
   }
 
   function radioList(options, name, value) {
@@ -247,7 +324,8 @@
       case "bgm": return go(hasPaidMusic() ? (draft.answers.stationhead === false ? "stationheadIntro" : "stationhead") :
         getServiceIds().filter(id => draft.members.includes(id)).at(-1) || "services");
       case "local": return go("bgm");
-      case "taskGuide": return go("local");
+      case "requestText": return go("local");
+      case "requestEditor": return go("requestText");
     }
   }
 
@@ -255,7 +333,7 @@
     message("Billboard Japanには反映されないラジオ局を県ごとにまとめています。チャートには直接影響はありませんが、地元にtimeleszの曲を流したい人はぜひ追加してみてください。");
     if (!state.localDailyGroupsLoaded || !state.localDailyGroups.length) {
       message("現在選択できる都道府県がありません。あとから設定画面で追加できます。");
-      button("次へ", () => { draft.applyLocal = false; go("taskGuide"); }, body, true);
+      button("次へ", () => { draft.applyLocal = false; go("requestText"); }, body, true);
       return;
     }
     const groups = state.localDailyGroups;
@@ -268,8 +346,8 @@
     const count = addText("p", "", body, "customization-guide-copy");
     count.setAttribute("aria-live", "polite");
     body.append(picker, chips);
-    const add = button("追加する", () => { draft.applyLocal = true; go("taskGuide"); }, body, true);
-    button("追加しない", () => { draft.applyLocal = false; go("taskGuide"); });
+    const add = button("追加する", () => { draft.applyLocal = true; go("requestText"); }, body, true);
+    button("追加しない", () => { draft.applyLocal = false; go("requestText"); });
     function refresh() {
       picker.replaceChildren(new Option("都道府県を選択 ▼", ""));
       groups.forEach(group => {
@@ -301,7 +379,7 @@
     refresh();
   }
 
-  function finish(showTaskGuide = false) {
+  function finish() {
     try {
       // 未対応・未取得のサービスの設定はそのままにする。
       const known = getServiceIds();
@@ -336,15 +414,9 @@
       }
       refreshRoutineMusicSettingsUi();
       refreshSettingModalIndexStatus();
-      if (!saveGuide({ finished: true, draft: null, deferUntil: 0 })) throw new Error("案内状態保存失敗");
-      draft.phase = "done";
-      if (showTaskGuide) {
-        closeGuide();
-        if (!openTaskModeGuide()) {
-          modal.classList.remove("hidden");
-          render();
-        }
-      } else render();
+      if (!saveGuide({ completedVersion: guideVersion, draft: null, draftVersion: guideVersion, deferUntil: 0 })) throw new Error("案内状態保存失敗");
+      draft.phase = "settingsInfo";
+      render();
     } catch (e) {
       console.warn("かんたんカスタマイズ：保存失敗", e);
       error("設定を保存できませんでした。もう一度お試しください。");
@@ -353,19 +425,24 @@
 
   function render() {
     const phase = draft.phase;
-    const stage = { push: 1, pushTime: 1, services: 2, unext: 2, more: 2, stationhead: 2, stationheadIntro: 2, bgm: 3, local: 4, taskGuide: 5 }[phase];
-    progress.textContent = stage ? "STEP " + stage + " / 5" : "";
-    heading.textContent = phase === "intro" ? "もっと自分に合ったタムごとDailyに！" :
-      phase === "done" ? "カスタマイズ完了！" : "かんたんカスタマイズ";
+    const stage = { push: 1, pushTime: 1, services: 2, unext: 2, more: 2, stationhead: 2, stationheadIntro: 2, bgm: 3, local: 4, requestText: 5, requestEditor: 5, taskGuide: 6 }[phase];
+    progress.textContent = stage ? "STEP " + stage + " / 6" : "";
+    heading.textContent = phase === "done" ? "カスタマイズ完了！" : "かんたんカスタマイズ";
+    if (phase === "intro") emphasized(heading, "タムごとDailyは【便利なカスタム機能】つき！");
+    restoreRequestSection();
     body.replaceChildren();
     body.scrollTop = 0;
     switch (phase) {
       case "intro":
-        message("あなたの応援スタイルに合わせて、便利な設定をしてみませんか？");
-        button("カスタマイズする", () => go("push"), body, true);
-        button("あとで設定する", later);
-        button("今のままで使う", () => {
-          saveGuide({ finished: true, draft: null, deferUntil: 0 });
+        emphasisMessage("・【簡単な質問】に答えるだけであなたにぴったりのカスタマイズを提案します！");
+        emphasisMessage("・カスタマイズで【より便利に、楽に応援！】");
+        button("簡単カスタムを始める", () => go("push"), body, true);
+        subtextButton("あとで設定する", "3日後に再通知", later);
+        subtextButton("設定しない", "もうこの案内を表示しない", () => {
+          if (!saveGuide({ dismissedVersion: guideVersion, draft: null, draftVersion: guideVersion, deferUntil: 0 })) {
+            error("案内状態を保存できませんでした。もう一度お試しください。");
+            return;
+          }
           closeGuide();
         });
         break;
@@ -471,19 +548,41 @@
         addText("h3", "毎日のタスクにローカルタスクを追加しますか？");
         renderLocal();
         break;
+      case "requestText":
+        addText("h3", "リクエスト文章をオリジナルのものに変更しますか？");
+        message("リクエスト先ごとにオリジナルの文章を設定できます。");
+        message("設定した文章は端末に保存されます。");
+        button("設定する", () => go("requestEditor"), body, true);
+        button("今は設定しない", finish);
+        break;
+      case "requestEditor":
+        void renderRequestEditor();
+        break;
+      case "settingsInfo":
+        settingsMessage("設定した内容は画面左上の「", "」からいつでも変更できます。");
+        button("次へ", () => { draft.phase = "taskGuide"; render(); }, body, true);
+        break;
       case "taskGuide": {
         addText("h3", "タスクモードの説明を見ますか？");
         const row = actions();
-        button("はい", () => finish(true), row, true);
-        button("いいえ", () => finish(false), row);
+        button("はい", () => {
+          closeGuide();
+          customizationTutorialPending = openTaskModeGuide();
+          if (!customizationTutorialPending) showCustomizationDone();
+        }, row, true);
+        button("いいえ", () => { draft.phase = "tutorialInfo"; render(); }, row);
         break;
       }
+      case "tutorialInfo":
+        settingsMessage("タスクモードの説明は画面左上の「", "」からいつでも確認できます。");
+        button("次へ", showCustomizationDone, body, true);
+        break;
       case "done":
-        message("設定はいつでも設定画面から変更できます。");
+        message("お疲れ様でした！");
         button("閉じる", closeGuide, body, true);
         break;
     }
-    if (stage) {
+    if (stage && !postSettingsPhases.includes(phase)) {
       const navigation = document.createElement("div");
       navigation.className = "customization-guide-nav";
       if (phase !== "push") button("戻る", back, navigation);
@@ -491,6 +590,13 @@
       body.append(navigation);
     }
     heading.focus({ preventScroll: true });
+  }
+
+  function showCustomizationDone() {
+    customizationTutorialPending = false;
+    draft.phase = "done";
+    modal.classList.remove("hidden");
+    render();
   }
 
   // 実際の開始ボタンやselectにはイベントを送らない。メニューはガイド専用の見本。
@@ -741,7 +847,7 @@
     return true;
   }
 
-  function closeTaskModeGuide() {
+  function closeTaskModeGuide(deferCompletion = false) {
     if (!tutorialState) return;
     const saved = tutorialState;
     tutorialState = null;
@@ -761,13 +867,17 @@
     window.scrollTo({ left: saved.windowX, top: saved.windowY, behavior: "instant" });
     if (saved.focus instanceof HTMLElement && saved.focus.isConnected && !saved.focus.closest(".hidden")) saved.focus.focus({ preventScroll: true });
     else document.getElementById("settingButton")?.focus({ preventScroll: true });
+    if (customizationTutorialPending && deferCompletion !== true) showCustomizationDone();
   }
 
   function finishTaskGuideFollowup(openCheck) {
-    closeTaskModeGuide();
+    closeTaskModeGuide(true);
     showNormalHomeMode();
     homeStepElement.scrollTo({top:0,behavior:"instant"});
-    if (openCheck) window.tamugotoCheckModeGuide?.open();
+    if (openCheck) {
+      const opened = window.tamugotoCheckModeGuide?.open(customizationTutorialPending ? showCustomizationDone : undefined);
+      if (!opened && customizationTutorialPending) showCustomizationDone();
+    } else if (customizationTutorialPending) showCustomizationDone();
   }
   tutorialBack?.addEventListener("click", () => {
     if (!tutorialState) return;
@@ -873,12 +983,12 @@
   modal.addEventListener("keydown", event => {
     if (event.key === "Escape") {
       event.preventDefault();
-      if (draft?.phase === "done") closeGuide();
+      if (postSettingsPhases.includes(draft?.phase)) closeGuide();
       else later();
       return;
     }
     if (event.key !== "Tab") return;
-    const focusable = [...modal.querySelectorAll("button:not(:disabled), input:not(:disabled), select:not(:disabled), a[href]")];
+    const focusable = [...modal.querySelectorAll("button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [contenteditable=true], a[href]")].filter(el => !el.closest(".hidden"));
     const first = focusable[0];
     const last = focusable.at(-1);
     if (!first) return;
@@ -890,12 +1000,10 @@
   });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
-      hiddenAfterFinish = ready && (state.currentStepElement === homeStepElement ||
-        state.currentStepElement === placeholderNextStepElement) && modal.classList.contains("hidden");
+      hiddenAfterFinish = ready && modal.classList.contains("hidden");
     } else if (hiddenAfterFinish) {
       hiddenAfterFinish = false;
       openedThisForeground = false;
-      pendingForeground = true;
       if (state.currentStepElement === homeStepElement) onHome();
     }
   });

@@ -21,8 +21,8 @@ function composeDailyGroups(codes = readEnabledLocalGroupCodes()) {
   return [...state.baseDailyGroups, ...getEnabledLocalDailyGroups(codes)];
 }
 
-function isEnabledLocalItem(item) {
-  return getEnabledLocalDailyGroups().some(group => group.items.some(task => task.id === item?.id));
+function isEnabledLocalItem(item, codes) {
+  return getEnabledLocalDailyGroups(codes).some(group => group.items.some(task => task.id === item?.id));
 }
 
 function getRoutineLocalTasks() {
@@ -53,13 +53,13 @@ function getLocalRequestText(type) {
   return typeof saved?.text === "string" ? saved.text : getLocalRequestTextDefault(type);
 }
 
-function getEnabledLocalItemsForType(type) {
-  return getEnabledLocalDailyGroups().flatMap(group => group.items)
+function getEnabledLocalItemsForType(type, codes) {
+  return getEnabledLocalDailyGroups(codes).flatMap(group => group.items)
     .filter(item => item["request-type"] === type);
 }
 
-function getLocalRequestTextLabel(type) {
-  const items = getEnabledLocalItemsForType(type);
+function getLocalRequestTextLabel(type, codes) {
+  const items = getEnabledLocalItemsForType(type, codes);
   const programName = getRequestTextProgramName(type);
   if (programName) return "ローカル：" + programName + (items.length > 1 ? "（共通）" : "");
   return items.length > 1

@@ -420,3 +420,34 @@
   outline-offset: 2px;
 }
 #taskModeGuidePanel { z-index: 2; }
+
+/* かんたんカスタマイズ内だけの強調と共通文章設定 */
+.customization-guide-emphasis {
+  color: var(--color-brand);
+  font-weight: 700;
+}
+.customization-guide-button-subtext {
+  display: block;
+  color: var(--color-text-muted, #777);
+  font-size: .75rem;
+  font-weight: 400;
+  margin-top: 3px;
+}
+#customizationGuideBody #requestTextSettingSection {
+  margin: 12px 0;
+  min-width: 0;
+}
+#customizationGuideBody #requestTextSettingForm {
+  flex: none;
+  grid-template-rows: auto;
+}
+#customizationGuideBody #requestTextCandidateList,
+#customizationGuideBody #requestTextLocalSettings {
+  max-height: 42svh;
+}
+#customizationGuideBody [data-setting-save-close].hidden {
+  display: none;
+}
+
+#customizationGuideTitle { display: block; }
+.customization-guide-subtext-button { display: flex; flex-direction: column; align-items: center; gap: 0; }
