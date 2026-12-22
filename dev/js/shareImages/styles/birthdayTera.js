@@ -61,7 +61,17 @@ async function renderBirthdayTera({canvas, ctx, theme, themeKey, tasks, userName
       for (let c = 0; c < 3; c++) pixels.data[i + c] = Math.round(255 - (255 - rgb[c]) * strength);
     }
     lc.putImageData(pixels, 0, 0);
-    return layer;
+    // アルファの境界を柔らかくし、元の紙目を少量重ねて残す。
+    const soft = document.createElement("canvas");
+    soft.width = layer.width;
+    soft.height = layer.height;
+    const sc = soft.getContext("2d");
+    sc.filter = "blur(24px)";
+    sc.drawImage(layer, 0, 0);
+    sc.filter = "none";
+    sc.globalAlpha = .18;
+    sc.drawImage(layer, 0, 0);
+    return soft;
   }
 
   if (watercolor) {
@@ -104,11 +114,11 @@ async function renderBirthdayTera({canvas, ctx, theme, themeKey, tasks, userName
 
   // 白線画は個別に、元の縦横比を保ったまま上下の端へ配置する。
   if (peony) {
-    const fw = 395, fh = fw * peony.naturalHeight / peony.naturalWidth;
+    const fw = 790, fh = fw * peony.naturalHeight / peony.naturalWidth;
     ctx.drawImage(peony, -67, -27, fw, fh);
   }
   if (hollyhock) {
-    const fh = 490, fw = fh * hollyhock.naturalWidth / hollyhock.naturalHeight;
+    const fh = 735, fw = fh * hollyhock.naturalWidth / hollyhock.naturalHeight;
     ctx.drawImage(hollyhock, w - fw - 14, h - fh + 14, fw, fh);
   }
 
@@ -129,15 +139,15 @@ async function renderBirthdayTera({canvas, ctx, theme, themeKey, tasks, userName
   ctx.shadowBlur = 22;
   ctx.shadowOffsetY = 8;
   const glass = ctx.createLinearGradient(x, y, x + pw, bottom);
-  glass.addColorStop(0, "rgba(255,255,255,.78)");
-  glass.addColorStop(.55, "rgba(255,255,255,.63)");
-  glass.addColorStop(1, "rgba(255,255,255,.75)");
+  glass.addColorStop(0, "rgba(255,255,255,.55)");
+  glass.addColorStop(.55, "rgba(255,255,255,.40)");
+  glass.addColorStop(1, "rgba(255,255,255,.50)");
   ctx.fillStyle = glass;
   roundRect(ctx, x, y, pw, ph, 32);
   ctx.fill();
   ctx.restore();
   ctx.lineWidth = 2.5;
-  ctx.strokeStyle = "rgba(255,255,255,.9)";
+  ctx.strokeStyle = "rgba(255,255,255,.65)";
   roundRectStroke(ctx, x, y, pw, ph, 32);
 
   const ink = "#304e61";
@@ -172,15 +182,18 @@ async function renderBirthdayTera({canvas, ctx, theme, themeKey, tasks, userName
     ctx.restore();
   });
 
-  // 右下の葵と重ならないようクレジットは左下に置く。
+  // クレジットは白文字で中央に配置する。
   ctx.save();
-  ctx.fillStyle = "#33556a";
-  ctx.textAlign = "left";
+  ctx.fillStyle = "#ffffff";
+  ctx.textAlign = "center";
+  ctx.shadowColor = "rgba(34,69,95,.35)";
+  ctx.shadowBlur = 4;
+  ctx.shadowOffsetY = 1;
   ctx.textBaseline = "bottom";
   ctx.font = "26px " + font;
   const creditY = h - 32;
-  ctx.fillText(SHARE_IMAGE_TOOL_NAME, 42, userName ? creditY - 32 : creditY);
-  if (userName) drawEllipsizedText(ctx, userName, 42, creditY, 570);
+  ctx.fillText(SHARE_IMAGE_TOOL_NAME, w / 2, userName ? creditY - 32 : creditY);
+  if (userName) drawEllipsizedText(ctx, userName, w / 2, creditY, 570);
   ctx.restore();
 }
 
