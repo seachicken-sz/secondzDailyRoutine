@@ -82,7 +82,7 @@
   padding: 0;
   display: block;
   overflow: hidden;
-  background: rgba(0, 0, 0, .72);
+  background: rgba(0, 0, 0, .504);
   overscroll-behavior: contain;
   touch-action: pan-y;
 }
@@ -96,7 +96,7 @@
   box-sizing: border-box;
   border: 2px solid #fff;
   border-radius: 12px;
-  box-shadow: 0 0 0 200vmax rgba(0, 0, 0, .72);
+  box-shadow: 0 0 0 200vmax rgba(0, 0, 0, .504);
 }
 #taskModeGuide.task-mode-guide-spotlight-active #taskModeGuideSpotlight {
   display: block;
@@ -388,3 +388,11 @@
   .check-mode-guide-tver-button { width: 26px; }
 }
 #taskModeGuideProgress:empty { display: none; }
+
+/* チュートリアルの暗幕を従来の70%にし、画面位置を維持したまま視線を誘導する。 */
+#checkModeGuideShade > rect { fill: rgba(0, 0, 0, .504); }
+#checkModeGuideCutouts rect { transition: x 180ms ease, y 180ms ease, width 180ms ease, height 180ms ease; }
+#taskModeGuideSpotlight { transition: left 180ms ease, top 180ms ease, width 180ms ease, height 180ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  #checkModeGuideCutouts rect, #taskModeGuideSpotlight { transition: none; }
+}
