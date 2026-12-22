@@ -625,7 +625,18 @@
     tutorialNext.textContent = tutorialStep === lastTutorialStep ? "閉じる" : "次へ";
     tutorialSkip.classList.toggle("hidden", tutorialStep === lastTutorialStep);
     if (!focusChoice) tutorialPanel.scrollTop = 0;
-    tutorialTarget()?.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+    const target = tutorialTarget();
+    if (target) {
+      const rect = target.getBoundingClientRect();
+      const home = homeStepElement.getBoundingClientRect();
+      const top = Math.max(0, home.top), bottom = Math.min(tutorial.clientHeight, home.bottom);
+      let delta = 0;
+      if (rect.height > bottom-top) {
+        if (rect.top >= bottom || rect.bottom <= top) delta = rect.top-top;
+      } else if (rect.top < top) delta = rect.top-top;
+      else if (rect.bottom > bottom) delta = rect.bottom-bottom;
+      if (Math.abs(delta)>1) homeStepElement.scrollTo({top:homeStepElement.scrollTop+delta,behavior:"smooth"});
+    }
     layoutTutorial();
     queueTutorialLayout();
     if (focusChoice) tutorialChoices.querySelector(".is-highlighted")?.focus({ preventScroll: true });
