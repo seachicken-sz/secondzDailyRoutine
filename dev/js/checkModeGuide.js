@@ -69,6 +69,9 @@
     { mode: "onair", tab: "ranking", title: guideTitle, target: onair+' [data-home-mode="home"]', copy: "HOMEボタンをタップして、いつもの画面に戻りましょう！", tap: "HOME" }
   ];
 
+  // 1-based inclusive groups: position once for related explanations.
+  const scrollGroups = [[1,2],[3,6],[7,9],[10,12],[13,13],[14,14],[15,16],[17,18],[19,19],[20,20],[21,22],[23,25],[26,26],[27,28],[29,30],[31,31]];
+  const groupFor = index => scrollGroups.find(([first,last]) => index+1 >= first && index+1 <= last);
   let session = null, stepIndex = 0, frame = 0, observer = null, lastTargets = [], transition = 0, presenting = false;
   const svgNS = "http://www.w3.org/2000/svg";
   function element(tag, value, parent, className = "") {
@@ -133,6 +136,26 @@
     return Math.min(Math.max(0,homeStepElement.scrollHeight-homeStepElement.clientHeight),
       Math.max(0,homeStepElement.scrollTop+delta));
   }
+  function groupDestination(targets, group) {
+    if (!targets.length || !group) return scrollDestination(targets);
+    const home = homeStepElement.getBoundingClientRect();
+    const top = Math.max(0,home.top)+16;
+    const bottom = Math.min(overlay.clientHeight,home.bottom)-16;
+    const rects = [...new Set(steps.slice(group[0]-1,group[1]).flatMap(targetsFor))].map(el=>el.getBoundingClientRect());
+    const current = targets.map(el=>el.getBoundingClientRect());
+    const first = Math.min(...rects.map(r=>r.top));
+    const last = Math.max(...rects.map(r=>r.bottom));
+    const currentFirst = Math.min(...current.map(r=>r.top));
+    const currentLast = Math.max(...current.map(r=>r.bottom));
+    const reserve = Math.min(Math.max(panel.offsetHeight+24,220),Math.max(120,(bottom-top)*0.48));
+    const usable = bottom-top-reserve;
+    const anchor = last-first <= usable ? first : currentFirst;
+    const end = last-first <= usable ? last : currentLast;
+    // HOME always anchors the section above the explanation; other groups retain a good existing position.
+    if (group[0] !== 1 && anchor >= top && end <= bottom-reserve) return homeStepElement.scrollTop;
+    return Math.min(Math.max(0,homeStepElement.scrollHeight-homeStepElement.clientHeight),
+      Math.max(0,homeStepElement.scrollTop+anchor-top));
+  }
   const alive = token => !!session && transition === token;
   const pause = ms => new Promise(resolve => setTimeout(resolve,ms));
   const reducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -164,7 +187,7 @@
       requestAnimationFrame(tick);
     });
   }
-  async function present(step, {preview=0, keep=false, returnToTop=false}={}) {
+  async function present(step, {preview=0, keep=false, groupStart=false}={}) {
     const token=++transition;
     if(preview) {
       setPresenting(true);
@@ -173,8 +196,8 @@
     }
     const targets=targetsFor(step);
     panel.style.maxHeight="";
-    const destination = returnToTop?0:scrollDestination(targets);
-    if ((returnToTop || (!step.fixed && !keep && targets.length)) && Math.abs(destination-homeStepElement.scrollTop)>1) {
+    const destination = groupStart ? groupDestination(targets,groupFor(stepIndex)) : scrollDestination(targets);
+    if ((!step.fixed && !keep && targets.length) && Math.abs(destination-homeStepElement.scrollTop)>1) {
       setPresenting(true);
       // 先に暗幕を消した状態を描画してからスクロールを始める。
       await pause(70);
@@ -235,7 +258,7 @@
     const upper = Math.min(...rects.map(r=>r.top));
     const lower = Math.max(...rects.map(r=>r.bottom));
     const spaceBelow = height-lower-24, spaceAbove = upper-24;
-    const below = spaceBelow >= panel.offsetHeight || spaceBelow >= spaceAbove;
+    const below = spaceBelow >= panel.offsetHeight || (stepIndex < 2 && spaceBelow >= 116) || spaceBelow >= spaceAbove;
     const available = Math.max(0,below?spaceBelow:spaceAbove);
     // 短い画面ではパネル内をスクロール可能にする。
     if (available >= 116) panel.style.maxHeight = available+"px";
@@ -289,8 +312,9 @@
     panel.scrollTop = 0;
     const previous = session.previousStep;
     session.previousStep=step;
-    const keep = !changed && previous?.target === step.target;
-    void present(step,{preview:stepIndex===0 && !previous?400:changed?800:0,keep,returnToTop:false});
+    const groupStart = !previous || changed || groupFor(steps.indexOf(previous)) !== groupFor(stepIndex);
+    const keep = !groupStart && previous?.target === step.target;
+    void present(step,{preview:stepIndex===0 && !previous?400:changed?800:0,keep,groupStart});
   }
   function advance() {
     if (!session || presenting) return;
