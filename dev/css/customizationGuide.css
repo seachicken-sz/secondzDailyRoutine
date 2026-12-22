@@ -396,3 +396,27 @@
 @media (prefers-reduced-motion: reduce) {
   #checkModeGuideCutouts rect, #taskModeGuideSpotlight { transition: none; }
 }
+
+/* テーマカラーだけは実際のボタンと同じ位置で操作できるようにする。 */
+.task-mode-guide-theme-controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.task-mode-guide-theme-button {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.task-mode-guide-theme-button:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+#taskModeGuidePanel { z-index: 2; }

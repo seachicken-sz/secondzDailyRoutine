@@ -29,8 +29,9 @@
     { mode: "home", title: guideTitle, target: '.home-check-mode-links [data-home-mode="tver"]', copy: "TVerボタンをタップして、TVerチェックモードを開いてみましょう！", tap: "TVer" },
     { mode: "tver", title: "TVerチェックモードに移動しました！", copy: "次へを押して、使い方を見てみましょう。", fixed: true },
     { mode: "tver", title: "チェックモード共通機能", fixed: true, target: tver+" .check-mode-tab-nav", copy: "上部のボタンから各モードに切り替えられます。" },
-    { mode: "tver", title: "チェックモード共通機能", fixed: true, target: tver+" .tver-mode-default-setting", copy: "チェックを入れると、次回起動時からこの画面が表示されます。" },
-    { mode: "tver", title: "チェックモード共通機能", fixed: true, target: [tver+' [data-home-mode="home"]', "#homeLogoImage"], copy: "HOMEボタンかロゴをタップすると、HOME画面に戻れます。" },
+    { mode: "tver", title: "チェックモード共通機能", fixed: true, target: tver+" .tver-mode-default-setting", copy: "チェックを入れると、次回起動時にはチェックモード画面が表示されます。" },
+    { mode: "tver", title: "チェックモード共通機能", fixed: true, target: [tver+' [data-home-mode="home"]', "#homeLogoImage"], copy: "HOMEボタンかロゴをタップすると、最初の画面に戻れます。" },
+    { mode: "tver", title: "TVerチェックモード", copy: "それではTVerチェックモードの使い方を見てみましょう。", fixed: true },
     { mode: "tver", title: "TVerチェックモード", target: "#tverMemberFilter", copy: "出演メンバーで番組を絞り込めます。" },
     { mode: "tver", title: "TVerチェックモード", target: "#tverUnwatchedOnly", copy: "まだ見ていない番組だけを表示できます。" },
     { mode: "tver", title: "TVerチェックモード", target: tver+" .check-mode-sort-label", copy: "新しい順・古い順に並び替えられます。" },
@@ -57,20 +58,22 @@
     { mode: "dream", title: "オンエアチェックモード", target: dream+' [data-home-mode="usen"]', copy: "オンエアボタンをタップして、オンエアチェックモードを開いてみましょう！", tap: "オンエア" },
     { mode: "onair", tab: "request", title: "オンエアチェックモードに移動しました！", copy: "次へを押して、使い方を見てみましょう。", fixed: true },
     { mode: "onair", tab: "request", title: "オンエアチェックモード", target: onair+" .usen-mode-inner-tabs", copy: "楽曲ごとの情報と、オンエア実績の一覧を切り替えられます。" },
-    { mode: "onair", tab: "request", title: "オンエアチェックモード", target: onair+" .usen-mode-inner-tabs", copy: "まずは楽曲別タブからご案内します！" },
-    { mode: "onair", tab: "request", title: "楽曲別", target: onair+" #usenRequestSongs .usen-mode-favorite[data-usen-favorite]", fallbackTarget: onair+" #usenRequestSongs .usen-mode-favorite", fallback: ["bi-heart","お気に入り"], copy: "好きな曲をお気に入りに登録できます。\n登録した曲はホーム画面に固定表示されます。" },
-    { mode: "onair", tab: "request", title: "楽曲別", target: "#usenRequestSongs .usen-mode-song-row:has(.onair-result-label)", fallbackTarget: "#usenRequestSongs .usen-mode-song-row", copy: "オンエア実績のある曲には「実績あり」が表示されます。\n\nタップすると、USENやラジオのオンエア情報を確認できます。\n\nradikoで聞いたり、シェアラジコで応援の気持ちを伝えよう！" },
-    { mode: "onair", tab: "request", title: "楽曲別", target: onair+" #usenRequestSongs .onair-request-link", fallback: ["","USEN"], copy: "その曲のUSEN推し活リクエストページに移動できます。" },
+    { mode: "onair", tab: "request", title: "オンエアチェックモード", target: onair+" .usen-mode-inner-tabs", copy: "まずは楽曲別タブから見てみましょう。" },
+    { mode: "onair", tab: "request", title: "楽曲別", clearMenu: true, target: onair+" #usenRequestSongs .usen-mode-favorite[data-usen-favorite]", fallbackTarget: onair+" #usenRequestSongs .usen-mode-favorite", fallback: ["bi-heart","お気に入り"], copy: "好きな曲をお気に入りに登録できます。\n登録した曲はホーム画面に固定表示されます。" },
+    { mode: "onair", tab: "request", title: "楽曲別", clearMenu: true, target: "#usenRequestSongs .usen-mode-song-row:has(.onair-result-label)", fallbackTarget: "#usenRequestSongs .usen-mode-song-row", copy: "オンエア実績のある曲には「実績あり」が表示されます。\nタップすると、USENやラジオのオンエア情報を確認できます。\nradikoで聞いたり、シェアラジコで応援の気持ちを伝えよう！" },
+    { mode: "onair", tab: "request", title: "楽曲別", clearMenu: true, target: onair+" #usenRequestSongs .onair-request-link", fallback: ["","USEN"], copy: "その曲のUSEN推し活リクエストページに移動できます。" },
     { mode: "onair", tab: "request", title: "オンエア実績", target: "#usenRankingTab", copy: "オンエア実績ボタンをタップして、オンエア実績を見てみましょう！", tap: "オンエア実績" },
-    { mode: "onair", tab: "ranking", title: "オンエア実績", target: "#onairUsenResults", copy: "USEN推し活リクエストの前週・前日・現在の順位をチェック！" },
-    { mode: "onair", tab: "ranking", title: "オンエア実績", target: "#onairUsenResults", copy: "過去の順位の推移などは「詳しく見る」ボタンから確認できます。" },
-    { mode: "onair", tab: "ranking", title: "オンエア実績", target: radioRange, range: true, copy: "過去1週間の確認済みラジオオンエアを日付順にチェック！" },
-    { mode: "onair", tab: "ranking", title: "オンエア実績", target: radioRange, range: true, copy: "radikoで聞いたり、radikoの共有ボタンからシェアラジコで番組を応援しよう！" },
-    { mode: "onair", tab: "ranking", title: guideTitle, target: onair+' [data-home-mode="home"]', copy: "HOMEボタンをタップして、いつもの画面に戻りましょう！", tap: "HOME" }
+    { mode: "onair", tab: "ranking", title: "オンエア実績", copy: "次はオンエア実績を見てみましょう。", fixed: true },
+    { mode: "onair", tab: "ranking", title: "オンエア実績", clearMenu: true, target: "#onairUsenResults", copy: "USEN推し活リクエストの前週・前日・現在の順位をチェック！" },
+    { mode: "onair", tab: "ranking", title: "オンエア実績", clearMenu: true, target: "#onairUsenResults", copy: "過去の順位の推移などは「詳しく見る」ボタンから確認できます。" },
+    { mode: "onair", tab: "ranking", title: "オンエア実績", clearMenu: true, target: radioRange, range: true, copy: "過去1週間の確認済みラジオオンエアを日付順にチェック！" },
+    { mode: "onair", tab: "ranking", title: "オンエア実績", clearMenu: true, target: radioRange, range: true, copy: "radikoで聞いたり、radikoの共有ボタンからシェアラジコで番組を応援しよう！" },
+    { mode: "onair", tab: "ranking", title: guideTitle, target: onair+' [data-home-mode="home"]', copy: "HOMEボタンをタップして、いつもの画面に戻りましょう！", tap: "HOME" },
+    { mode: "home", title: "お疲れ様でした！", copy: "便利なチェックモード機能、ぜひ活用してみてください！", fixed: true }
   ];
 
   // 1-based inclusive groups: position once for related explanations.
-  const scrollGroups = [[1,2],[3,6],[7,9],[10,12],[13,13],[14,14],[15,16],[17,18],[19,19],[20,20],[21,22],[23,25],[26,26],[27,28],[29,30],[31,31]];
+  const scrollGroups = [[1,2],[3,6],[7,7],[8,10],[11,13],[14,14],[15,15],[16,17],[18,19],[20,20],[21,21],[22,23],[24,26],[27,27],[28,28],[29,30],[31,32],[33,33],[34,34]];
   const groupFor = index => scrollGroups.find(([first,last]) => index+1 >= first && index+1 <= last);
   let session = null, stepIndex = 0, frame = 0, observer = null, lastTargets = [], transition = 0, presenting = false;
   const svgNS = "http://www.w3.org/2000/svg";
@@ -122,10 +125,19 @@
     }
     return changed;
   }
+  // 固定メニューボタンの下端（セーフエリア込み）より下に説明対象を配置する。
+  function viewportTop(home, step) {
+    const top = Math.max(0,home.top);
+    if (!step.clearMenu) return top;
+    const menu = byId("homeMenuButton");
+    if (!isShown(menu)) return top;
+    const rect = menu.getBoundingClientRect();
+    return Math.max(top,rect.bottom+8);
+  }
   function scrollDestination(targets) {
     if (!targets.length) return homeStepElement.scrollTop;
     const home = homeStepElement.getBoundingClientRect();
-    const top = Math.max(0, home.top), bottom = Math.min(overlay.clientHeight, home.bottom);
+    const top = viewportTop(home,steps[stepIndex]), bottom = Math.min(overlay.clientHeight, home.bottom);
     const rects = targets.map(el=>el.getBoundingClientRect());
     const first = Math.min(...rects.map(r=>r.top)), last = Math.max(...rects.map(r=>r.bottom));
     let delta = 0;
@@ -139,7 +151,7 @@
   function groupDestination(targets, group) {
     if (!targets.length || !group) return scrollDestination(targets);
     const home = homeStepElement.getBoundingClientRect();
-    const top = Math.max(0,home.top)+16;
+    const top = viewportTop(home,steps[stepIndex])+16;
     const bottom = Math.min(overlay.clientHeight,home.bottom)-16;
     const rects = [...new Set(steps.slice(group[0]-1,group[1]).flatMap(targetsFor))].map(el=>el.getBoundingClientRect());
     const current = targets.map(el=>el.getBoundingClientRect());
@@ -187,7 +199,7 @@
       requestAnimationFrame(tick);
     });
   }
-  async function present(step, {preview=0, keep=false, groupStart=false}={}) {
+  async function present(step, {preview=0, keep=false, groupStart=false, resetTop=false}={}) {
     const token=++transition;
     if(preview) {
       setPresenting(true);
@@ -196,8 +208,8 @@
     }
     const targets=targetsFor(step);
     panel.style.maxHeight="";
-    const destination = groupStart ? groupDestination(targets,groupFor(stepIndex)) : scrollDestination(targets);
-    if ((!step.fixed && !keep && targets.length) && Math.abs(destination-homeStepElement.scrollTop)>1) {
+    const destination = resetTop ? 0 : groupStart ? groupDestination(targets,groupFor(stepIndex)) : scrollDestination(targets);
+    if ((resetTop || (!step.fixed && !keep && targets.length)) && Math.abs(destination-homeStepElement.scrollTop)>1) {
       setPresenting(true);
       // 先に暗幕を消した状態を描画してからスクロールを始める。
       await pause(70);
@@ -306,7 +318,7 @@
     }
     example.classList.toggle("hidden",!step.fallback);
     back.disabled = stepIndex === 0;
-    next.textContent = "次へ";
+    next.textContent = stepIndex === steps.length-1 ? "閉じる" : "次へ";
     next.disabled = !!step.tap;
     skip.classList.remove("hidden");
     panel.scrollTop = 0;
@@ -314,7 +326,9 @@
     session.previousStep=step;
     const groupStart = !previous || changed || groupFor(steps.indexOf(previous)) !== groupFor(stepIndex);
     const keep = !groupStart && previous?.target === step.target;
-    void present(step,{preview:stepIndex===0 && !previous?400:changed?800:0,keep,groupStart});
+    // フィルター説明から戻る場合のみ、共通機能が見える位置に戻す。
+    const resetTop = stepIndex === 5 && previous === steps[6];
+    void present(step,{preview:stepIndex===0 && !previous?400:changed?800:0,keep,groupStart,resetTop});
   }
   function advance() {
     if (!session || presenting) return;

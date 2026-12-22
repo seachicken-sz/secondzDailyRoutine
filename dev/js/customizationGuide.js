@@ -511,7 +511,15 @@
     ["簡単ラジリクだけで始める", "メッセージ入力不要、【手軽にリクエストできるタスク】をピックアップ！\n気軽にリクエストを送りたいときにおすすめです。"],
     ["放送に合わせてリクエスト", "放送に合わせて【1放送1リクエスト】になるよう自動設定！\n空いた時間にちょこちょこ応援しよう！\n※タムごとDailyを使用しないリクエストについては感知しません。\n※タスクの種別によって出現頻度が変わります。"]
   ];
-  const lastTutorialStep = modeExamples.length + 1;
+  const startTutorialStep = modeExamples.length + 1;
+  const lastTutorialStep = startTutorialStep + 1;
+  // 背景は引き続きinertとし、テーマ選択だけをガイド上の操作ボタンで許可する。
+  const themeControls = document.createElement("div");
+  themeControls.className = "task-mode-guide-theme-controls hidden";
+  themeControls.setAttribute("role", "group");
+  themeControls.setAttribute("aria-label", "テーマカラー選択");
+  tutorial?.append(themeControls);
+  const themeProxies = new Map();
   let tutorialStep = 0;
   let tutorialState = null;
   let tutorialFollowup = false;
@@ -520,8 +528,50 @@
   function tutorialTarget() {
     if (tutorialFollowup) return null;
     if (tutorialStep === 0) return document.querySelector(".routine-start-choice");
-    if (tutorialStep === lastTutorialStep) return document.getElementById("startRoutineButton");
+    if (tutorialStep === startTutorialStep) return document.getElementById("startRoutineButton");
+    if (tutorialStep === lastTutorialStep) return document.querySelector(".theme-heart-grid");
     return null;
+  }
+
+  function clearThemeControls() {
+    themeControls.classList.add("hidden");
+    themeControls.replaceChildren();
+    themeProxies.clear();
+  }
+
+  function layoutThemeControls(target, width, height) {
+    const active = !tutorialFollowup && tutorialStep === lastTutorialStep && !!target;
+    if (!active) {
+      if (themeProxies.size) clearThemeControls();
+      return;
+    }
+    themeControls.classList.remove("hidden");
+    const buttons = [...target.querySelectorAll("[data-theme-button]")];
+    for (const [source, proxy] of themeProxies) {
+      if (!buttons.includes(source)) { proxy.remove(); themeProxies.delete(source); }
+    }
+    buttons.forEach(source => {
+      let proxy = themeProxies.get(source);
+      if (!proxy) {
+        proxy = document.createElement("button");
+        proxy.type = "button";
+        proxy.className = "task-mode-guide-theme-button";
+        proxy.setAttribute("aria-label", source.getAttribute("aria-label") || source.dataset.themeButton);
+        proxy.addEventListener("click", () => {
+          if (!tutorialState || tutorialFollowup || tutorialStep !== lastTutorialStep) return;
+          applyTheme(source.dataset.themeButton);
+          layoutTutorial();
+        });
+        themeControls.append(proxy);
+        themeProxies.set(source, proxy);
+      }
+      const r = source.getBoundingClientRect();
+      const left = Math.max(0,r.left), top = Math.max(0,r.top);
+      const right = Math.min(width,r.right), bottom = Math.min(height,r.bottom);
+      proxy.classList.toggle("hidden",right<=left || bottom<=top);
+      proxy.setAttribute("aria-pressed",String(source.classList.contains("active")));
+      Object.assign(proxy.style,{left:left+"px",top:top+"px",width:(right-left)+"px",height:(bottom-top)+"px"});
+    });
   }
 
   function layoutTutorial() {
@@ -530,19 +580,27 @@
     const target = tutorialTarget();
     const width = tutorial.clientWidth;
     const height = tutorial.clientHeight;
-    const panelHeight = tutorialPanel.offsetHeight;
+    tutorialPanel.style.maxHeight = "";
+    let panelHeight = tutorialPanel.offsetHeight;
     const rect = target?.getBoundingClientRect();
     const visible = rect && rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < height;
     tutorial.classList.toggle("task-mode-guide-spotlight-active", !!visible);
+    layoutThemeControls(target, width, height);
     if (visible) {
-      const isLast = tutorialStep === lastTutorialStep;
-      const choiceRect = isLast ? document.querySelector(".routine-start-choice")?.getBoundingClientRect() : null;
+      const isStart = tutorialStep === startTutorialStep;
+      const choiceRect = isStart ? document.querySelector(".routine-start-choice")?.getBoundingClientRect() : null;
       // 開始ボタンは右側のプルダウンと重なっているため、境界で切る。
       const left = Math.max(0, rect.left);
       const top = Math.max(4, rect.top - 4);
-      const right = Math.min(width, isLast && choiceRect?.width > 0 ? choiceRect.left : rect.right);
+      const right = Math.min(width, isStart && choiceRect?.width > 0 ? choiceRect.left : rect.right);
       const bottom = Math.min(height - 4, rect.bottom + 4);
       Object.assign(spotlight.style, { left: left + "px", top: top + "px", width: (right - left) + "px", height: (bottom - top) + "px" });
+      if (tutorialStep === lastTutorialStep) {
+        // 色ボタンが案内パネルで隠れないよう、広い側へパネルを置く。
+        const available = Math.max(top-24,height-bottom-24);
+        if (available > 0) tutorialPanel.style.maxHeight = available+"px";
+        panelHeight = tutorialPanel.offsetHeight;
+      }
       const below = bottom + 12;
       const above = top - panelHeight - 12;
       const panelTop = below + panelHeight <= height - 12 ? below :
@@ -615,6 +673,9 @@
           renderTutorial(true);
         });
       });
+    } else if (tutorialStep === lastTutorialStep) {
+      tutorialTitle.textContent = "テーマカラーの変更";
+      addTutorialCopy(tutorialCopy, "タップでテーマカラーを好きな色に設定できます。\n好きな色で楽しく応援しましょう！");
     } else {
       tutorialTitle.textContent = tutorialStep === 0 ? "タスクモードの切り替え方" : "タスクモードの使い方";
       addTutorialCopy(tutorialCopy, tutorialStep === 0
@@ -622,14 +683,20 @@
         : "モードを選んだらボタンを押して始めるだけ！\nご自身のスタイルに合わせて無理なく応援！");
     }
     tutorialBack.disabled = tutorialStep === 0;
-    tutorialNext.textContent = tutorialStep === lastTutorialStep ? "閉じる" : "次へ";
+    tutorialNext.textContent = "次へ";
+    tutorialNext.disabled = false;
     tutorialSkip.classList.toggle("hidden", tutorialStep === lastTutorialStep);
     if (!focusChoice) tutorialPanel.scrollTop = 0;
     const target = tutorialTarget();
     if (target) {
       const rect = target.getBoundingClientRect();
       const home = homeStepElement.getBoundingClientRect();
-      const top = Math.max(0, home.top), bottom = Math.min(tutorial.clientHeight, home.bottom);
+      let top = Math.max(0, home.top);
+      const bottom = Math.min(tutorial.clientHeight, home.bottom);
+      if (tutorialStep === lastTutorialStep) {
+        const menu = document.getElementById("homeMenuButton")?.getBoundingClientRect();
+        if (menu?.height > 0) top = Math.max(top, menu.bottom+8);
+      }
       let delta = 0;
       if (rect.height > bottom-top) {
         if (rect.top >= bottom || rect.bottom <= top) delta = rect.top-top;
@@ -685,6 +752,7 @@
     window.removeEventListener("scroll", queueTutorialLayout, true);
     window.visualViewport?.removeEventListener("resize", queueTutorialLayout);
     tutorial.classList.add("hidden");
+    clearThemeControls();
     saved.inert.forEach(el => { el.inert = false; });
     saved.views.forEach(([el, hidden]) => el.classList.toggle("hidden", hidden));
     saved.modeClasses.forEach(([name, enabled]) => homeStepElement.classList.toggle(name, enabled));
