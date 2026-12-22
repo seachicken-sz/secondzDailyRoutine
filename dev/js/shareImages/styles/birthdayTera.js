@@ -7,20 +7,38 @@ async function renderBirthdayTera({canvas, ctx, theme, themeKey, tasks, userName
     loadShareImageAsset(assetDir + "watercolor.PNG")
   ]);
 
+  // CanvasはCSSフォントを自動で待たないため、描画前にタイトル書体を読み込む。
+  if (document.fonts) {
+    await document.fonts.load('400 104px "Allura"', "Task complete!").catch(() => []);
+  }
+
   const w = CANVAS_WIDTH, x = 112, y = 222, pw = w - 224;
   const row = 76, ph = 88 + tasks.length * row, bottom = y + ph;
   canvas.width = w;
   canvas.height = Math.max(MIN_CANVAS_HEIGHT, bottom + 330);
   const h = canvas.height;
-  const sky = "#6baed4";
-  const accent = themeKey === "white" ? "#ffffff" : (theme?.main || sky);
+  const sky = "#C5E0ED";
+  // 143専用の淡色パレット。通常の共有画像テーマには影響させない。
+  const accentColors = {
+    normal: "#C9E9E1",
+    red: "#EBA6AD",
+    purple: "#D4C4E8",
+    green: "#BEDDC9",
+    sky: "#D5EAF5",
+    lime: "#E4EFBD",
+    pink: "#F2C9DC",
+    white: "#E5F3FA",
+    blue: "#B5C9ED",
+    orange: "#F5D0B3"
+  };
+  const accent = accentColors[themeKey] || sky;
   const font = '"Zen Maru Gothic", sans-serif';
 
   // 水色のベース。長いタスクリストでも水彩素材は縦に引き伸ばさない。
   const base = ctx.createLinearGradient(0, 0, w * .25, h);
-  base.addColorStop(0, "#78a9c9");
-  base.addColorStop(.5, "#a6cde3");
-  base.addColorStop(1, "#80b1d0");
+  base.addColorStop(0, "#B8D9E9");
+  base.addColorStop(.5, sky);
+  base.addColorStop(1, "#B8D9E9");
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, w, h);
 
@@ -38,8 +56,10 @@ async function renderBirthdayTera({canvas, ctx, theme, themeKey, tasks, userName
     for (let i = 0; i < pixels.data.length; i += 4) {
       if (!pixels.data[i + 3]) continue;
       const light = pixels.data[i] * .2126 + pixels.data[i + 1] * .7152 + pixels.data[i + 2] * .0722;
-      const strength = .32 + .68 * Math.min(1, Math.max(0, (255 - light) / 66));
-      for (let c = 0; c < 3; c++) pixels.data[i + c] = Math.round(255 - (255 - rgb[c]) * strength);
+      // 指定パステル色に近い色味を保ち、濃い絵の具の部分だけ少し深くする。
+      const strength = .80 + .20 * Math.min(1, Math.max(0, (255 - light) / 66));
+      const shade = 1 - Math.max(0, 224 - light) / 500;
+      for (let c = 0; c < 3; c++) pixels.data[i + c] = Math.round((255 - (255 - rgb[c]) * strength) * shade);
     }
     lc.putImageData(pixels, 0, 0);
     return layer;
@@ -65,7 +85,7 @@ async function renderBirthdayTera({canvas, ctx, theme, themeKey, tasks, userName
 
     // 余白やタスク数に合わせて水彩を重ね、継ぎ目を重ね合わせる。
     wash(blueWash, -360, -320, 1330, .8, true);
-    wash(accentWash, 285, -200, 1320, themeKey === "white" ? .45 : .84);
+    wash(accentWash, 285, -200, 1320, .84);
     for (let top = 350, i = 0; top < h - 260; top += 620, i++) {
       const left = i % 2 === 0;
       wash(left ? blueWash : accentWash, left ? -380 : 220, top, 1260, .72, !left);
@@ -97,7 +117,7 @@ async function renderBirthdayTera({canvas, ctx, theme, themeKey, tasks, userName
   ctx.fillStyle = "#ffffff";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = '400 72px Georgia, "Times New Roman", serif';
+  ctx.font = '400 104px "Allura", "Caveat", cursive';
   ctx.shadowColor = "rgba(34, 69, 95, .65)";
   ctx.shadowBlur = 8;
   ctx.shadowOffsetY = 2;
