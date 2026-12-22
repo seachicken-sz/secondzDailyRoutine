@@ -17,7 +17,7 @@ async function renderBirthdayTera({canvas, ctx, theme, themeKey, tasks, userName
   canvas.width = w;
   canvas.height = Math.max(MIN_CANVAS_HEIGHT, bottom + 330);
   const h = canvas.height;
-  const sky = "#C5E0ED";
+  const sky = "#6baed4";
   // 143専用の淡色パレット。通常の共有画像テーマには影響させない。
   const accentColors = {
     normal: "#C9E9E1",
@@ -36,9 +36,9 @@ async function renderBirthdayTera({canvas, ctx, theme, themeKey, tasks, userName
 
   // 水色のベース。長いタスクリストでも水彩素材は縦に引き伸ばさない。
   const base = ctx.createLinearGradient(0, 0, w * .25, h);
-  base.addColorStop(0, "#B8D9E9");
-  base.addColorStop(.5, sky);
-  base.addColorStop(1, "#B8D9E9");
+  base.addColorStop(0, "#78a9c9");
+  base.addColorStop(.5, "#a6cde3");
+  base.addColorStop(1, "#80b1d0");
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, w, h);
 
@@ -56,10 +56,9 @@ async function renderBirthdayTera({canvas, ctx, theme, themeKey, tasks, userName
     for (let i = 0; i < pixels.data.length; i += 4) {
       if (!pixels.data[i + 3]) continue;
       const light = pixels.data[i] * .2126 + pixels.data[i + 1] * .7152 + pixels.data[i + 2] * .0722;
-      // 指定パステル色に近い色味を保ち、濃い絵の具の部分だけ少し深くする。
-      const strength = .80 + .20 * Math.min(1, Math.max(0, (255 - light) / 66));
-      const shade = 1 - Math.max(0, 224 - light) / 500;
-      for (let c = 0; c < 3; c++) pixels.data[i + c] = Math.round((255 - (255 - rgb[c]) * strength) * shade);
+      // 黒・グレーを混ぜず、白と指定色の間だけで水彩の濃淡を作る。
+      const strength = .32 + .68 * Math.min(1, Math.max(0, (255 - light) / 66));
+      for (let c = 0; c < 3; c++) pixels.data[i + c] = Math.round(255 - (255 - rgb[c]) * strength);
     }
     lc.putImageData(pixels, 0, 0);
     return layer;
@@ -85,13 +84,13 @@ async function renderBirthdayTera({canvas, ctx, theme, themeKey, tasks, userName
 
     // 余白やタスク数に合わせて水彩を重ね、継ぎ目を重ね合わせる。
     wash(blueWash, -360, -320, 1330, .8, true);
-    wash(accentWash, 285, -200, 1320, .84);
+    wash(accentWash, 285, -200, 1320, .96);
     for (let top = 350, i = 0; top < h - 260; top += 620, i++) {
       const left = i % 2 === 0;
       wash(left ? blueWash : accentWash, left ? -380 : 220, top, 1260, .72, !left);
       wash(left ? accentWash : blueWash, left ? 480 : -540, top + 155, 1140, .65, left);
     }
-    wash(accentWash, -460, h - 650, 1370, .85, true);
+    wash(accentWash, -460, h - 650, 1370, .96, true);
     wash(blueWash, 400, h - 440, 1100, .7);
   } else {
     // 素材の読み込みに失敗しても、選択カラーとタスクは表示する。
