@@ -69,6 +69,8 @@ async function initializeMyCustom() {
       label.append(input, text);
       list.append(label);
       input.addEventListener("change", () => {
+        // かんたんカスタマイズなど、他の画面での設定変更も反映する。
+        const selected = new Set(loadMyCustomIds());
         if (input.checked) selected.add(item.id);
         else selected.delete(item.id);
         try {

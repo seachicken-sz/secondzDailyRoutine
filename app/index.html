@@ -22,7 +22,7 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Darumadrop+One&family=Hachi+Maru+Pop&family=Klee+One:wght@400;600&family=Yomogi&family=Zen+Kurenaido&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Caveat:wght@400;500;600;700&family=Darumadrop+One&family=Hachi+Maru+Pop&family=Klee+One:wght@400;600&family=Yomogi&family=Zen+Kurenaido&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simplebar/6.2.5/simplebar.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
   
@@ -38,6 +38,7 @@
   <!--CSS読み込み-->
   <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./css/style.css") + '">');</script>
   <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./css/modal.css") + '">');</script>
+  <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./css/customizationGuide.css") + '">');</script>
   <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./css/home.css") + '">');</script>
   <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./css/task.css") + '">');</script>
   <script>document.write('<link rel="stylesheet" href="' + tamugotoFreshAssetUrl("./css/utility.css") + '">');</script>
@@ -1485,6 +1486,66 @@
 
   <!--設定-->
   <!--設定モーダル-->
+<div id="customizationGuideModal" class="modal-overlay hidden">
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="customizationGuideTitle">
+    <div class="modal-header">
+      <p id="customizationGuideProgress" aria-live="polite"></p>
+      <h2 id="customizationGuideTitle" tabindex="-1">かんたんカスタマイズ</h2>
+    </div>
+    <div id="customizationGuideBody" class="modal-body"></div>
+  </div>
+</div>
+
+<div id="tutorialPickerModal" class="modal-overlay hidden">
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="tutorialPickerTitle">
+    <div class="modal-header"><h2 id="tutorialPickerTitle" tabindex="-1">チュートリアルを見る</h2></div>
+    <div class="modal-body">
+      <p class="customization-guide-copy">タムごとDailyの便利な使い方をチェック！</p>
+      <div id="tutorialPickerList" class="setting-modal-index"></div>
+      <button type="button" class="secondary-button" id="tutorialPickerBack">戻る</button>
+    </div>
+  </div>
+</div>
+
+<div id="taskModeGuide" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="taskModeGuideTitle" aria-describedby="taskModeGuideCopy">
+  <div id="taskModeGuideSpotlight" aria-hidden="true"></div>
+  <section id="taskModeGuidePanel">
+    <div class="task-mode-guide-header">
+      <p id="taskModeGuideProgress" aria-live="polite"></p>
+      <button id="taskModeGuideSkip" type="button">スキップ</button>
+    </div>
+    <h2 id="taskModeGuideTitle" tabindex="-1">タスクモードの使い方</h2>
+    <div id="taskModeGuideChoices" class="hidden"></div>
+    <div id="taskModeGuideCopy"></div>
+    <div class="task-mode-guide-actions">
+      <button id="taskModeGuideBack" type="button" class="secondary-button">戻る</button>
+      <button id="taskModeGuideNext" type="button" class="primary-button">次へ</button>
+    </div>
+  </section>
+</div>
+
+<div id="checkModeGuide" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="checkModeGuideTitle" aria-describedby="checkModeGuideCopy">
+  <svg id="checkModeGuideShade" aria-hidden="true" width="100%" height="100%">
+    <defs><mask id="checkModeGuideMask" maskUnits="userSpaceOnUse"><rect width="100%" height="100%" fill="white"></rect><g id="checkModeGuideCutouts"></g></mask></defs>
+    <rect width="100%" height="100%" fill="rgba(0,0,0,.72)" mask="url(#checkModeGuideMask)"></rect>
+  </svg>
+  <button id="checkModeGuideTarget" type="button" class="hidden" aria-label="案内されたボタンをタップ"></button>
+  <section id="checkModeGuidePanel">
+    <div class="task-mode-guide-header">
+      <p id="checkModeGuideProgress" aria-live="polite"></p>
+      <button id="checkModeGuideSkip" type="button" class="check-mode-guide-skip">スキップ</button>
+    </div>
+    <h2 id="checkModeGuideTitle" tabindex="-1">便利なチェックモードの使い方</h2>
+    <div id="checkModeGuideCopy"></div>
+    <div id="checkModeGuideDetails" class="hidden"></div>
+    <div id="checkModeGuideExample" class="hidden"></div>
+    <div class="task-mode-guide-actions">
+      <button id="checkModeGuideBack" type="button" class="secondary-button">戻る</button>
+      <button id="checkModeGuideNext" type="button" class="primary-button">次へ</button>
+    </div>
+  </section>
+</div>
+
 <div id="settingModal" class="modal-overlay hidden">
   <div class="modal-content setting-modal-content" role="dialog" aria-modal="true" aria-labelledby="settingModalTitle">
     <div class="modal-header">
@@ -1494,10 +1555,12 @@
 
     <div class="modal-body setting-modal-body">
       <nav id="settingModalIndex" class="setting-modal-index" aria-label="設定項目">
-        <button type="button" class="setting-modal-index-item" data-setting-open="push"><span class="setting-modal-index-icon"><i class="bi bi-bell"></i></span><span class="setting-modal-index-text"><span class="setting-modal-index-title"><strong>プッシュ通知設定</strong><span class="setting-modal-index-status is-off" data-setting-status="push" aria-label="プッシュ通知設定 OFF">OFF</span></span><small>リマインド通知の時刻・ON/OFFの設定</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-        <button type="button" class="setting-modal-index-item" data-setting-open="select"><span class="setting-modal-index-icon"><i class="bi bi-ui-checks-grid"></i></span><span class="setting-modal-index-text"><span class="setting-modal-index-title"><strong>セレクトモード設定</strong><span class="setting-modal-index-status is-off" data-setting-status="select" aria-label="セレクトモード設定 OFF">OFF</span></span><small>「応援を始める」で進むタスクを選ぶ</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-        <section class="setting-modal-index-group" aria-labelledby="myCustomIndexHeading">
-          <h3 id="myCustomIndexHeading" class="setting-modal-index-heading">マイカスタム</h3>
+        <button type="button" id="openCustomizationGuideButton" class="setting-modal-index-item hidden"><span class="setting-modal-index-icon"><i class="bi bi-magic"></i></span><span class="setting-modal-index-text"><strong>かんたんカスタマイズ</strong><small>質問に答えて応援スタイルを設定</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+        <button type="button" id="openTaskModeGuideButton" class="setting-modal-index-item hidden"><span class="setting-modal-index-icon"><i class="bi bi-question-circle"></i></span><span class="setting-modal-index-text"><strong>チュートリアルを見る</strong><small>タムごとDailyの便利な使い方をチェック！</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+        <section class="setting-modal-index-group" aria-labelledby="settingsIndexHeading">
+          <h3 id="settingsIndexHeading" class="setting-modal-index-heading">設定</h3>
+          <button type="button" class="setting-modal-index-item" data-setting-open="push"><span class="setting-modal-index-icon"><i class="bi bi-bell"></i></span><span class="setting-modal-index-text"><span class="setting-modal-index-title"><strong>プッシュ通知設定</strong><span class="setting-modal-index-status is-off" data-setting-status="push" aria-label="プッシュ通知設定 OFF">OFF</span></span><small>リマインド通知の時刻・ON/OFFの設定</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+          <button type="button" class="setting-modal-index-item" data-setting-open="select"><span class="setting-modal-index-icon"><i class="bi bi-ui-checks-grid"></i></span><span class="setting-modal-index-text"><span class="setting-modal-index-title"><strong>セレクトモード設定</strong><span class="setting-modal-index-status is-off" data-setting-status="select" aria-label="セレクトモード設定 OFF">OFF</span></span><small>「応援を始める」で進むタスクを選ぶ</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
           <button type="button" class="setting-modal-index-item" data-setting-open="custom"><span class="setting-modal-index-icon"><i class="bi bi-person-gear"></i></span><span class="setting-modal-index-text"><span class="setting-modal-index-title"><strong>加入サービス・追加タスク</strong><span class="setting-modal-index-status is-off" data-setting-status="custom" aria-label="加入サービス・追加タスク OFF">OFF</span></span><small>加入サービスに合わせてタスクを追加</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
           <button type="button" class="setting-modal-index-item" data-setting-open="bgm"><span class="setting-modal-index-icon"><i class="bi bi-headphones"></i></span><span class="setting-modal-index-text"><span class="setting-modal-index-title"><strong>Spotify設定</strong><span class="setting-modal-index-status is-off" data-setting-status="bgm" aria-label="Spotify設定 OFF">OFF</span></span><small>タスク中に聴ける音楽の設定</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
           <button type="button" class="setting-modal-index-item" data-setting-open="usen"><span class="setting-modal-index-icon"><i class="bi bi-music-note-list"></i></span><span class="setting-modal-index-text"><span class="setting-modal-index-title"><strong>USEN推しリク設定</strong><span class="setting-modal-index-status is-off" data-setting-status="usen" aria-label="USEN推しリク設定 OFF">OFF</span></span><small>USEN推し活リクエストの設定</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
@@ -1814,7 +1877,7 @@
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./js/shareImages/shareImageThemes.js") + '" defer><' + '/script>');</script>
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./js/shareImages/shareImageUtils.js") + '" defer><' + '/script>');</script>
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./js/shareImages/styles/birthdaySo.js?v=20261126-24") + '" defer><' + '/script>');</script>
-<script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./js/shareImages/styles/birthdayTera.js?v=20261126-27") + '" defer><' + '/script>');</script>
+<script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./js/shareImages/styles/birthdayTera.js?v=20261223-3") + '" defer><' + '/script>');</script>
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./js/shareImages/index.js?v=20261126-24") + '" defer><' + '/script>');</script>
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./js/shareImages/shareImage.js?v=20261126-28") + '" defer><' + '/script>');</script>
 <!-- 遷移・初期化 -->
@@ -1842,6 +1905,8 @@
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./onair/onairMode.js") + '" defer><' + '/script>');</script>
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./js/rewardCard.js") + '" defer><' + '/script>');</script>
 <!-- 起動 -->
+<script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./js/checkModeGuide.js") + '" defer><' + '/script>');</script>
+<script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./js/customizationGuide.js") + '" defer><' + '/script>');</script>
 <script>document.write('<scr' + 'ipt src="' + tamugotoFreshAssetUrl("./js/app.js") + '" defer><' + '/script>');</script>
 <script>
   (function() {

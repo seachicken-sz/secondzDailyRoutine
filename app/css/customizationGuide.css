@@ -1,0 +1,453 @@
+#customizationGuideModal .modal-content {
+  width: min(100%, 440px);
+}
+#customizationGuideModal .modal-header {
+  display: block;
+}
+#customizationGuideTitle {
+  font-size: 1.12rem;
+}
+#customizationGuideProgress {
+  margin: 0 0 5px;
+  color: var(--color-brand);
+  font-size: .8rem;
+  font-weight: 700;
+}
+#customizationGuideProgress:empty {
+  display: none;
+}
+#customizationGuideBody h3 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+.customization-guide-copy {
+  margin: 0 0 12px;
+  line-height: 1.65;
+}
+.customization-guide-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 18px;
+  border-top: 1px solid var(--color-border-light);
+  padding-top: 10px;
+}
+.customization-guide-nav .secondary-button {
+  padding: 8px;
+  font-size: .85rem;
+  width: auto;
+  flex: 1;
+}
+.customization-guide-select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: var(--radius-button);
+  font-size: 16px;
+}
+.customization-guide-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.customization-guide-chip {
+  border: 1px solid var(--color-brand-border);
+  border-radius: 20px;
+  background: var(--color-brand-soft);
+  color: var(--color-text);
+  padding: 7px 10px;
+  font-size: .88rem;
+}
+.customization-guide-error {
+  color: var(--color-error, #b32424);
+  font-size: .9rem;
+}
+#customizationGuideModal button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+#customizationGuideBody a.secondary-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+}
+#taskModeGuide {
+  z-index: 1100;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  background: rgba(0, 0, 0, .504);
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+#taskModeGuide.task-mode-guide-spotlight-active {
+  background: transparent;
+}
+#taskModeGuideSpotlight {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  border-radius: 12px;
+  box-shadow: 0 0 0 200vmax rgba(0, 0, 0, .504);
+}
+#taskModeGuide.task-mode-guide-spotlight-active #taskModeGuideSpotlight {
+  display: block;
+}
+#taskModeGuidePanel {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 420px);
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--color-page-bg, #fff);
+  color: var(--color-text, #222);
+  box-shadow: var(--shadow-modal);
+}
+#taskModeGuideProgress {
+  margin: 0 0 5px;
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--color-brand);
+}
+#taskModeGuideTitle {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+#taskModeGuideCopy {
+  margin: 12px 0;
+  line-height: 1.65;
+  font-size: .95rem;
+}
+#taskModeGuideChoices {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface, #fff);
+  padding: 4px;
+}
+.task-mode-guide-choice {
+  padding: 9px 8px;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  font-size: .87rem;
+  line-height: 1.4;
+  opacity: .6;
+}
+.task-mode-guide-choice.is-highlighted {
+  opacity: 1;
+  font-weight: 700;
+  background: var(--color-brand-soft);
+  border-color: var(--color-brand);
+}
+.task-mode-guide-actions {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+.task-mode-guide-actions button {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  padding: 8px 4px;
+  font-size: .85rem;
+}
+.task-mode-guide-actions button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+/* 設定の入口と、カスタマイズ案内の主操作を統一。 */
+#settingModal #openCustomizationGuideButton {
+  background: var(--color-brand-soft);
+  background: color-mix(in srgb, var(--color-brand) 12%, var(--color-surface));
+  border-color: var(--color-brand);
+}
+#customizationGuideBody .customization-guide-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+#customizationGuideBody .customization-guide-actions > button {
+  width: 100%;
+}
+#tutorialPickerModal .modal-content {
+  width: min(100%, 440px);
+}
+
+/* チュートリアルのナビゲーションと説明の安定した高さ。 */
+.task-mode-guide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  margin-bottom: 4px;
+}
+#taskModeGuideProgress { margin: 0; }
+#taskModeGuideSkip {
+  border: 0;
+  padding: 5px 2px 5px 10px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: .75rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+#taskModeGuidePanel.is-mode-example #taskModeGuideTitle,
+#taskModeGuidePanel.is-mode-example #taskModeGuideCopy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.task-mode-guide-variant {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.task-mode-guide-variant.is-inactive { visibility: hidden; }
+#taskModeGuideCopy {
+  min-height: 6.6em;
+  min-height: 4lh;
+}
+.task-mode-guide-line {
+  display: block;
+  min-height: 1lh;
+}
+.task-mode-guide-line:empty { min-height: 1.65em; }
+.task-mode-guide-line strong {
+  font-weight: 700;
+  color: var(--color-accent-text, var(--color-brand));
+}
+.task-mode-guide-note {
+  font-size: .85em;
+  line-height: 1.55;
+}
+.task-mode-guide-choice {
+  display: block;
+  width: 100%;
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.task-mode-guide-choice:focus-visible,
+#taskModeGuideSkip:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+.task-mode-guide-actions button { flex: 1 1 0; }
+
+/* チェックモードガイド：実際の画面を覆う操作案内。 */
+#checkModeGuide {
+  z-index: 1100;
+  padding: 0;
+  display: block;
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+#checkModeGuideShade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#checkModeGuideTarget {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+#checkModeGuidePanel {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 420px);
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--color-page-bg, #fff);
+  color: var(--color-text, #222);
+  box-shadow: var(--shadow-modal);
+}
+#checkModeGuideProgress {
+  margin: 0;
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--color-brand);
+}
+.check-mode-guide-skip {
+  border: 0;
+  padding: 5px 2px 5px 10px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: .75rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+#checkModeGuideTitle {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+#checkModeGuideCopy {
+  white-space: pre-line;
+  margin: 12px 0;
+  line-height: 1.65;
+  font-size: .95rem;
+}
+#checkModeGuideDetails {
+  display: grid;
+  gap: 10px;
+}
+.check-mode-guide-detail {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+}
+.check-mode-guide-detail > i {
+  flex: 0 0 24px;
+  color: var(--color-accent-text, var(--color-brand));
+  font-size: 1.2rem;
+}
+.check-mode-guide-detail p {
+  margin: 4px 0 0;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+#checkModeGuideExample {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--color-brand-border);
+  border-radius: 10px;
+  background: var(--color-brand-soft);
+}
+#checkModeGuideExample > i { color: var(--color-accent-text, var(--color-brand)); }
+#checkModeGuideExample > small { margin-left: auto; color: var(--color-text-muted); }
+#checkModeGuideTarget:focus-visible,
+.check-mode-guide-skip:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+/* モード移動・スクロール中は画面だけを見せる。背景操作は引き続き無効。 */
+#checkModeGuide.is-presenting #checkModeGuideShade,
+#checkModeGuide.is-presenting #checkModeGuidePanel,
+#checkModeGuide.is-presenting #checkModeGuideTarget {
+  visibility: hidden;
+  pointer-events: none;
+}
+#checkModeGuideNext:disabled { opacity: .45; cursor: default; }
+
+/* TVerの実際の操作欄と同じサイズ・枠線の、操作しない説明用の見本。 */
+#checkModeGuideDetails.is-button-details { gap: 8px; }
+.check-mode-guide-button-label { display: flex; align-items: center; gap: 8px; }
+.check-mode-guide-tver-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 32px;
+  border: 1px solid var(--color-border, #ddd);
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+}
+.check-mode-guide-button-detail p {
+  margin: 3px 0 0;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+@media (max-width: 375px) {
+  .check-mode-guide-tver-button { width: 26px; }
+}
+#taskModeGuideProgress:empty { display: none; }
+
+/* チュートリアルの暗幕を従来の70%にし、画面位置を維持したまま視線を誘導する。 */
+#checkModeGuideShade > rect { fill: rgba(0, 0, 0, .504); }
+#checkModeGuideCutouts rect { transition: x 180ms ease, y 180ms ease, width 180ms ease, height 180ms ease; }
+#taskModeGuideSpotlight { transition: left 180ms ease, top 180ms ease, width 180ms ease, height 180ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  #checkModeGuideCutouts rect, #taskModeGuideSpotlight { transition: none; }
+}
+
+/* テーマカラーだけは実際のボタンと同じ位置で操作できるようにする。 */
+.task-mode-guide-theme-controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.task-mode-guide-theme-button {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.task-mode-guide-theme-button:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+#taskModeGuidePanel { z-index: 2; }
+
+/* かんたんカスタマイズ内だけの強調と共通文章設定 */
+.customization-guide-emphasis {
+  color: var(--color-brand);
+  font-weight: 700;
+}
+.customization-guide-button-subtext {
+  display: block;
+  color: var(--color-text-muted, #777);
+  font-size: .75rem;
+  font-weight: 400;
+  margin-top: 3px;
+}
+#customizationGuideBody #requestTextSettingSection {
+  margin: 12px 0;
+  min-width: 0;
+}
+#customizationGuideBody #requestTextSettingForm {
+  flex: none;
+  grid-template-rows: auto;
+}
+#customizationGuideBody #requestTextCandidateList,
+#customizationGuideBody #requestTextLocalSettings {
+  max-height: 42svh;
+}
+#customizationGuideBody [data-setting-save-close].hidden {
+  display: none;
+}
+
+#customizationGuideTitle { display: block; }
+.customization-guide-subtext-button { display: flex; flex-direction: column; align-items: center; gap: 0; }

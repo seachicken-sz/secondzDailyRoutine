@@ -113,9 +113,9 @@ function formatRadioRequestText(template, songName) {
   return template.replaceAll(/musicname|［曲名］/g, () => songName);
 }
 
-async function openRequestTextSettings() {
+async function openRequestTextSettings(localCodes) {
   requestTextSettingsUi ??= bindRequestTextSettings();
-  await requestTextSettingsUi.open();
+  await requestTextSettingsUi.open(localCodes);
 }
 
 function bindRequestTextSettings() {
@@ -134,6 +134,7 @@ function bindRequestTextSettings() {
   const editor = document.getElementById("requestTextEditor");
   const saveCloseButton = form.querySelector("[data-setting-save-close]");
   let items = new Map();
+  let previewLocalCodes;
   const tokenEditor = bindRadioRequestTokenEditor(editor, saveEditorText);
   let fixedText = "";
   let presets = [];
@@ -179,7 +180,7 @@ function bindRequestTextSettings() {
 
   function setOptionLabel(option) {
     if (isLocalRequestText(items.get(option.value))) {
-      option.textContent = getLocalRequestTextLabel(items.get(option.value)["request-type"]);
+      option.textContent = getLocalRequestTextLabel(items.get(option.value)["request-type"], previewLocalCodes);
       return;
     }
     const item = items.get(option.value);
@@ -196,7 +197,7 @@ function bindRequestTextSettings() {
     localSettings.classList.toggle("hidden", !local);
     form.classList.toggle("is-local-request-text", local);
     if (local) {
-      localSettings.replaceChildren(createLocalRequestTextEditor(item["request-type"], getEnabledLocalItemsForType(item["request-type"]), status));
+      localSettings.replaceChildren(createLocalRequestTextEditor(item["request-type"], getEnabledLocalItemsForType(item["request-type"], previewLocalCodes), status));
       saveCloseButton.disabled = false;
       status.textContent = "";
       return;
@@ -278,7 +279,9 @@ function bindRequestTextSettings() {
     tokenEditor.insertSong();
   });
   return {
-    async open() {
+    async open(localCodes) {
+      previewLocalCodes = localCodes;
+      saveCloseButton.disabled = false;
       const previousProgram = program.value;
       form.classList.add("hidden");
       status.textContent = "読み込み中…";
@@ -288,8 +291,8 @@ function bindRequestTextSettings() {
         status.textContent = "番組を読み込めませんでした。設定を開き直してください。";
         return;
       }
-      items = new Map(state.dailyGroups.flatMap((group) => group.items)
-        .filter(item => isCustomizableRadioRequest(item) && (!isLocalRequestText(item) || isEnabledLocalItem(item)))
+      items = new Map((localCodes === undefined ? state.dailyGroups : composeDailyGroups(localCodes)).flatMap((group) => group.items)
+        .filter(item => isCustomizableRadioRequest(item) && (!isLocalRequestText(item) || isEnabledLocalItem(item, localCodes)))
         .map((item) => [getRadioRequestTextSettingKey(item), item]));
       if (!items.size) {
         status.textContent = "設定できる番組がありません。";

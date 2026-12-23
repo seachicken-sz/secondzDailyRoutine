@@ -130,6 +130,7 @@ function setUsenModeEnabled(enabled) {
   syncHomeModeButtons();
   if(enabled&&wasHidden) {
     usenModeSetTab(usenModeTab);
+    homeStepElement.scrollTo({ top: 0, behavior: "instant" });
     if(typeof sendCheckModeLog==="function")void sendCheckModeLog("usen","open");
     void usenModeLoad();
   }

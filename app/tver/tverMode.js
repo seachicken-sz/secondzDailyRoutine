@@ -163,6 +163,7 @@ function initializeHomeModeNavigation() {
   });
 }
 function showNormalHomeMode() {
+  const returningHome = document.getElementById("normalHomeContent")?.classList.contains("hidden");
   document.getElementById("normalHomeContent")?.classList.remove("hidden");
   document.getElementById("tverModeContent")?.classList.add("hidden");
   document.getElementById("dreamPassModeContent")?.classList.add("hidden");
@@ -170,6 +171,7 @@ function showNormalHomeMode() {
   document.getElementById("radioModeContent")?.classList.add("hidden");
   homeStepElement.classList.remove("tver-mode-active", "dream-pass-mode-active", "usen-mode-active", "radio-mode-active");
   syncHomeModeButtons();
+  if (returningHome) queueMicrotask(() => window.tamugotoCustomization?.onHome());
 }
 
 function initializeTverMode() {
@@ -255,6 +257,7 @@ function setTverModeEnabled(enabled) {
   toggle.title = enabled ? "通常モードに戻る" : "TVerモードに切り替え";
   syncHomeModeButtons();
   if (enabled) {
+    if (wasHidden) homeStepElement.scrollTo({ top: 0, behavior: "instant" });
     if (wasHidden && typeof sendCheckModeLog === "function")
       void sendCheckModeLog("tver", "open");
     loadAndRenderTverMode();

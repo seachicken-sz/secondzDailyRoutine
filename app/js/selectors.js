@@ -46,6 +46,7 @@ function selectRequestSong(song) {
 
   if (selectedRequestSongNameElement) {
     selectedRequestSongNameElement.textContent = song.name;
+
   }
 
   if (selectedRequestSongAreaElement) {
