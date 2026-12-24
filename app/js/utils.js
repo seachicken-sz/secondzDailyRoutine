@@ -443,6 +443,48 @@ function openExternalTaskUrl(url) {
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
+// コピーができない場合も、手動コピーのうえで外部ページを開けるようにする。
+async function copyTaskTextOrConfirm(copyText) {
+  try {
+    await navigator.clipboard.writeText(copyText);
+    return true;
+  } catch (error) {
+    console.error(error);
+    return window.confirm("リクエスト文章を自動でコピーできませんでした。\n手動でコピーする場合はキャンセルし、文章をコピーしてからもう一度「ページを開く」を押してください。\n\n自動コピーせずにページを開きますか？");
+  }
+}
+
+// デイリー実行・ホームタスク用。別タブがブロックされた場合は同じ画面で開く。
+// 遷移要求を発行できた場合だけ true を返す（遷移先の読み込み完了ではない）。
+function tryOpenExternalTaskUrl(url) {
+  if (!/^(https?:\/\/|mailto:)/i.test(String(url || ""))) return false;
+
+  if (!/^mailto:/i.test(url) && !isStandaloneMode()) {
+    let tab = null;
+    try {
+      // noopener 指定時は成功しても null が返ることがあるため、
+      // 空のタブを取得して opener を切り離してから遷移する。
+      tab = window.open("about:blank", "_blank");
+      if (tab && !tab.closed) {
+        tab.opener = null;
+        tab.location.replace(url);
+        return true;
+      }
+    } catch (error) {
+      console.warn("別タブでの遷移失敗", error);
+      try { tab?.close(); } catch (closeError) { console.warn(closeError); }
+    }
+  }
+
+  try {
+    location.href = url;
+    return true;
+  } catch (error) {
+    console.error("外部ページへの遷移失敗", error);
+    return false;
+  }
+}
+
 // ==================================================
 // Utils: UI補助
 // ==================================================
