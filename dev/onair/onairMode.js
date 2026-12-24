@@ -278,7 +278,7 @@ function usenModeRenderRanks() {
 let radioModeItems = [];
 let radioModeRequest = 0;
 let radioModeLoaded = false;
-const RADIO_MODE_DISPLAY_MS = 7 * 86400000;
+const RADIO_MODE_DISPLAY_MS = 30 * 86400000;
 function getRecentRadioModeItems(now = Date.now()) {
   return radioModeItems.filter(item => {
     const age = now - Date.parse(item.onairAt);

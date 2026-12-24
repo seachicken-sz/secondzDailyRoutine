@@ -66,7 +66,7 @@
     { mode: "onair", tab: "ranking", title: "オンエア実績", copy: "次はオンエア実績を見てみましょう。", fixed: true },
     { mode: "onair", tab: "ranking", title: "オンエア実績", clearMenu: true, target: "#onairUsenResults", copy: "USEN推し活リクエストの前週・前日・現在の順位をチェック！" },
     { mode: "onair", tab: "ranking", title: "オンエア実績", clearMenu: true, target: "#onairUsenResults", copy: "過去の順位の推移などは「詳しく見る」ボタンから確認できます。" },
-    { mode: "onair", tab: "ranking", title: "オンエア実績", clearMenu: true, target: radioRange, range: true, copy: "過去1週間の確認済みラジオオンエアを日付順にチェック！" },
+    { mode: "onair", tab: "ranking", title: "オンエア実績", clearMenu: true, target: radioRange, range: true, copy: "過去30日間の確認済みラジオオンエアを日付順にチェック！" },
     { mode: "onair", tab: "ranking", title: "オンエア実績", clearMenu: true, target: radioRange, range: true, copy: "radikoで聞いたり、radikoの共有ボタンからシェアラジコで番組を応援しよう！" },
     { mode: "onair", tab: "ranking", title: guideTitle, target: onair+' [data-home-mode="home"]', copy: "HOMEボタンをタップして、いつもの画面に戻りましょう！", tap: "HOME" },
     { mode: "home", title: "お疲れ様でした！", copy: "便利なチェックモード機能、ぜひ活用してみてください！", fixed: true }
