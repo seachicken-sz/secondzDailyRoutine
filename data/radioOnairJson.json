@@ -5,7 +5,10 @@
     "programName": "みんなの音楽室",
     "onairAt": "2026-12-23T18:46:31+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261223184631&sid=QRR",
-    "messageUrl": "mailto:mo@joqr.net"
+    "messageUrl": "mailto:mo@joqr.net",
+    "taskIds": [
+      "daily_joqr_minnanongakushitsu"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -13,7 +16,8 @@
     "programName": "T-Joint",
     "onairAt": "2026-12-23T17:16:01+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261223171601&sid=FM807",
-    "messageUrl": "https://www.fm807.jp/m/r/tj/"
+    "messageUrl": "https://www.fm807.jp/m/r/tj/",
+    "taskIds": []
   },
   {
     "songName": "ザユウノメイ",
@@ -21,7 +25,10 @@
     "programName": "Blue Ocean",
     "onairAt": "2026-12-23T10:41:26+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261223104126&sid=FMT",
-    "messageUrl": "https://www.tfm.co.jp/f/bo/message"
+    "messageUrl": "https://www.tfm.co.jp/f/bo/message",
+    "taskIds": [
+      "daily_blueocean"
+    ]
   },
   {
     "songName": "ザユウノメイ",
@@ -29,7 +36,10 @@
     "programName": "山崎怜奈の誰かに話したかったこと。",
     "onairAt": "2026-12-21T13:42:36+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261221134236&sid=FMT",
-    "messageUrl": "https://www.tfm.co.jp/f/darehana/form"
+    "messageUrl": "https://www.tfm.co.jp/f/darehana/form",
+    "taskIds": [
+      "daily_yamazakirenano"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -37,7 +47,10 @@
     "programName": "HIT STREET",
     "onairAt": "2026-12-21T01:52:06+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261220255206&sid=FMO",
-    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742"
+    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742",
+    "taskIds": [
+      "daily_hitstreet"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -45,7 +58,10 @@
     "programName": "HIT STREET",
     "onairAt": "2026-12-19T03:52:05+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261218275205&sid=FMO",
-    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742"
+    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742",
+    "taskIds": [
+      "daily_hitstreet"
+    ]
   },
   {
     "songName": "レシピ",
@@ -53,7 +69,8 @@
     "programName": "あさかラ",
     "onairAt": "2026-12-18T10:44:05+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261218104405&sid=NBC",
-    "messageUrl": "https://www.nbc-radio.jp/radio/request/"
+    "messageUrl": "https://www.nbc-radio.jp/radio/request/",
+    "taskIds": []
   },
   {
     "songName": "Rock this Party",
@@ -61,7 +78,8 @@
     "programName": "アサデス。ラジオ(4)",
     "onairAt": "2026-12-17T11:42:35+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261217114235&sid=KBC",
-    "messageUrl": "mailto:asa@kbc.co.jp"
+    "messageUrl": "mailto:asa@kbc.co.jp",
+    "taskIds": []
   },
   {
     "songName": "本当のことを言うと",
@@ -69,7 +87,10 @@
     "programName": "俊山真美・神原隆秀のGOOD JOG",
     "onairAt": "2026-12-17T10:49:04+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261217104904&sid=HFM",
-    "messageUrl": "https://hfm.jp/request/?program=p23"
+    "messageUrl": "https://hfm.jp/request/?program=p23",
+    "taskIds": [
+      "local_hfm_goodjog"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -77,7 +98,10 @@
     "programName": "HIT STREET",
     "onairAt": "2026-12-17T01:52:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=FMO&t=20261217015200",
-    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742"
+    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742",
+    "taskIds": [
+      "daily_hitstreet"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -85,7 +109,10 @@
     "programName": "HIT STREET",
     "onairAt": "2026-12-16T01:52:05+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261215255205&sid=FMO",
-    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742"
+    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742",
+    "taskIds": [
+      "daily_hitstreet"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -93,7 +120,10 @@
     "programName": "HIT STREET",
     "onairAt": "2026-12-15T02:52:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=FMO&t=20261215025200",
-    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742"
+    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742",
+    "taskIds": [
+      "daily_hitstreet"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -101,7 +131,10 @@
     "programName": "ACTUS For Workers(7:00～8:00)",
     "onairAt": "2026-12-14T07:54:42+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261214075442&sid=FM-FUJI",
-    "messageUrl": "https://www.fmfuji.jp/mail.php?cd=510"
+    "messageUrl": "https://www.fmfuji.jp/mail.php?cd=510",
+    "taskIds": [
+      "daily_actus"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -109,7 +142,10 @@
     "programName": "HIT STREET",
     "onairAt": "2026-12-14T04:52:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=FMO&t=20261214045200",
-    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742"
+    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742",
+    "taskIds": [
+      "daily_hitstreet"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -117,7 +153,10 @@
     "programName": "HITS! THE TOWN Part5",
     "onairAt": "2026-12-12T17:37:12+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261212173712&sid=NACK5",
-    "messageUrl": "https://www.nack5.co.jp/program/hitsthetown/"
+    "messageUrl": "https://www.nack5.co.jp/program/hitsthetown/",
+    "taskIds": [
+      "daily_nack5"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -125,7 +164,8 @@
     "programName": "Saturday Morning Radio おびハピ！ Part2",
     "onairAt": "2026-12-12T10:34:20+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261212103420&sid=NACK5",
-    "messageUrl": "https://www.nack5.co.jp/program/obihappy/"
+    "messageUrl": "https://www.nack5.co.jp/program/obihappy/",
+    "taskIds": []
   },
   {
     "songName": "本当のことを言うと",
@@ -133,7 +173,10 @@
     "programName": "HIT STREET",
     "onairAt": "2026-12-12T03:52:05+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261211275205&sid=FMO",
-    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742"
+    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742",
+    "taskIds": [
+      "daily_hitstreet"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -141,7 +184,10 @@
     "programName": "OTOSHIMONO",
     "onairAt": "2026-12-11T20:06:35+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261211200635&sid=FMO",
-    "messageUrl": "https://fmosaka.futureartist.net/enquete/358342"
+    "messageUrl": "https://fmosaka.futureartist.net/enquete/358342",
+    "taskIds": [
+      "daily_otoshimono"
+    ]
   },
   {
     "songName": "4分間だけ時間をください",
@@ -149,7 +195,8 @@
     "programName": "RaNi Music♪ Evening",
     "onairAt": "2026-12-11T17:41:18+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261211174118&sid=RN2",
-    "messageUrl": ""
+    "messageUrl": "",
+    "taskIds": []
   },
   {
     "songName": "本当のことを言うと",
@@ -157,7 +204,8 @@
     "programName": "Oita Sunset Groove",
     "onairAt": "2026-12-11T17:09:16+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261211170916&sid=FM_OITA",
-    "messageUrl": ""
+    "messageUrl": "",
+    "taskIds": []
   },
   {
     "songName": "本当のことを言うと",
@@ -165,7 +213,10 @@
     "programName": "HIT STREET",
     "onairAt": "2026-12-11T02:52:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=FMO&t=20261211025200",
-    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742"
+    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742",
+    "taskIds": [
+      "daily_hitstreet"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -173,7 +224,8 @@
     "programName": "キャプテン・ポップコーン",
     "onairAt": "2026-12-11T01:44:11+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261210254411&sid=NORTHWAVE",
-    "messageUrl": ""
+    "messageUrl": "",
+    "taskIds": []
   },
   {
     "songName": "本当のことを言うと",
@@ -181,7 +233,10 @@
     "programName": "Morning Freeway ふくしま(PART2)",
     "onairAt": "2026-12-10T08:45:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261210084500&sid=FMF",
-    "messageUrl": "https://www.fmf.co.jp/form/2"
+    "messageUrl": "https://www.fmf.co.jp/form/2",
+    "taskIds": [
+      "local_fmf_morningfreeway"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -189,7 +244,8 @@
     "programName": "RADIO GROOVE （#ラジグル）",
     "onairAt": "2026-12-09T20:42:26+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261209204226&sid=NORTHWAVE",
-    "messageUrl": "https://bit.ly/RADIOGROOVE_LINE"
+    "messageUrl": "https://bit.ly/RADIOGROOVE_LINE",
+    "taskIds": []
   },
   {
     "songName": "本当のことを言うと",
@@ -197,7 +253,10 @@
     "programName": "ALL-TIME BEST",
     "onairAt": "2026-12-09T12:52:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=FMT&t=20261209125200",
-    "messageUrl": "https://www.tfm.co.jp/f/atb/form"
+    "messageUrl": "https://www.tfm.co.jp/f/atb/form",
+    "taskIds": [
+      "daily_alltimebest"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -205,7 +264,10 @@
     "programName": "HIT STREET",
     "onairAt": "2026-12-09T04:52:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=FMO&t=20261209045200",
-    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742"
+    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742",
+    "taskIds": [
+      "daily_hitstreet"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -213,7 +275,8 @@
     "programName": "RADIO GROOVE （#ラジグル）",
     "onairAt": "2026-12-08T20:12:35+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261208201235&sid=NORTHWAVE",
-    "messageUrl": "https://bit.ly/RADIOGROOVE_LINE"
+    "messageUrl": "https://bit.ly/RADIOGROOVE_LINE",
+    "taskIds": []
   },
   {
     "songName": "Funny or Fake",
@@ -221,7 +284,10 @@
     "programName": "MORNING JAM",
     "onairAt": "2026-12-08T12:18:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=FMFUKUOKA&t=20261208121800",
-    "messageUrl": "https://fmfukuoka.co.jp/message/?m=reform"
+    "messageUrl": "https://fmfukuoka.co.jp/message/?m=reform",
+    "taskIds": [
+      "daily_morningjam"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -229,7 +295,8 @@
     "programName": "Smile SUMMIT Part1",
     "onairAt": "2026-12-08T09:54:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=NACK5&t=20261208095400",
-    "messageUrl": "https://www.nack5.co.jp/program/smilesummit/"
+    "messageUrl": "https://www.nack5.co.jp/program/smilesummit/",
+    "taskIds": []
   },
   {
     "songName": "本当のことを言うと",
@@ -237,7 +304,8 @@
     "programName": "Check! It",
     "onairAt": "2026-12-08T07:50:30+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261208075030&sid=AFM",
-    "messageUrl": ""
+    "messageUrl": "",
+    "taskIds": []
   },
   {
     "songName": "本当のことを言うと",
@@ -245,7 +313,10 @@
     "programName": "NEWSIC",
     "onairAt": "2026-12-08T07:17:27+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261208071727&sid=CROSSFM",
-    "messageUrl": "https://www.crossfm.co.jp/request/s_index.php"
+    "messageUrl": "https://www.crossfm.co.jp/request/s_index.php",
+    "taskIds": [
+      "daily_crossfm_newsic"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -253,7 +324,10 @@
     "programName": "HIT STREET",
     "onairAt": "2026-12-08T01:52:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=FMO&t=20261208015200",
-    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742"
+    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742",
+    "taskIds": [
+      "daily_hitstreet"
+    ]
   },
   {
     "songName": "4分間だけ時間をください",
@@ -261,7 +335,8 @@
     "programName": "RaNi Music♪ Day",
     "onairAt": "2026-12-07T13:29:26+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261207132926&sid=RN2",
-    "messageUrl": ""
+    "messageUrl": "",
+    "taskIds": []
   },
   {
     "songName": "本当のことを言うと",
@@ -269,7 +344,10 @@
     "programName": "Marché Coucou",
     "onairAt": "2026-12-07T09:51:30+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261207095130&sid=FMO",
-    "messageUrl": "https://fmosaka.futureartist.net/enquete/69139"
+    "messageUrl": "https://fmosaka.futureartist.net/enquete/69139",
+    "taskIds": [
+      "daily_marchecoucou"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -277,7 +355,10 @@
     "programName": "Blue Ocean",
     "onairAt": "2026-12-07T09:51:29+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261207095129&sid=FMT",
-    "messageUrl": "https://www.tfm.co.jp/f/bo/message"
+    "messageUrl": "https://www.tfm.co.jp/f/bo/message",
+    "taskIds": [
+      "daily_blueocean"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -285,7 +366,10 @@
     "programName": "Sunrise Station",
     "onairAt": "2026-12-07T07:36:30+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261207073630&sid=FMNAGASAKI",
-    "messageUrl": "https://www.fmnagasaki.co.jp/request/"
+    "messageUrl": "https://www.fmnagasaki.co.jp/request/",
+    "taskIds": [
+      "local_fmnagasaki_sunrise"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -293,7 +377,10 @@
     "programName": "Sundayミュージックオンリクエスト",
     "onairAt": "2026-12-06T18:14:06+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261206181406&sid=IBS",
-    "messageUrl": "mailto:sun@lucky-ibaraki.com"
+    "messageUrl": "mailto:sun@lucky-ibaraki.com",
+    "taskIds": [
+      "local_luckyfm_sunday"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -301,7 +388,10 @@
     "programName": "ＪＡ全農 COUNTDOWN JAPAN",
     "onairAt": "2026-12-05T13:05:22+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261205130522&sid=FMT",
-    "messageUrl": "https://tfm.co.jp/f/countdownjapan/message"
+    "messageUrl": "https://tfm.co.jp/f/countdownjapan/message",
+    "taskIds": [
+      "daily_zennocountdownjapan"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -309,7 +399,10 @@
     "programName": "HIT STREET",
     "onairAt": "2026-12-05T03:52:08+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261204275208&sid=FMO",
-    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742"
+    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742",
+    "taskIds": [
+      "daily_hitstreet"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -317,7 +410,8 @@
     "programName": "Evening StREAM",
     "onairAt": "2026-12-04T17:25:10+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261204172510&sid=AFM",
-    "messageUrl": "mailto:evs@fm-akita.com"
+    "messageUrl": "mailto:evs@fm-akita.com",
+    "taskIds": []
   },
   {
     "songName": "本当のことを言うと",
@@ -325,7 +419,10 @@
     "programName": "WEEKEND JAM",
     "onairAt": "2026-12-04T17:16:16+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261204171616&sid=JOYFM",
-    "messageUrl": "https://joyfm.co.jp/request/weekendjam/"
+    "messageUrl": "https://joyfm.co.jp/request/weekendjam/",
+    "taskIds": [
+      "local_joyfm_weekendjam"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -333,7 +430,8 @@
     "programName": "Fly-Day Wonder3",
     "onairAt": "2026-12-04T16:32:23+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261204163223&sid=FMNAGASAKI",
-    "messageUrl": "https://www.fmnagasaki.co.jp/request/"
+    "messageUrl": "https://www.fmnagasaki.co.jp/request/",
+    "taskIds": []
   },
   {
     "songName": "本当のことを言うと",
@@ -341,7 +439,8 @@
     "programName": "FUNKY FRIDAY Part1",
     "onairAt": "2026-12-04T09:45:39+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261204094539&sid=NACK5",
-    "messageUrl": "https://www.nack5.co.jp/program/funkyfriday/"
+    "messageUrl": "https://www.nack5.co.jp/program/funkyfriday/",
+    "taskIds": []
   },
   {
     "songName": "本当のことを言うと",
@@ -349,7 +448,10 @@
     "programName": "ONE MORNING",
     "onairAt": "2026-12-04T08:22:42+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261204082242&sid=FMT",
-    "messageUrl": "https://www.tfm.co.jp/f/om/message"
+    "messageUrl": "https://www.tfm.co.jp/f/om/message",
+    "taskIds": [
+      "daily_one morning"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -357,7 +459,10 @@
     "programName": "ZERO MORNING(ゼロモニ)",
     "onairAt": "2026-12-04T06:27:23+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261204062723&sid=FMFUKUOKA",
-    "messageUrl": "https://fmfukuoka.co.jp/message/?m=reform"
+    "messageUrl": "https://fmfukuoka.co.jp/message/?m=reform",
+    "taskIds": [
+      "daily_zeromorning"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -365,7 +470,10 @@
     "programName": "HIT STREET",
     "onairAt": "2026-12-04T02:52:08+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261203265208&sid=FMO",
-    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742"
+    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742",
+    "taskIds": [
+      "daily_hitstreet"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -373,7 +481,8 @@
     "programName": "カリメン",
     "onairAt": "2026-12-03T22:26:14+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261203222614&sid=RKB",
-    "messageUrl": "mailto:kari@rkbr.jp"
+    "messageUrl": "mailto:kari@rkbr.jp",
+    "taskIds": []
   },
   {
     "songName": "本当のことを言うと",
@@ -381,7 +490,10 @@
     "programName": "山崎怜奈の誰かに話したかったこと。",
     "onairAt": "2026-12-03T14:36:43+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261203143643&sid=FMT",
-    "messageUrl": "https://www.tfm.co.jp/f/darehana/form"
+    "messageUrl": "https://www.tfm.co.jp/f/darehana/form",
+    "taskIds": [
+      "daily_yamazakirenano"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -389,7 +501,10 @@
     "programName": "キャッチ！",
     "onairAt": "2026-12-02T17:36:51+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261202173651&sid=E-RADIO",
-    "messageUrl": "https://www.e-radio.co.jp/form/index.php?id=11"
+    "messageUrl": "https://www.e-radio.co.jp/form/index.php?id=11",
+    "taskIds": [
+      "daily_eradio_catch"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -397,7 +512,8 @@
     "programName": "FMK poppin' breakfast",
     "onairAt": "2026-12-02T09:02:02+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261202090202&sid=FMK",
-    "messageUrl": "https://fmk.fm/request/?id=pop"
+    "messageUrl": "https://fmk.fm/request/?id=pop",
+    "taskIds": []
   },
   {
     "songName": "本当のことを言うと",
@@ -405,7 +521,8 @@
     "programName": "Morning Sugar",
     "onairAt": "2026-12-02T08:48:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261202084800&sid=RADIOBERRY",
-    "messageUrl": "https://www.berry.co.jp/sugar/message/"
+    "messageUrl": "https://www.berry.co.jp/sugar/message/",
+    "taskIds": []
   },
   {
     "songName": "本当のことを言うと",
@@ -413,7 +530,10 @@
     "programName": "Morning Brush",
     "onairAt": "2026-12-02T07:45:40+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261202074540&sid=DATEFM",
-    "messageUrl": "https://forms.datefm.co.jp/request?"
+    "messageUrl": "https://forms.datefm.co.jp/request?",
+    "taskIds": [
+      "daily_MorningBrush"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -421,7 +541,10 @@
     "programName": "HIT STREET",
     "onairAt": "2026-12-02T04:52:06+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261201285206&sid=FMO",
-    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742"
+    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742",
+    "taskIds": [
+      "daily_hitstreet"
+    ]
   },
   {
     "songName": "ぎゅっと",
@@ -429,7 +552,8 @@
     "programName": "RADIO GROOVE （#ラジグル）",
     "onairAt": "2026-12-01T20:03:05+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261201200305&sid=NORTHWAVE",
-    "messageUrl": "https://bit.ly/RADIOGROOVE_LINE"
+    "messageUrl": "https://bit.ly/RADIOGROOVE_LINE",
+    "taskIds": []
   },
   {
     "songName": "本当のことを言うと",
@@ -437,7 +561,10 @@
     "programName": "Skyrocket Company",
     "onairAt": "2026-12-01T17:48:46+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261201174846&sid=FMT",
-    "messageUrl": "https://www.tfm.co.jp/f/sc/message"
+    "messageUrl": "https://www.tfm.co.jp/f/sc/message",
+    "taskIds": [
+      "daily_skyrocketcompany"
+    ]
   },
   {
     "songName": "snow wonderland",
@@ -445,7 +572,8 @@
     "programName": "ニュース５１５",
     "onairAt": "2026-12-01T17:26:31+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261201172631&sid=RKK",
-    "messageUrl": "mailto:515@rkk.jp"
+    "messageUrl": "mailto:515@rkk.jp",
+    "taskIds": []
   },
   {
     "songName": "消えない花火",
@@ -453,7 +581,10 @@
     "programName": "K-MIX GOOD-TIE!",
     "onairAt": "2026-12-01T14:11:28+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261201141128&sid=K-MIX",
-    "messageUrl": "https://k-mix.co.jp/message-good"
+    "messageUrl": "https://k-mix.co.jp/message-good",
+    "taskIds": [
+      "daily_kmix_goodtie"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -461,7 +592,8 @@
     "programName": "アサデス。ラジオ(3)",
     "onairAt": "2026-12-01T10:14:20+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261201101420&sid=KBC",
-    "messageUrl": "mailto:asa@kbc.co.jp"
+    "messageUrl": "mailto:asa@kbc.co.jp",
+    "taskIds": []
   },
   {
     "songName": "本当のことを言うと",
@@ -469,7 +601,10 @@
     "programName": "HIT STREET",
     "onairAt": "2026-12-01T01:52:06+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261130255206&sid=FMO",
-    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742"
+    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742",
+    "taskIds": [
+      "daily_hitstreet"
+    ]
   },
   {
     "songName": "本音と建前",
@@ -477,7 +612,8 @@
     "programName": "バンザイしようぜ！～Ready for B&ZAI～",
     "onairAt": "2026-11-30T21:28:05+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261130212805&sid=KISSFMKOBE",
-    "messageUrl": "https://form.jfn.co.jp/bandzai/message"
+    "messageUrl": "https://form.jfn.co.jp/bandzai/message",
+    "taskIds": []
   },
   {
     "songName": "本当のことを言うと",
@@ -485,7 +621,10 @@
     "programName": "BEAT IT",
     "onairAt": "2026-11-30T18:43:51+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=KISSFMKOBE&t=20261130184351",
-    "messageUrl": "https://www.kiss-fm.co.jp/requestmessage/request/2805/"
+    "messageUrl": "https://www.kiss-fm.co.jp/requestmessage/request/2805/",
+    "taskIds": [
+      "daily_kissfm_beatit"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -493,7 +632,10 @@
     "programName": "Ultra Radio Connection ～DIG!!!!!!!! FUKUOKA (ディグ・フクオカ)～",
     "onairAt": "2026-11-30T15:41:26+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261130154126&sid=FMFUKUOKA",
-    "messageUrl": "https://fmfukuoka.co.jp/message/?m=reform"
+    "messageUrl": "https://fmfukuoka.co.jp/message/?m=reform",
+    "taskIds": [
+      "daily_DIGFUKUOKA"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -501,7 +643,10 @@
     "programName": "Morning Freeway ふくしま（PART2）",
     "onairAt": "2026-11-30T09:14:36+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261130091436&sid=FMF",
-    "messageUrl": "https://www.fmf.co.jp/form/2"
+    "messageUrl": "https://www.fmf.co.jp/form/2",
+    "taskIds": [
+      "local_fmf_morningfreeway"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -509,7 +654,10 @@
     "programName": "WESTSIDE TOKYO",
     "onairAt": "2026-11-28T09:15:02+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261128091502&sid=FM-FUJI",
-    "messageUrl": "https://www.fmfuji.jp/mail.php?cd=128"
+    "messageUrl": "https://www.fmfuji.jp/mail.php?cd=128",
+    "taskIds": [
+      "daily_westsidetokyo"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -517,7 +665,10 @@
     "programName": "radiomax",
     "onairAt": "2026-11-27T17:49:04+09:00",
     "radikoUrl": "https://radiko.jp/share/?t=20261127174904&sid=E-RADIO",
-    "messageUrl": "https://www.e-radio.co.jp/form/index.php?id=11"
+    "messageUrl": "https://www.e-radio.co.jp/form/index.php?id=11",
+    "taskIds": [
+      "daily_eradio_radiomax"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -525,7 +676,10 @@
     "programName": "Morning Freeway ふくしま（PART2）",
     "onairAt": "2026-11-27T09:15:23+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=FMF&t=20261127091523",
-    "messageUrl": "https://www.fmf.co.jp/form/2"
+    "messageUrl": "https://www.fmf.co.jp/form/2",
+    "taskIds": [
+      "local_fmf_morningfreeway"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -533,7 +687,10 @@
     "programName": "キャッチ！",
     "onairAt": "2026-11-26T17:32:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=E-RADIO&t=20261126173200",
-    "messageUrl": "https://www.e-radio.co.jp/form/index.php?id=11"
+    "messageUrl": "https://www.e-radio.co.jp/form/index.php?id=11",
+    "taskIds": [
+      "daily_eradio_catch"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -541,7 +698,10 @@
     "programName": "Morning Freeway ふくしま（PART2）",
     "onairAt": "2026-11-26T08:38:08+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=FMF&t=20261126083808",
-    "messageUrl": "https://www.fmf.co.jp/form/2"
+    "messageUrl": "https://www.fmf.co.jp/form/2",
+    "taskIds": [
+      "local_fmf_morningfreeway"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -549,7 +709,10 @@
     "programName": "COZINESS",
     "onairAt": "2026-11-25T18:06:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=FMY&t=20261125180600",
-    "messageUrl": "https://www.fmy.co.jp/coz-form/"
+    "messageUrl": "https://www.fmy.co.jp/coz-form/",
+    "taskIds": [
+      "local_fmy_coziness"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -557,7 +720,10 @@
     "programName": "style!",
     "onairAt": "2026-11-25T10:36:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=E-RADIO&t=20261125103600",
-    "messageUrl": "https://www.e-radio.co.jp/form/index.php?id=11"
+    "messageUrl": "https://www.e-radio.co.jp/form/index.php?id=11",
+    "taskIds": [
+      "daily_eradio_request"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -565,7 +731,8 @@
     "programName": "Smile SUMMIT",
     "onairAt": "2026-11-24T11:16:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=NACK5&t=20261124111600",
-    "messageUrl": "https://www.nack5.co.jp/program/smilesummit/"
+    "messageUrl": "https://www.nack5.co.jp/program/smilesummit/",
+    "taskIds": []
   },
   {
     "songName": "本当のことを言うと",
@@ -573,7 +740,10 @@
     "programName": "MORNING BREEZE",
     "onairAt": "2026-11-24T10:30:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=FMAICHI&t=20261124103000",
-    "messageUrl": "https://fma.co.jp/f/req/?cd=morningbreeze"
+    "messageUrl": "https://fma.co.jp/f/req/?cd=morningbreeze",
+    "taskIds": [
+      "daily_morningbreeze"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -581,7 +751,10 @@
     "programName": "SPARKIN' MORNING",
     "onairAt": "2026-11-24T10:17:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=FMY&t=20261124101700",
-    "messageUrl": "https://www.fmy.co.jp/spa-form/"
+    "messageUrl": "https://www.fmy.co.jp/spa-form/",
+    "taskIds": [
+      "local_fmy_sparkinmorning"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -589,7 +762,10 @@
     "programName": "ONE MORNING",
     "onairAt": "2026-11-24T08:24:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=FMT&t=20261124082400",
-    "messageUrl": "https://www.tfm.co.jp/f/om/message"
+    "messageUrl": "https://www.tfm.co.jp/f/om/message",
+    "taskIds": [
+      "daily_one morning"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -597,7 +773,10 @@
     "programName": "HIT STREET",
     "onairAt": "2026-11-24T04:52:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=FMO&t=20261124045200",
-    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742"
+    "messageUrl": "https://fmosaka.futureartist.net/enquete/358742",
+    "taskIds": [
+      "daily_hitstreet"
+    ]
   },
   {
     "songName": "Rock this Party",
@@ -605,7 +784,10 @@
     "programName": "Skyrocket Company",
     "onairAt": "2026-11-23T19:50:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=FMT&t=20261123195000",
-    "messageUrl": "https://www.tfm.co.jp/f/sc/message"
+    "messageUrl": "https://www.tfm.co.jp/f/sc/message",
+    "taskIds": [
+      "daily_skyrocketcompany"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -613,7 +795,10 @@
     "programName": "山崎怜奈の誰かに話したかったこと。",
     "onairAt": "2026-11-23T13:29:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=FMT&t=20261123132900",
-    "messageUrl": "https://www.tfm.co.jp/f/darehana/form"
+    "messageUrl": "https://www.tfm.co.jp/f/darehana/form",
+    "taskIds": [
+      "daily_yamazakirenano"
+    ]
   },
   {
     "songName": "本当のことを言うと",
@@ -621,6 +806,9 @@
     "programName": "Marché Coucou",
     "onairAt": "2026-11-23T09:24:00+09:00",
     "radikoUrl": "https://radiko.jp/share/?sid=FMO&t=20261123092400",
-    "messageUrl": "https://fmosaka.futureartist.net/enquete/69139"
+    "messageUrl": "https://fmosaka.futureartist.net/enquete/69139",
+    "taskIds": [
+      "daily_marchecoucou"
+    ]
   }
 ]
