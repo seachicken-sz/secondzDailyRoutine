@@ -110,3 +110,15 @@
 .radio-mode-card h4 { margin: 4px 0; font-size: 14px; color: var(--color-text); overflow-wrap: anywhere; }
 .radio-mode-listen { flex: none; border: 1px solid var(--color-brand-border); border-radius: 8px; padding: 9px 12px; color: var(--color-brand); background: var(--color-brand-soft); text-decoration: none; font-size: 12px; font-weight: 700; }
 @media (max-width: 350px) { .radio-mode-controls { grid-template-columns: 1fr; } }
+
+/* オンエア実績カードのお礼メッセージ。USENカードには適用しない。 */
+#radioModeContent .radio-mode-actions { display:flex; flex-direction:column; align-items:stretch; flex:none; gap:6px; }
+#radioModeContent .radio-mode-actions .radio-mode-listen { text-align:center; white-space:nowrap; font-family:inherit; line-height:1.35; }
+#radioModeContent .radio-mode-actions button:disabled { opacity:.48; cursor:not-allowed; }
+
+/* 楽曲別のUSEN対象外ボタン、およびオンエアカードの感想・お礼 */
+#usenModeContent .onair-request-link { font-family:inherit; line-height:1.35; }
+#usenModeContent .radio-mode-actions { display:inline-flex; align-items:center; flex:none; }
+#usenModeContent .radio-mode-actions .radio-mode-listen { display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; font-family:inherit; line-height:1.35; }
+#usenModeContent .radio-mode-actions .radio-mode-thanks { margin-left:4px; }
+#usenModeContent .onair-request-link:disabled, #usenModeContent .radio-mode-actions button:disabled { opacity:.48; cursor:not-allowed; }

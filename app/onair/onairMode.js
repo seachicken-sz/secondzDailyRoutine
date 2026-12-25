@@ -173,7 +173,7 @@ function usenModeSongRow(song) {
   const hasResult=!!rank||radio.length>0;
   const favoriteAttr=url?'data-usen-favorite="'+usenModeEscape(id)+'"':'data-onair-favorite="'+usenModeEscape(usenSongNameKey(song.name))+'"';
   const heart='<button type="button" class="usen-mode-favorite'+(isFavorite?' is-favorite':'')+'" '+favoriteAttr+' aria-label="'+label+'をお気に入り'+(isFavorite?'解除':'登録')+'" aria-pressed="'+isFavorite+'"><i class="bi bi-heart'+(isFavorite?'-fill':'')+'" aria-hidden="true"></i></button>';
-  const request=url?'<a class="radio-mode-listen onair-request-link" data-usen-song="'+usenModeEscape(id)+'" href="'+usenModeEscape(url)+'" target="_blank" rel="noopener noreferrer">USEN</a>':'';
+  const request=url?'<a class="radio-mode-listen onair-request-link" data-usen-song="'+usenModeEscape(id)+'" href="'+usenModeEscape(url)+'" target="_blank" rel="noopener noreferrer">USEN</a>':'<button type="button" class="radio-mode-listen onair-request-link" disabled title="USENリクエスト対象外" aria-label="USEN（リクエスト対象外）">USEN</button>';
   const title='<span class="usen-mode-song-name member-work-link-title">'+label+'</span>';
   const detailId='onair-'+encodeURIComponent(usenSongNameKey(song.name));
   const row=hasResult?'<button type="button" class="onair-song-title" aria-expanded="false" data-onair-toggle="'+usenModeEscape(detailId)+'">'+title+'<span class="onair-result-label">実績あり</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>':'<div class="onair-song-title">'+title+'</div>';
@@ -380,6 +380,8 @@ function createRadioModeCard(item,includeDate=false) {
     program.textContent = item.songName;
     body.append(meta, title, program);
     card.append(body);
+    const actions = document.createElement("div");
+    actions.className = "radio-mode-actions";
     if (/^https:\/\/radiko\.jp\//.test(item.radikoUrl || "")) {
       const link = document.createElement("a");
       link.className = "radio-mode-listen";
@@ -389,8 +391,43 @@ function createRadioModeCard(item,includeDate=false) {
       link.textContent = "radiko";
       link.setAttribute("aria-label", item.songName + "をradikoで聴く");
       link.addEventListener("click", () => { if (typeof sendCheckModeLog === "function") void sendCheckModeLog("radio", "link", {title:item.songName, programId:item.stationName + "_" + item.onairAt, url:link.href}); });
-      card.append(link);
+      actions.append(link);
     }
+
+    // 番組へのお礼はマスター照合済みURLのみ。未登録時は操作不可。
+    let messageUrl = "";
+    try {
+      const url = new URL(item.messageUrl || "");
+      if ((url.protocol === "https:" && url.hostname && !url.username && !url.password) ||
+          (url.protocol === "mailto:" && /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(url.pathname))) {
+        messageUrl = url.href;
+      }
+    } catch {}
+    if (messageUrl) {
+      const thanks = document.createElement("a");
+      thanks.className = "radio-mode-listen radio-mode-thanks";
+      thanks.href = messageUrl;
+      if (messageUrl.startsWith("https:")) {
+        thanks.target = "_blank";
+        thanks.rel = "noopener noreferrer";
+      }
+      thanks.textContent = "感想・お礼";
+      thanks.setAttribute("aria-label", (item.programName || item.stationName) + "へ感想・お礼を送る");
+      thanks.addEventListener("click", () => {
+        if (typeof sendCheckModeLog === "function") void sendCheckModeLog("radio", "thankyou_link", {title:item.songName, programId:item.stationName + "_" + item.onairAt, url:thanks.href});
+      });
+      actions.append(thanks);
+    } else {
+      const thanks = document.createElement("button");
+      thanks.type = "button";
+      thanks.className = "radio-mode-listen radio-mode-thanks";
+      thanks.textContent = "感想・お礼";
+      thanks.disabled = true;
+      thanks.title = "送付先未登録";
+      thanks.setAttribute("aria-label", "感想・お礼（送付先未登録）");
+      actions.append(thanks);
+    }
+    card.append(actions);
 
   return card;
 }
