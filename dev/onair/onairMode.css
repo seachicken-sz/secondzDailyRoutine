@@ -115,3 +115,10 @@
 #radioModeContent .radio-mode-actions { display:flex; flex-direction:column; align-items:stretch; flex:none; gap:6px; }
 #radioModeContent .radio-mode-actions .radio-mode-listen { text-align:center; white-space:nowrap; font-family:inherit; line-height:1.35; }
 #radioModeContent .radio-mode-actions button:disabled { opacity:.48; cursor:not-allowed; }
+
+/* 楽曲別のUSEN対象外ボタン、およびオンエアカードの感想・お礼 */
+#usenModeContent .onair-request-link { font-family:inherit; line-height:1.35; }
+#usenModeContent .radio-mode-actions { display:inline-flex; align-items:center; flex:none; }
+#usenModeContent .radio-mode-actions .radio-mode-listen { display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; font-family:inherit; line-height:1.35; }
+#usenModeContent .radio-mode-actions .radio-mode-thanks { margin-left:4px; }
+#usenModeContent .onair-request-link:disabled, #usenModeContent .radio-mode-actions button:disabled { opacity:.48; cursor:not-allowed; }
