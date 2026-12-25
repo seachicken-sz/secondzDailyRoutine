@@ -296,6 +296,37 @@
     ]
   },
   {
+    "listName": "栃木県",
+    "prefectureCode": 9,
+    "prefectureName": "栃木県",
+    "lastFlag": false,
+    "items": [
+      {
+        "id": "local_radioberry_morningsugar",
+        "name": "RADIO BERRY Morning Sugar",
+        "short-name": "Morning Sugar",
+        "url": "https://www.berry.co.jp/sugar/message/",
+        "request-type": "text-radioberry-morningsugar",
+        "request-input": "番組へのメッセージ、曲のリクエストなど",
+        "comment": "月～木 7:30～9:00放送\n\n①ラジオネームなど必須項目を入力\n②「番組へのメッセージ、曲のリクエストなど」にコピーされたリクエスト文を貼り付け\n③必要に応じて聴きたい理由を添える（絵文字・記号は避ける）",
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "start": "07:30",
+            "end": "09:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "listName": "群馬県",
     "prefectureCode": 10,
     "prefectureName": "群馬県",
@@ -543,6 +574,38 @@
     ]
   },
   {
+    "listName": "徳島県",
+    "prefectureCode": 36,
+    "prefectureName": "徳島県",
+    "lastFlag": false,
+    "items": [
+      {
+        "id": "local_fm807_tjoint",
+        "name": "FM徳島 T-Joint",
+        "short-name": "T-Joint",
+        "url": "https://www.fm807.jp/m/r/tj/",
+        "request-type": "music",
+        "request-input": "リクエスト曲",
+        "comment": "月～金 16:00～18:55放送\n\n①メールアドレス・ラジオネームを入力\n②「アーティスト名」に「timelesz」と入力\n③「リクエスト曲」にコピーされた曲名を貼り付け\n※特別テーマの募集時は条件に従ってください",
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "start": "16:00",
+            "end": "18:55"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "listName": "香川県",
     "prefectureCode": 37,
     "prefectureName": "香川県",
@@ -619,6 +682,37 @@
     ]
   },
   {
+    "listName": "福岡県",
+    "prefectureCode": 40,
+    "prefectureName": "福岡県",
+    "lastFlag": false,
+    "items": [
+      {
+        "id": "local_kbc_asadesuradio",
+        "name": "KBCラジオ アサデス。ラジオ",
+        "short-name": "アサデス。ラジオ",
+        "url": "mailto:asa@kbc.co.jp?subject=%E6%A5%BD%E6%9B%B2%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88",
+        "request-type": "text-kbc-asadesuradio",
+        "request-input": "メール本文",
+        "comment": "月～木 6:30～12:00放送\n\n①メール本文にコピーされたリクエスト文を貼り付け\n②ラジオネームと聴きたい理由を添えて送信\n※「午後に向かってゴーゴゴー！」など曲募集の案内に従ってください",
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "start": "06:30",
+            "end": "12:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "listName": "長崎県",
     "prefectureCode": 42,
     "prefectureName": "長崎県",
@@ -667,6 +761,76 @@
             ],
             "start": "07:30",
             "end": "10:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "listName": "熊本県",
+    "prefectureCode": 43,
+    "prefectureName": "熊本県",
+    "lastFlag": false,
+    "items": [
+      {
+        "id": "local_fmk_poppinbreakfast",
+        "name": "FMKエフエム熊本 FMK poppin' breakfast",
+        "short-name": "FMK poppin' breakfast",
+        "url": "https://fmk.fm/request/?id=pop",
+        "request-type": "music",
+        "request-input": "リクエスト曲",
+        "comment": "月～木 7:30～10:40放送\n金曜 7:30～10:30放送\n\n①番組名「FMK poppin' breakfast」を確認し、ラジオネームなど必須項目を入力\n②「アーティスト名」に「timelesz」と入力\n③「リクエスト曲」にコピーされた曲名を貼り付け\n④必要に応じて「メール内容」を入力",
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "start": "07:30",
+            "end": "10:40"
+          },
+          {
+            "days": [
+              5
+            ],
+            "start": "07:30",
+            "end": "10:30"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "listName": "大分県",
+    "prefectureCode": 44,
+    "prefectureName": "大分県",
+    "lastFlag": false,
+    "items": [
+      {
+        "id": "local_fmoita_sunsetgroove",
+        "name": "エフエム大分 Oita Sunset Groove",
+        "short-name": "Oita Sunset Groove",
+        "url": "https://www.fmoita.co.jp/request/",
+        "request-type": "music",
+        "request-input": "リクエスト曲名",
+        "comment": "月～金 17:00～18:55放送\n\n①番組名「Oita Sunset Groove」と曜日を選択\n②ラジオネームを入力\n③「アーティスト名」に「timelesz」と入力\n④「リクエスト曲名」にコピーされた曲名を貼り付け",
+        "input-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "start": "17:00",
+            "end": "18:55"
           }
         ]
       }
