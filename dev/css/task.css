@@ -335,3 +335,36 @@
 
 /* Stationhead接続後のボタンは白にする */
 .spotify-skip-area.stationhead-mode-active #openStationheadButton.stationhead-opened { background: #fff; color: var(--color-brand); border: 1px solid var(--color-border); }
+
+
+/* デイリータスク：実行履歴とオンエア実績 */
+.daily-task-history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0 0 7px;
+}
+.daily-task-history-row .daily-last-run-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.daily-task-onair-button {
+  flex: 0 0 auto;
+  width: auto;
+  margin: -3px 0 -3px auto;
+  padding: 3px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-accent-text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.daily-task-onair-button:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}

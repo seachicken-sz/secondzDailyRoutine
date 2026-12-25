@@ -913,6 +913,10 @@
           <button id="dailyTaskHelpButton" class="task-help-button" type="button" data-step-help-key="dailyTask_01">やり方をチェック</button>
         </div>
         <h2 class="task-title"><span id="dailyTaskName"></span></h2>
+        <div id="dailyTaskHistoryRow" class="daily-task-history-row">
+          <div id="dailyLastRunLabel" class="daily-last-run-label"></div>
+          <button id="dailyTaskOnairButton" class="daily-task-onair-button hidden" type="button" aria-haspopup="dialog" aria-controls="dailyTaskOnairModal">📻 オンエア実績あり！</button>
+        </div>
 
         <div id="dailyTaskCommentArea" class="notice-box"></div>
         <div id="dailyTaskCopyPreviewArea" class="daily-task-copy-preview hidden">
@@ -1788,6 +1792,22 @@
         </fieldset>
         <button type="button" class="primary-button setting-save-close-button" data-setting-save-close>保存して閉じる</button>
       </section>
+    </div>
+  </div>
+</div>
+
+<!-- デイリータスクのオンエア実績 -->
+<div id="dailyTaskOnairModal" class="modal-overlay hidden">
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="dailyTaskOnairTitle">
+    <div class="modal-header">
+      <h2 id="dailyTaskOnairTitle">過去30日間のオンエア実績</h2>
+      <button id="closeDailyTaskOnairModal" class="modal-close-button" type="button" aria-label="閉じる">×</button>
+    </div>
+    <div class="modal-body">
+      <p id="dailyTaskOnairProgramName" class="daily-task-onair-program"></p>
+      <ul id="dailyTaskOnairList" class="daily-task-onair-list"></ul>
+      <p class="daily-task-onair-note">リクエストにオンエアのお礼も添えてみませんか？</p>
+      <button id="dailyTaskOnairCloseButton" class="secondary-button" type="button">閉じる</button>
     </div>
   </div>
 </div>

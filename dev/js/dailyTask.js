@@ -9,6 +9,7 @@
 // app.js から呼び出して、デイリータスク画面で使うクリックイベントをまとめて登録する
 function bindDailyTaskEvents() {
   bindDailyRequestEditor();
+  bindDailyTaskOnairEvents();
   // ==================================================
   // デイリータスク画面：「ページを開く」ボタン
   // ==================================================
@@ -143,6 +144,7 @@ async function showDailyTaskStep(shouldInitialize = true) {
   try {
     // 初回表示時だけ、リクエスト文テンプレートとデイリータスクリストを読み込む
     if (shouldInitialize) {
+      resetDailyTaskOnairLoad();
       state.requestTexts = await loadRequestTexts();
       state.dailyGroups = await loadDailyGroups();
       state.currentDailyGroupIndex = 0;
@@ -180,6 +182,7 @@ async function showDailyTaskStep(shouldInitialize = true) {
 // state.dailyGroups / currentDailyGroupIndex / currentDailyTaskIndex をもとに、
 // 現在のグループ名・タスク名・進捗・コメント・ボタン状態を反映する
 function renderCurrentDailyTask() {
+  closeDailyTaskOnairModal(false);
   closeDailyRequestEditor();
   // 現在のグループを取得
   const group = getCurrentDailyGroup();
@@ -250,6 +253,7 @@ function renderCurrentDailyTask() {
   }
 
   updateDailyLastRunDisplay(item);
+  ensureDailyTaskOnairData();
 
   // タスクコメントを表示
   if (dailyTaskCommentAreaElement) {
@@ -301,11 +305,137 @@ function updateDailyLastRunDisplay(item) {
   label.id = "dailyLastRunLabel";
   label.style.fontSize = "12px";
   label.style.fontWeight = "normal";
-  if (existing) existing.remove();
   const title = dailyTaskNameElement.closest(".task-title");
   title.style.marginBottom = "7px";
-  label.style.marginBottom = "7px";
-  title.after(label);
+  const historyRow = document.getElementById("dailyTaskHistoryRow");
+  if (historyRow) {
+    if (existing) existing.replaceWith(label);
+    else historyRow.prepend(label);
+  } else {
+    // 古いHTMLが残っている場合も従来の実行履歴表示を維持する。
+    if (existing) existing.remove();
+    label.style.marginBottom = "7px";
+    title.after(label);
+  }
+  updateDailyTaskOnairButton(item);
+}
+
+// ==================================================
+// デイリータスクのオンエア実績（過去30日間）
+// ==================================================
+let dailyTaskOnairLoadState = "idle";
+let dailyTaskOnairGeneration = 0;
+const DAILY_TASK_ONAIR_CACHE_MS = 5 * 60 * 1000;
+
+function resetDailyTaskOnairLoad() {
+  dailyTaskOnairGeneration += 1;
+  dailyTaskOnairLoadState = "idle";
+}
+
+function getDailyTaskOnairItems(item, now = Date.now()) {
+  if (!item?.id || dailyTaskOnairLoadState !== "ready") return [];
+  return getRecentRadioModeItems(now)
+    .filter(entry => Array.isArray(entry.taskIds) && entry.taskIds.includes(item.id))
+    .sort((a, b) => Date.parse(b.onairAt) - Date.parse(a.onairAt));
+}
+
+function updateDailyTaskOnairButton(item) {
+  const button = document.getElementById("dailyTaskOnairButton");
+  if (!button) return;
+  button.classList.toggle("hidden", getDailyTaskOnairItems(item).length === 0);
+}
+
+function ensureDailyTaskOnairData() {
+  if (dailyTaskOnairLoadState !== "idle" || typeof loadRadioOnairData !== "function") return;
+  dailyTaskOnairLoadState = "loading";
+  const generation = dailyTaskOnairGeneration;
+  // 画面遷移やリクエスト操作を待たせず、取得済みデータを以後のタスクで再利用する。
+  void loadRadioOnairData(DAILY_TASK_ONAIR_CACHE_MS).then(() => {
+    if (generation !== dailyTaskOnairGeneration) return;
+    dailyTaskOnairLoadState = "ready";
+    if (state.currentStepElement === dailyTaskStepElement) updateDailyTaskOnairButton(getCurrentDailyTaskItem());
+  }).catch(error => {
+    if (generation !== dailyTaskOnairGeneration) return;
+    dailyTaskOnairLoadState = "failed";
+    console.warn("デイリータスクのオンエア情報取得失敗", error);
+    if (state.currentStepElement === dailyTaskStepElement) updateDailyTaskOnairButton(getCurrentDailyTaskItem());
+  });
+}
+
+function bindDailyTaskOnairEvents() {
+  const modal = document.getElementById("dailyTaskOnairModal");
+  const closeButton = document.getElementById("closeDailyTaskOnairModal");
+  const bottomButton = document.getElementById("dailyTaskOnairCloseButton");
+  if (!modal) return;
+  addClickEvent(document.getElementById("dailyTaskOnairButton"), openDailyTaskOnairModal);
+  addClickEvent(closeButton, () => closeDailyTaskOnairModal());
+  addClickEvent(bottomButton, () => closeDailyTaskOnairModal());
+  modal.addEventListener("click", event => {
+    if (event.target === modal) closeDailyTaskOnairModal();
+  });
+  modal.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeDailyTaskOnairModal();
+    } else if (event.key === "Tab" && closeButton && bottomButton) {
+      if (event.shiftKey && document.activeElement === closeButton) {
+        event.preventDefault();
+        bottomButton.focus();
+      } else if (!event.shiftKey && document.activeElement === bottomButton) {
+        event.preventDefault();
+        closeButton.focus();
+      }
+    }
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && state.currentStepElement === dailyTaskStepElement) {
+      updateDailyTaskOnairButton(getCurrentDailyTaskItem());
+    }
+  });
+}
+
+function openDailyTaskOnairModal() {
+  const item = getCurrentDailyTaskItem();
+  const entries = getDailyTaskOnairItems(item);
+  if (!entries.length) {
+    updateDailyTaskOnairButton(item);
+    return;
+  }
+
+  const modal = document.getElementById("dailyTaskOnairModal");
+  const programName = document.getElementById("dailyTaskOnairProgramName");
+  const list = document.getElementById("dailyTaskOnairList");
+  if (!modal || !programName || !list) return;
+
+  programName.textContent = getDailyTaskItemName(item);
+  const dateFormat = new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", weekday: "short" });
+  const timeFormat = new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  list.replaceChildren();
+  entries.forEach(entry => {
+    const date = new Date(entry.onairAt);
+    const row = document.createElement("li");
+    const onairTime = document.createElement("time");
+    onairTime.className = "daily-task-onair-date";
+    onairTime.dateTime = entry.onairAt;
+    const parts = dateFormat.formatToParts(date);
+    const part = type => parts.find(value => value.type === type)?.value || "";
+    onairTime.textContent = `${part("month")}/${part("day")}(${part("weekday")}) ${timeFormat.format(date)}`;
+    const songName = document.createElement("span");
+    songName.className = "daily-task-onair-song";
+    songName.textContent = entry.songName;
+    row.append(onairTime, songName);
+    list.append(row);
+  });
+  modal.classList.remove("hidden");
+  document.getElementById("closeDailyTaskOnairModal")?.focus();
+}
+
+function closeDailyTaskOnairModal(restoreFocus = true) {
+  const modal = document.getElementById("dailyTaskOnairModal");
+  if (!modal || modal.classList.contains("hidden")) return;
+  modal.classList.add("hidden");
+  const button = document.getElementById("dailyTaskOnairButton");
+  if (restoreFocus && button && !button.classList.contains("hidden")) button.focus();
 }
 
 function setDailyTaskStepHelpKey(item) {

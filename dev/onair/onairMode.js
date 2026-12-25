@@ -278,6 +278,8 @@ function usenModeRenderRanks() {
 let radioModeItems = [];
 let radioModeRequest = 0;
 let radioModeLoaded = false;
+let radioOnairLoadPromise = null;
+let radioOnairLoadedAt = 0;
 const RADIO_MODE_DISPLAY_MS = 30 * 86400000;
 function getRecentRadioModeItems(now = Date.now()) {
   return radioModeItems.filter(item => {
@@ -312,17 +314,32 @@ function setRadioModeEnabled(enabled) {
   if (!enabled) { showNormalHomeMode(); return; }
   usenModeSetTab("ranking"); setUsenModeEnabled(true);
 }
+// オンエアチェックとデイリータスクで取得済みデータ・取得中の通信を共有する。
+function loadRadioOnairData(maxAgeMs = 0) {
+  if (radioOnairLoadPromise) return radioOnairLoadPromise;
+  if (radioModeLoaded && maxAgeMs > 0 && Date.now() - radioOnairLoadedAt < maxAgeMs) {
+    return Promise.resolve(radioModeItems);
+  }
+
+  radioOnairLoadPromise = (async () => {
+    const data = await loadJsonFile("../data/radioOnairJson.json", "radioOnairJson.json");
+    if (!Array.isArray(data)) throw new Error("Invalid radio on-air data");
+    radioModeItems = data.filter(item => item && item.songName && item.stationName && Number.isFinite(Date.parse(item.onairAt)) && Date.parse(item.onairAt) <= Date.now());
+    radioModeLoaded = true;
+    radioOnairLoadedAt = Date.now();
+    return radioModeItems;
+  })().finally(() => { radioOnairLoadPromise = null; });
+  return radioOnairLoadPromise;
+}
+
 async function loadRadioMode() {
   const request = ++radioModeRequest;
   const list = document.getElementById("radioModeList");
   if (!list) return;
   if (!radioModeLoaded) list.textContent = "読み込み中...";
   try {
-    const data = await loadJsonFile("../data/radioOnairJson.json", "radioOnairJson.json");
+    await loadRadioOnairData();
     if (request !== radioModeRequest) return;
-    if (!Array.isArray(data)) throw new Error("Invalid radio on-air data");
-    radioModeItems = data.filter(item => item && item.songName && item.stationName && Number.isFinite(Date.parse(item.onairAt)) && Date.parse(item.onairAt) <= Date.now());
-    radioModeLoaded = true;
     usenModeRefreshResultFilter();
     renderRadioMode();
   } catch (error) {
