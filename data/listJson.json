@@ -80,22 +80,6 @@
         ]
       },
       {
-        "id": "daily_andshino",
-        "name": "&シノ",
-        "short-name": "&シノ",
-        "url": "https://www.tbsradio.jp/articles/program/and/",
-        "comment": "最新記事を開いてチェックしよう！",
-        "input-flag": false,
-        "message-flag": false,
-        "resetType": "daily"
-      }
-    ]
-  },
-  {
-    "listName": "これも頑張れるとGOOD TOGETHER♪",
-    "lastFlag": false,
-    "items": [
-      {
         "id": "daily_alltimebest",
         "name": "All-Time Best",
         "short-name": "All-Time Best",
@@ -118,6 +102,22 @@
           }
         ]
       },
+      {
+        "id": "daily_andshino",
+        "name": "&シノ",
+        "short-name": "&シノ",
+        "url": "https://www.tbsradio.jp/articles/program/and/",
+        "comment": "最新記事を開いてチェックしよう！",
+        "input-flag": false,
+        "message-flag": false,
+        "resetType": "daily"
+      }
+    ]
+  },
+  {
+    "listName": "これも頑張れるとGOOD TOGETHER♪",
+    "lastFlag": false,
+    "items": [
       {
         "id": "daily_one morning",
         "name": "ONE MORNING",
@@ -199,6 +199,30 @@
         "input-flag": true,
         "message-flag": false,
         "resetType": "daily"
+      },
+      {
+        "id": "daily_mon_anthem",
+        "name": "エムオン！リクエスト追加:Anthem",
+        "short-name": "エムオン！Anthem追加希望",
+        "url": "https://www.m-on.jp/request/?action_request_search=True&artist_id=19237",
+        "request-type": "anthem",
+        "request-input": "曲名",
+        "comment": "①下にスクロール\n②「候補が見つからない場合」のアーティスト名にtimelesz、曲名にペースト！",
+        "input-flag": true,
+        "message-flag": false,
+        "resetType": "daily"
+      },
+      {
+        "id": "daily_mon_because",
+        "name": "エムオン！リクエスト追加:because",
+        "short-name": "エムオン！because追加希望",
+        "url": "https://www.m-on.jp/request/?action_request_search=True&artist_id=19237",
+        "request-type": "because",
+        "request-input": "曲名",
+        "comment": "①下にスクロール\n②「候補が見つからない場合」のアーティスト名にtimelesz、曲名にペースト！",
+        "input-flag": true,
+        "message-flag": false,
+        "resetType": "daily"
       }
     ]
   },
@@ -276,26 +300,57 @@
         ]
       },
       {
-        "id": "daily_mon_anthem",
-        "name": "エムオン！リクエスト追加:Anthem",
-        "short-name": "エムオン！Anthem追加希望",
-        "url": "https://www.m-on.jp/request/?action_request_search=True&artist_id=19237",
-        "request-type": "anthem",
-        "request-input": "曲名",
-        "comment": "①下にスクロール\n②「候補が見つからない場合」のアーティスト名にtimelesz、曲名にペースト！",
+        "id": "daily_blueocean",
+        "name": "TOKYO FM Blue Ocean",
+        "short-name": "Blue Ocean",
+        "url": "https://www.tfm.co.jp/f/bo/message",
+        "request-type": "text-blueocean",
+        "request-input": "メッセージ&リクエスト",
+        "comment": "①「【レコメンドフライデー】あなたがオーシャンヌとシェアしたいおすすめ楽曲」を選択\n②ラジオネームなどフォームの必須項目を入力\n③「メッセージ&リクエスト」にコピーされたリクエスト文を貼り付け",
         "input-flag": true,
-        "message-flag": false,
-        "resetType": "daily"
+        "message-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              5
+            ],
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ]
       },
       {
-        "id": "daily_mon_because",
-        "name": "エムオン！リクエスト追加:because",
-        "short-name": "エムオン！because追加希望",
-        "url": "https://www.m-on.jp/request/?action_request_search=True&artist_id=19237",
-        "request-type": "because",
-        "request-input": "曲名",
-        "comment": "①下にスクロール\n②「候補が見つからない場合」のアーティスト名にtimelesz、曲名にペースト！",
+        "id": "daily_yamazakirenano",
+        "name": "TOKYO FM 山崎怜奈の誰かに話したかったこと。",
+        "short-name": "山崎怜奈の誰かに話したかったこと。",
+        "url": "https://www.tfm.co.jp/f/darehana/form",
+        "request-type": "text-darehana",
+        "request-input": "メッセージ&リクエスト",
+        "comment": "①コーナーは「リクエスト」を選択\n②ラジオネームやメールアドレスなどを入力\n③「メッセージ&リクエスト」にコピーされたリクエスト文を貼り付け",
         "input-flag": true,
+        "message-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "start": "13:00",
+            "end": "14:55"
+          }
+        ]
+      },
+      {
+        "id": "daily_oshiraku_suikun",
+        "name": "推し楽",
+        "short-name": "推し楽",
+        "url": "https://fan.books.rakuten.co.jp/tags/25743/news",
+        "comment": "①楽天アカウントでログイン\n②応援したい記事を開く\n③記事上部の♡「心の声を届ける！」をタップ",
+        "input-flag": false,
         "message-flag": false,
         "resetType": "daily"
       }
@@ -388,51 +443,6 @@
     "listName": "関東局ももうちょっと頑張る？",
     "lastFlag": false,
     "items": [
-      {
-        "id": "daily_blueocean",
-        "name": "TOKYO FM Blue Ocean",
-        "short-name": "Blue Ocean",
-        "url": "https://www.tfm.co.jp/f/bo/message",
-        "request-type": "text-blueocean",
-        "request-input": "メッセージ&リクエスト",
-        "comment": "①「【レコメンドフライデー】あなたがオーシャンヌとシェアしたいおすすめ楽曲」を選択\n②ラジオネームなどフォームの必須項目を入力\n③「メッセージ&リクエスト」にコピーされたリクエスト文を貼り付け",
-        "input-flag": true,
-        "message-flag": true,
-        "resetType": "broadcast",
-        "broadcast": [
-          {
-            "days": [
-              5
-            ],
-            "start": "09:00",
-            "end": "11:00"
-          }
-        ]
-      },
-      {
-        "id": "daily_yamazakirenano",
-        "name": "TOKYO FM 山崎怜奈の誰かに話したかったこと。",
-        "short-name": "山崎怜奈の誰かに話したかったこと。",
-        "url": "https://www.tfm.co.jp/f/darehana/form",
-        "request-type": "text-darehana",
-        "request-input": "メッセージ&リクエスト",
-        "comment": "①コーナーは「リクエスト」を選択\n②ラジオネームやメールアドレスなどを入力\n③「メッセージ&リクエスト」にコピーされたリクエスト文を貼り付け",
-        "input-flag": true,
-        "message-flag": true,
-        "resetType": "broadcast",
-        "broadcast": [
-          {
-            "days": [
-              1,
-              2,
-              3,
-              4
-            ],
-            "start": "13:00",
-            "end": "14:55"
-          }
-        ]
-      },
       {
         "id": "daily_fmyokohama_radiohitsradio",
         "name": "FMヨコハマ Radio HITS Radio",
@@ -552,31 +562,6 @@
         ]
       },
       {
-        "id": "daily_fmniigata_soundsplash",
-        "name": "FM-NIIGATA SOUND SPLASH",
-        "short-name": "SOUND SPLASH",
-        "url": "https://www.fmniigata.com/program/15/request_message/160",
-        "request-type": "text-soundsplash",
-        "request-input": "メッセージをどうぞ！",
-        "comment": "①ログインするか必須項目を入力\n②「メッセージをどうぞ！」にコピーされたリクエスト文を貼り付け\n③「リクエスト曲をどうぞ！！」に曲名を入力",
-        "input-flag": true,
-        "message-flag": true,
-        "resetType": "broadcast",
-        "broadcast": [
-          {
-            "days": [
-              1,
-              2,
-              3,
-              4,
-              5
-            ],
-            "start": "16:00",
-            "end": "18:55"
-          }
-        ]
-      },
-      {
         "id": "daily_MorningBrush",
         "name": "Date FM Morning Brush",
         "short-name": "Morning Brush",
@@ -619,6 +604,31 @@
             ],
             "start": "20:00",
             "end": "20:55"
+          }
+        ]
+      },
+      {
+        "id": "daily_fmniigata_soundsplash",
+        "name": "FM-NIIGATA SOUND SPLASH",
+        "short-name": "SOUND SPLASH",
+        "url": "https://www.fmniigata.com/program/15/request_message/160",
+        "request-type": "text-soundsplash",
+        "request-input": "メッセージをどうぞ！",
+        "comment": "①ログインするか必須項目を入力\n②「メッセージをどうぞ！」にコピーされたリクエスト文を貼り付け\n③「リクエスト曲をどうぞ！！」に曲名を入力",
+        "input-flag": true,
+        "message-flag": true,
+        "resetType": "broadcast",
+        "broadcast": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "start": "16:00",
+            "end": "18:55"
           }
         ]
       }
