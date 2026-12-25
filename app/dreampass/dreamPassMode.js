@@ -32,7 +32,7 @@ function dreamPassPinButtonHtml(item) {
   return `<button type="button" class="check-mode-pin-button${pinned ? " is-pinned" : ""}" data-dreampass-pin="${dreamPassSafeHtml(key)}" aria-pressed="${pinned}" aria-label="${pinned ? "ピン留め解除" : "ピン留め"}" title="${pinned ? "ピン留め解除" : "先頭にピン留め"}"><i class="bi bi-pin-angle${pinned ? "-fill" : ""}" aria-hidden="true"></i></button>`;
 }
 
-function initializeDreamPassMode() {
+function initializeDreamPassMode({ applyDefault = true } = {}) {
   const toggle = document.getElementById("dreamPassModeToggleButton");
   if (!toggle) return;
   loadDreamPassPins();
@@ -64,7 +64,7 @@ function initializeDreamPassMode() {
     );
   }
   syncHomeDefaultModeCheckboxes();
-  if (getHomeDefaultMode() === "dreampass") setDreamPassModeEnabled(true);
+  if (applyDefault && getHomeDefaultMode() === "dreampass") setDreamPassModeEnabled(true);
 }
 
 function setDreamPassModeEnabled(enabled) {
@@ -114,9 +114,7 @@ async function loadDreamPassMode() {
   const version = ++dreamPassLoadVersion;
   list.textContent = "データ読み込み中…";
   try {
-    const response = await fetch(DREAM_PASS_WORKS_URL, { cache: "no-store" });
-    if (!response.ok) throw new Error("memberWorks取得失敗: " + response.status);
-    const works = await response.json();
+    const works = await loadJsonFile(DREAM_PASS_WORKS_URL, "memberWorksJson.json");
     if (!Array.isArray(works)) throw new Error("memberWorksのデータ形式が不正です");
     if (version !== dreamPassLoadVersion) return;
     dreamPassRecords = works.filter(item =>

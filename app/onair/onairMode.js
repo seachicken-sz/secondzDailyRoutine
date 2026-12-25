@@ -67,7 +67,7 @@ function toggleUsenFavoriteKey(id) {
   usenModeRenderSongList();
   return true;
 }
-function initializeUsenMode() {
+function initializeUsenMode({ applyDefault = true } = {}) {
   try { const v = JSON.parse(localStorage.getItem(USEN_MODE_FAVORITES_KEY) || "[]"); usenModeFavorites = Array.isArray(v)?v:[]; } catch { usenModeFavorites=[]; }
   document.getElementById("usenModeDefaultCheckbox")?.addEventListener("change",e=>setHomeDefaultMode(e.target.checked?"usen":"normal","usen"));
   document.getElementById("usenRequestTab")?.addEventListener("click",()=>usenModeSetTab("request"));
@@ -111,7 +111,7 @@ function initializeUsenMode() {
   });
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!document.getElementById("usenModeContent")?.classList.contains("hidden"))void usenModeLoad();});
   syncHomeDefaultModeCheckboxes();
-  if(getHomeDefaultMode()==="usen")setUsenModeEnabled(true);
+  if(applyDefault&&getHomeDefaultMode()==="usen")setUsenModeEnabled(true);
 }
 function setUsenModeEnabled(enabled) {
   const content=document.getElementById("usenModeContent");
@@ -245,7 +245,8 @@ async function usenModeLoad() {
   usenModeFavorites=readUsenFavoriteKeys();usenModeMigrateFavorites();
   const status=document.getElementById("usenFixedRankingStatus");if(status)status.textContent=[!usenFixedData?"確定順位を取得できませんでした。":"",!usenModeData?"現在順位を取得できませんでした。":""].filter(Boolean).join(" ");
   const songStatus=document.getElementById("usenRequestStatus");if(songStatus)songStatus.textContent=[songs.status==="rejected"?"USEN楽曲一覧を取得できませんでした。":"",overrides.status==="rejected"?"期間限定曲を取得できませんでした。":"",!usenFixedData?"USEN放送実績を取得できませんでした。":"",!radioModeLoaded?"ラジオ実績を取得できませんでした。":""].filter(Boolean).join(" ");
-  usenModeRefreshResultFilter();usenModeRenderRanks();usenModeRenderSongs();renderRadioMode();
+  // ラジオ一覧は loadRadioMode() が取得直後に描画済み。
+  usenModeRenderRanks();usenModeRenderSongs();
 }
 function usenModeRefreshResultFilter() {
   const select=document.getElementById("radioModeSongFilter");if(!select)return;
@@ -278,6 +279,8 @@ function usenModeRenderRanks() {
 let radioModeItems = [];
 let radioModeRequest = 0;
 let radioModeLoaded = false;
+let radioOnairLoadPromise = null;
+let radioOnairLoadedAt = 0;
 const RADIO_MODE_DISPLAY_MS = 30 * 86400000;
 function getRecentRadioModeItems(now = Date.now()) {
   return radioModeItems.filter(item => {
@@ -312,17 +315,32 @@ function setRadioModeEnabled(enabled) {
   if (!enabled) { showNormalHomeMode(); return; }
   usenModeSetTab("ranking"); setUsenModeEnabled(true);
 }
+// オンエアチェックとデイリータスクで取得済みデータ・取得中の通信を共有する。
+function loadRadioOnairData(maxAgeMs = 0) {
+  if (radioOnairLoadPromise) return radioOnairLoadPromise;
+  if (radioModeLoaded && maxAgeMs > 0 && Date.now() - radioOnairLoadedAt < maxAgeMs) {
+    return Promise.resolve(radioModeItems);
+  }
+
+  radioOnairLoadPromise = (async () => {
+    const data = await loadJsonFile("../data/radioOnairJson.json", "radioOnairJson.json");
+    if (!Array.isArray(data)) throw new Error("Invalid radio on-air data");
+    radioModeItems = data.filter(item => item && item.songName && item.stationName && Number.isFinite(Date.parse(item.onairAt)) && Date.parse(item.onairAt) <= Date.now());
+    radioModeLoaded = true;
+    radioOnairLoadedAt = Date.now();
+    return radioModeItems;
+  })().finally(() => { radioOnairLoadPromise = null; });
+  return radioOnairLoadPromise;
+}
+
 async function loadRadioMode() {
   const request = ++radioModeRequest;
   const list = document.getElementById("radioModeList");
   if (!list) return;
   if (!radioModeLoaded) list.textContent = "読み込み中...";
   try {
-    const data = await loadJsonFile("../data/radioOnairJson.json", "radioOnairJson.json");
+    await loadRadioOnairData();
     if (request !== radioModeRequest) return;
-    if (!Array.isArray(data)) throw new Error("Invalid radio on-air data");
-    radioModeItems = data.filter(item => item && item.songName && item.stationName && Number.isFinite(Date.parse(item.onairAt)) && Date.parse(item.onairAt) <= Date.now());
-    radioModeLoaded = true;
     usenModeRefreshResultFilter();
     renderRadioMode();
   } catch (error) {

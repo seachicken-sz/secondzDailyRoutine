@@ -384,7 +384,7 @@
         <h2 class="ruby-h"><ruby>新曲応援ナビ<rt>new release</rt></ruby></h2>
         <div class="card-link">
           <a href="https://seachicken-sz.github.io/secondzNewReleaseNav/" target="_blank" rel="noopener noreferrer">
-            <img src="https://seachicken-sz.github.io/secondzNewReleaseNav/img/new-release-nav-icon-192.png" alt="新曲応援ナビのアイコン">
+            <img loading="lazy" decoding="async" src="https://seachicken-sz.github.io/secondzNewReleaseNav/img/new-release-nav-icon-192.png" alt="新曲応援ナビのアイコン">
             <span class="card-link-text">
               <strong>「ザユウノメイ/本当のことを言うと」</strong>
               <small>2/3に新曲両A面シングルの発売が決定🎊<br>
@@ -403,7 +403,7 @@
           <h2 class="ruby-h"><ruby>当落アンケート<rt>questionnaire</rt></ruby></h2>
           <div class="card-link">
             <a href="https://docs.google.com/forms/d/e/1FAIpQLSdiYeQJw2fSNGlHY92P7BzUFbDCZZNkwyAqvuv_nCVP6CelBQ/viewform" tartget="_blank">
-              <img src="../img/icon/icon_questionnaire.png" alt="花火">
+              <img loading="lazy" decoding="async" src="../img/icon/icon_questionnaire.png" alt="花火">
               <span class="card-link-text">
                 <strong>千葉公演 制作開放 当落アンケート</strong>
                 <small>
@@ -514,7 +514,7 @@
           <h2 class="ruby-h"><ruby>スケジュール<rt>schedule</rt></ruby></h2>
           <div class="card-link">
             <a href="https://timely-iota-eight.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) { if (/iPhone|iPad|iPod/.test(navigator.userAgent)) { event.preventDefault(); window.location.href = 'x-safari-https://timely-iota-eight.vercel.app/'; } else if (/Android/.test(navigator.userAgent)) { event.preventDefault(); window.location.href = 'intent://timely-iota-eight.vercel.app/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Ftimely-iota-eight.vercel.app%2F;end'; } }">
-              <img src="https://timely-iota-eight.vercel.app/icon-192.png" alt="Timely">
+              <img loading="lazy" decoding="async" src="https://timely-iota-eight.vercel.app/icon-192.png" alt="Timely">
               <span class="card-link-text">
                 <strong>Timely</strong>
                 <small>タムたちの予定を確認できるsecondz向けの非公式サポートアプリ。今日は何がTimelyかな？<br>
@@ -561,7 +561,10 @@
     <!--TVerモード-->
     <div id="tverModeContent" class="tver-mode-content hidden">
       <div class="tver-mode-header">
-        <h2>TVerチェックモード</h2>
+        <div class="check-mode-heading">
+          <h2>TVerチェックモード</h2>
+          <button type="button" class="check-mode-share-button" data-check-mode-share="tver" aria-label="TVerチェックモードを共有" title="共有"><i class="bi bi-box-arrow-up" aria-hidden="true"></i><span>共有</span></button>
+        </div>
         <div class="home-mode-switcher check-mode-tab-nav" role="group" aria-label="表示モード切り替え">
           <button id="homeModeToggleButton" data-home-mode="home" type="button" class="home-mode-button" aria-label="HOMEを表示" aria-pressed="true" title="HOME">
             <i class="bi bi-house" aria-hidden="true"></i><span>HOME</span>
@@ -601,7 +604,10 @@
     <!--ドリパスチェックモード-->
     <div id="dreamPassModeContent" class="hidden">
       <header class="dream-pass-mode-header">
-        <h2>ドリパスチェックモード</h2>
+        <div class="check-mode-heading">
+          <h2>ドリパスチェックモード</h2>
+          <button type="button" class="check-mode-share-button" data-check-mode-share="dreampass" aria-label="ドリパスチェックモードを共有" title="共有"><i class="bi bi-box-arrow-up" aria-hidden="true"></i><span>共有</span></button>
+        </div>
         <div class="home-mode-switcher check-mode-tab-nav" role="group" aria-label="表示モード切り替え">
           <button data-home-mode="home" type="button" class="home-mode-button" aria-label="HOMEを表示" aria-pressed="false" title="HOME">
             <i class="bi bi-house" aria-hidden="true"></i><span>HOME</span>
@@ -629,7 +635,10 @@
     <!-- オンエアチェックモード（devのみ） -->
     <div id="usenModeContent" class="hidden">
       <header class="usen-mode-header">
-        <h2>オンエアチェックモード</h2>
+        <div class="check-mode-heading">
+          <h2>オンエアチェックモード</h2>
+          <button type="button" class="check-mode-share-button" data-check-mode-share="onair" aria-label="オンエアチェックモードを共有" title="共有"><i class="bi bi-box-arrow-up" aria-hidden="true"></i><span>共有</span></button>
+        </div>
         <div class="home-mode-switcher check-mode-tab-nav" role="group" aria-label="表示モード切り替え">
           <button data-home-mode="home" type="button" class="home-mode-button"><i class="bi bi-house" aria-hidden="true"></i><span>HOME</span></button>
           <button data-home-mode="tver" type="button" class="home-mode-button"><i class="bi bi-tv" aria-hidden="true"></i><span>TVer</span></button>
@@ -904,6 +913,10 @@
           <button id="dailyTaskHelpButton" class="task-help-button" type="button" data-step-help-key="dailyTask_01">やり方をチェック</button>
         </div>
         <h2 class="task-title"><span id="dailyTaskName"></span></h2>
+        <div id="dailyTaskHistoryRow" class="daily-task-history-row">
+          <div id="dailyLastRunLabel" class="daily-last-run-label"></div>
+          <button id="dailyTaskOnairButton" class="daily-task-onair-button hidden" type="button" aria-haspopup="dialog" aria-controls="dailyTaskOnairModal">📻 オンエア実績あり！</button>
+        </div>
 
         <div id="dailyTaskCommentArea" class="notice-box"></div>
         <div id="dailyTaskCopyPreviewArea" class="daily-task-copy-preview hidden">
@@ -1377,8 +1390,8 @@
       <div id="setupIosDisplayQuestion" class="setup-question-block hidden">
         <h3>② (Safariの場合)画面の下にはどっちが表示されていますか？</h3>
         <div class="setup-choice-list setup-ios-display-choice-list">
-          <button type="button" class="setup-choice-button setup-ios-display-button" data-ios-display-type="safari-type01"><img src="../img/setting/setup-ios-type01.png" alt="タイプ①"><span>タイプ①</span></button>
-          <button type="button" class="setup-choice-button setup-ios-display-button" data-ios-display-type="safari-type02"><img src="../img/setting/setup-ios-type02.png" alt="タイプ②i"><span>タイプ②</span></button>
+          <button type="button" class="setup-choice-button setup-ios-display-button" data-ios-display-type="safari-type01"><img loading="lazy" decoding="async" src="../img/setting/setup-ios-type01.png" alt="タイプ①"><span>タイプ①</span></button>
+          <button type="button" class="setup-choice-button setup-ios-display-button" data-ios-display-type="safari-type02"><img loading="lazy" decoding="async" src="../img/setting/setup-ios-type02.png" alt="タイプ②i"><span>タイプ②</span></button>
           <button type="button" class="setup-choice-button" data-ios-display-type="chrome">Chromeを使用</button>
         </div>
       </div>
@@ -1429,7 +1442,7 @@
       </div>
   
       <div class="modal-body setup-modal-body">
-        <img src="../img/stepHelp/browser_first.png">
+        <img loading="lazy" decoding="async" src="../img/stepHelp/browser_first.png">
         <div id="firstVisitModalSns" class="firstvisit-sns-guide hidden"></div>
         <button type="button" class="primary-button" id="firstVisitOpenSetupButton">
           ホーム画面に追加する
@@ -1451,7 +1464,7 @@
         <button type="button" id="closePwaFirstVisitModalButton" class="modal-close-button" aria-label="閉じる">×</button>
       </div>
       <div class="modal-body setup-modal-body">
-        <img src="../img/stepHelp/pwa_first.png">
+        <img loading="lazy" decoding="async" src="../img/stepHelp/pwa_first.png">
         <button type="button" class="primary-button" id="pwaFirstVisitOpenUsageButton">
           使い方を見てから始める
         </button>
@@ -1779,6 +1792,36 @@
         </fieldset>
         <button type="button" class="primary-button setting-save-close-button" data-setting-save-close>保存して閉じる</button>
       </section>
+    </div>
+  </div>
+</div>
+
+<!-- デイリータスクのオンエア実績 -->
+<div id="dailyTaskOnairModal" class="modal-overlay hidden">
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="dailyTaskOnairTitle">
+    <div class="modal-header">
+      <h2 id="dailyTaskOnairTitle">過去30日間のオンエア実績</h2>
+      <button id="closeDailyTaskOnairModal" class="modal-close-button" type="button" aria-label="閉じる">×</button>
+    </div>
+    <div class="modal-body">
+      <p id="dailyTaskOnairProgramName" class="daily-task-onair-program"></p>
+      <ul id="dailyTaskOnairList" class="daily-task-onair-list"></ul>
+      <p class="daily-task-onair-note">リクエストにオンエアのお礼も添えてみませんか？</p>
+      <button id="dailyTaskOnairCloseButton" class="secondary-button" type="button">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<!-- チェックモード共有：共有・コピーAPIが利用できない場合のみ表示 -->
+<div id="checkModeShareModal" class="modal-overlay hidden">
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="checkModeShareTitle">
+    <div class="modal-header">
+      <h2 id="checkModeShareTitle">共有</h2>
+      <button id="closeCheckModeShareModal" class="modal-close-button" type="button" aria-label="閉じる">×</button>
+    </div>
+    <div class="modal-body">
+      <p>以下の文章を長押ししてコピーしてください。</p>
+      <textarea id="checkModeShareText" class="check-mode-share-text" rows="6" readonly aria-label="共有する文章"></textarea>
     </div>
   </div>
 </div>

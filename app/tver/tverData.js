@@ -5,19 +5,20 @@ const TVER_MODE_GRAPH_PATH = "../graph/";
 
 async function loadTverModeData() {
   // memberWorksを表示の正とする。レポート取得失敗時も番組一覧を表示。
-  const worksResponse = await fetch(TVER_MODE_WORKS_PATH, { cache: "no-store" });
-  if (!worksResponse.ok) throw new Error("memberWorksの取得に失敗しました");
-  const works = await worksResponse.json();
+  const [worksResult, reportResult] = await Promise.allSettled([
+    loadJsonFile(TVER_MODE_WORKS_PATH, "memberWorksJson.json"),
+    loadJsonFile(TVER_MODE_REPORT_PATH, "TVerランキングJSON")
+  ]);
+  if (worksResult.status === "rejected") throw worksResult.reason;
+  const works = worksResult.value;
   if (!Array.isArray(works)) throw new Error("memberWorksの形式が正しくありません");
 
   let reportData = { reports: {}, updatedAt: "" };
-  try {
-    const response = await fetch(TVER_MODE_REPORT_PATH, { cache: "no-store" });
-    if (!response.ok) throw new Error("ランキング取得失敗: " + response.status);
-    const data = await response.json();
+  if (reportResult.status === "fulfilled") {
+    const data = reportResult.value;
     if (data && typeof data.reports === "object" && data.reports) reportData = data;
-  } catch (error) {
-    console.warn("ランキング取得不可。簡易カードを表示します", error);
+  } else {
+    console.warn("ランキング取得不可。簡易カードを表示します", reportResult.reason);
   }
 
   const nowJst = getTverModeJapanNow();

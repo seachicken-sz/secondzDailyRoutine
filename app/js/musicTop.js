@@ -12,18 +12,17 @@ function getMusicTopCacheKey() {
   ].join("");
 }
 
+// 時間単位のキャッシュキーは維持し、初期化時の先行取得結果を共有する。
+function loadMusicTopData() {
+  return loadJsonFile(MUSIC_TOP_API_URL, "musicTopJson.json", { cacheBust: false });
+}
+
 // 音楽トップ用JSONを取得し、Spotify・USEN・人気リクエスト曲の表示をまとめて更新する。
 async function loadRequestRanking() {
   const area = document.getElementById("requestRankingArea");
 
   try {
-    const response = await fetch(MUSIC_TOP_API_URL);
-
-    if (!response.ok) {
-      throw new Error(`Music top API error: ${response.status}`);
-    }
-
-    const data = await response.json();
+    const data = await loadMusicTopData();
 
     // JSONの項目欠損時でも後続の描画処理が止まらないよう、配列項目は空配列に寄せる。
     const recentItems = Array.isArray(data.recentMusicTop)
