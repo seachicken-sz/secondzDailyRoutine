@@ -94,7 +94,7 @@ function updateFirstVisitModalSnsContent(targetElement, platform, browserType) {
         title: "<strong>🔰まずは標準ブラウザで開こう！</strong>",
         text: `
           画面の下の方にこんなの見えてませんか？<br>
-          <img src="../img/setting/setting_ios_x.jpeg">
+          <img loading="lazy" decoding="async" src="../img/setting/setting_ios_x.jpeg">
           もし見えていたら一番最初に、
           <ol>
             <li>画面の下にある<strong>「github.io」</strong>をタップ<br>
@@ -109,7 +109,7 @@ function updateFirstVisitModalSnsContent(targetElement, platform, browserType) {
         title: "<strong>🔰まずは標準ブラウザで開こう！</strong>",
         text: `
           画面の上の方にこんなの見えてませんか？<br>
-          <img src="../img/setting/setting_ios_threads.jpeg">
+          <img loading="lazy" decoding="async" src="../img/setting/setting_ios_threads.jpeg">
           もし見えていたら一番最初に、
           <ol>
             <li>画面の右上にある<strong>「<i class="bi bi-three-dots"></i>」</strong>をタップ<br>
@@ -124,7 +124,7 @@ function updateFirstVisitModalSnsContent(targetElement, platform, browserType) {
         title: "<strong>🔰まずは標準ブラウザで開こう！</strong>",
         text: `
           画面の下の方にこんなの見えてませんか？<br>
-          <img src="../img/setting/setting_ios_line.jpeg">
+          <img loading="lazy" decoding="async" src="../img/setting/setting_ios_line.jpeg">
           もし見えていたら一番最初に、
           <ol>
             <li>画面の右下にある<strong>「<i class="bi bi-three-dots-vertical"></i>」</strong>をタップ<br>
@@ -193,7 +193,7 @@ function updateHomeInstallGuideContent(platform, browserType) {
         title: "<strong>🔰まずは標準ブラウザで開こう！</strong>",
         text: `
           画面の下の方にこんなの見えてませんか？<br>
-          <img src="../img/setting/setting_ios_x.jpeg"><br>
+          <img loading="lazy" decoding="async" src="../img/setting/setting_ios_x.jpeg"><br>
           もし見えていたら「開始」を押す前に、
           <ol>
             <li>画面の下の<strong>「github.io」</strong>をタップ<br>
@@ -208,7 +208,7 @@ function updateHomeInstallGuideContent(platform, browserType) {
         title: "<strong>🔰まずは標準ブラウザで開こう！</strong>",
         text: `
          もしかして画面の上の方に、こんなの見えてませんか？<br>
-         <img src="../img/setting/setting_ios_threads.jpeg"><br>
+         <img loading="lazy" decoding="async" src="../img/setting/setting_ios_threads.jpeg"><br>
          もし見えていたら「開始」を押す前に、
           <ol>
             <li>画面の右上の<strong>「<i class="bi bi-three-dots"></i>」</strong>をタップ<br>
@@ -223,7 +223,7 @@ function updateHomeInstallGuideContent(platform, browserType) {
         title: "<strong>🔰まずは標準ブラウザで開こう！</strong>",
         text: `
           もしかして画面の下の方に、こんなの見えてませんか？<br>
-          <img src="../img/setting/setting_ios_line.jpeg"><br>
+          <img loading="lazy" decoding="async" src="../img/setting/setting_ios_line.jpeg"><br>
           もし見えていたら「開始」を押す前に、
           <ol>
             <li>画面の右下の<strong>「<i class="bi bi-three-dots-vertical"></i>」</strong>をタップ<br>
@@ -407,6 +407,7 @@ async function init() {
     // setting.js 側で定義されている想定
     initializeSetupGuide();
     bindCheckModeShareButtons();
+    prefetchInitialJson();
     if (initialCheckModeLink) {
       // 初期HTMLはHOME表示。途中のDailyを復元・保存せず、必要なチェックデータを先に取得する。
       state.currentStepElement = homeStepElement;
@@ -458,10 +459,8 @@ async function init() {
     const homeInfoList = await loadHomeInfoList();
     // ホーム画面のお知らせ/Information一覧を描画
     renderHomeInfoList(homeInfoList);   
-    // ホーム用リクエスト曲プルダウンを描画
+    // ホーム用リクエスト曲プルダウンと、おかわりDailyを描画
     await initializeHomeRequestSongSelect();
-    // ホームのおかわりDailyを描画
-    renderHomeDailyExtraList(state.dailyGroups);
     // ホームの期間限定タスクを描画
     renderHomeOnceMoreList(state.onceTasks);
     // USENランキング表示処理が存在する場合だけ実行
@@ -502,6 +501,7 @@ async function init() {
       // 上部ナビゲーションバーの表示状態を更新
       updateStepTopActionBar();
     } finally {
+      finishInitialJsonLoading();
       window.finishRefreshLoading?.();
     }
 }

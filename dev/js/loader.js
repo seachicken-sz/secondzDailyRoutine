@@ -1,12 +1,50 @@
-//JSON読み込み
-async function loadJsonFile(path, label) {
-  const response = await fetch(`${path}?ts=${Date.now()}`);
+// JSON読み込み：初期化中は取得結果を共有し、初期化後は取得中の通信だけ共有する。
+// 日次切替・モード再表示・更新ボタンでの再取得を妨げないよう永続キャッシュは使わない。
+const initialJsonResults = new Map();
+const pendingJsonRequests = new Map();
+let initialJsonLoading = true;
 
-  if (!response.ok) {
-    throw new Error(`${label} の取得に失敗しました。`);
+function loadJsonFile(path, label, { cacheBust = true } = {}) {
+  const url = new URL(path, location.href);
+  const key = url.href;
+  if (pendingJsonRequests.has(key)) return pendingJsonRequests.get(key);
+  if (initialJsonLoading && initialJsonResults.has(key)) {
+    return Promise.resolve(initialJsonResults.get(key));
   }
 
-  return response.json();
+  if (cacheBust) url.searchParams.set("ts", String(Date.now()));
+  const request = (async () => {
+    const response = await fetch(url.href, cacheBust ? { cache: "no-store" } : {});
+    if (!response.ok) {
+      throw new Error(`${label} の取得に失敗しました。`);
+    }
+    const data = await response.json();
+    if (initialJsonLoading) initialJsonResults.set(key, data);
+    return data;
+  })().finally(() => pendingJsonRequests.delete(key));
+  pendingJsonRequests.set(key, request);
+  return request;
+}
+
+// 取得だけを先行させ、stateへの反映・日付判定・描画は従来の初期化順序を維持する。
+function prefetchInitialJson() {
+  const paths = [
+    DATA_PATHS.spotifySongs, DATA_PATHS.onceTasks, DATA_PATHS.requestTexts,
+    DATA_PATHS.dailyGroups, DATA_PATHS.localGroups, DATA_PATHS.requestSongs,
+    "../data/myCustomJson.json", DATA_PATHS.homeInfoList,
+    DATA_PATHS.radioRequestSongOverrides, "../data/radioOnairJson.json"
+  ];
+  for (const path of paths) {
+    void loadJsonFile(path, path).catch(() => {}); // 本読込側で再試行・エラー処理する
+  }
+  if (typeof loadMusicTopData === "function") {
+    void loadMusicTopData().catch(() => {});
+  }
+}
+
+function finishInitialJsonLoading() {
+  initialJsonLoading = false;
+  initialJsonResults.clear();
 }
 
 //Spotify

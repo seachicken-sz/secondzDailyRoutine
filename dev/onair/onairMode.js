@@ -245,7 +245,8 @@ async function usenModeLoad() {
   usenModeFavorites=readUsenFavoriteKeys();usenModeMigrateFavorites();
   const status=document.getElementById("usenFixedRankingStatus");if(status)status.textContent=[!usenFixedData?"確定順位を取得できませんでした。":"",!usenModeData?"現在順位を取得できませんでした。":""].filter(Boolean).join(" ");
   const songStatus=document.getElementById("usenRequestStatus");if(songStatus)songStatus.textContent=[songs.status==="rejected"?"USEN楽曲一覧を取得できませんでした。":"",overrides.status==="rejected"?"期間限定曲を取得できませんでした。":"",!usenFixedData?"USEN放送実績を取得できませんでした。":"",!radioModeLoaded?"ラジオ実績を取得できませんでした。":""].filter(Boolean).join(" ");
-  usenModeRefreshResultFilter();usenModeRenderRanks();usenModeRenderSongs();renderRadioMode();
+  // ラジオ一覧は loadRadioMode() が取得直後に描画済み。
+  usenModeRenderRanks();usenModeRenderSongs();
 }
 function usenModeRefreshResultFilter() {
   const select=document.getElementById("radioModeSongFilter");if(!select)return;

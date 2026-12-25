@@ -114,8 +114,6 @@ async function initializeMemberWorks() {
     cleanupTverCheckedEpisodeMap();
     renderMemberWorks();
 
-    renderMemberWorks();
-
   } catch (error) {
     console.error(
       "メンバーお仕事読み込み失敗:",
@@ -129,15 +127,7 @@ async function initializeMemberWorks() {
  */
 async function loadTverRankingReportIds() {
   try {
-    const response = await fetch(TVER_RANKING_REPORT_JSON_PATH, {
-      cache: "no-store"
-    });
-
-    if (!response.ok) {
-      throw new Error(`TVerランキングJSON読み込み失敗: ${response.status}`);
-    }
-
-    const data = await response.json();
+    const data = await loadJsonFile(TVER_RANKING_REPORT_JSON_PATH, "TVerランキングJSON");
 
     if (!data || typeof data.reports !== "object" || data.reports === null) {
       return new Set();

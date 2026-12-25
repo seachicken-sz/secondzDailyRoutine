@@ -1394,6 +1394,7 @@ async function refreshHomeRequestSongDay() {
 
 async function initializeHomeRequestSongSelect() {
   if (!homeRequestSongSelectElement || !homeRequestSongSelectAreaElement) {
+    renderHomeDailyExtraList(state.dailyGroups || []);
     return;
   }
 

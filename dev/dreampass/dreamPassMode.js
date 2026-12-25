@@ -114,9 +114,7 @@ async function loadDreamPassMode() {
   const version = ++dreamPassLoadVersion;
   list.textContent = "データ読み込み中…";
   try {
-    const response = await fetch(DREAM_PASS_WORKS_URL, { cache: "no-store" });
-    if (!response.ok) throw new Error("memberWorks取得失敗: " + response.status);
-    const works = await response.json();
+    const works = await loadJsonFile(DREAM_PASS_WORKS_URL, "memberWorksJson.json");
     if (!Array.isArray(works)) throw new Error("memberWorksのデータ形式が不正です");
     if (version !== dreamPassLoadVersion) return;
     dreamPassRecords = works.filter(item =>
