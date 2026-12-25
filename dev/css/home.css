@@ -1378,3 +1378,27 @@
 .home-shortcut-card .home-check-mode-link:active { background: var(--color-brand-soft); }
 @media (max-width: 350px) { .home-shortcut-card .home-check-mode-links .home-check-mode-link { font-size: 11px; } }
 
+
+
+/* チェックモード見出し右端の共有ボタン。見出しは中央揃えを維持する。 */
+.check-mode-heading { position: relative; margin-bottom: 14px; }
+#homeStep :is(#tverModeContent, #dreamPassModeContent, #usenModeContent) .check-mode-heading > h2 {
+  margin: 0; padding: 0 60px; text-align: center;
+}
+.check-mode-heading .check-mode-share-button {
+  position: absolute; top: 50%; right: 0; transform: translateY(-50%);
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  width: auto; min-width: 44px; min-height: 44px; padding: 0 2px;
+  border: 0; border-radius: 6px; background: transparent; box-shadow: none;
+  color: var(--color-brand); font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer;
+}
+.check-mode-share-button i { font-size: 16px; }
+.check-mode-share-button:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 1px; }
+.check-mode-share-text { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; resize: vertical; }
+@media (max-width: 374px) {
+  #homeStep :is(#tverModeContent, #dreamPassModeContent, #usenModeContent) .check-mode-heading > h2 { padding: 0 44px; }
+  .check-mode-share-button span { display: none; }
+}
+@media (max-width: 335px) {
+  #homeStep :is(#tverModeContent, #dreamPassModeContent, #usenModeContent) .check-mode-heading > h2 { font-size: 18px; }
+}

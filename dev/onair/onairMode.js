@@ -67,7 +67,7 @@ function toggleUsenFavoriteKey(id) {
   usenModeRenderSongList();
   return true;
 }
-function initializeUsenMode() {
+function initializeUsenMode({ applyDefault = true } = {}) {
   try { const v = JSON.parse(localStorage.getItem(USEN_MODE_FAVORITES_KEY) || "[]"); usenModeFavorites = Array.isArray(v)?v:[]; } catch { usenModeFavorites=[]; }
   document.getElementById("usenModeDefaultCheckbox")?.addEventListener("change",e=>setHomeDefaultMode(e.target.checked?"usen":"normal","usen"));
   document.getElementById("usenRequestTab")?.addEventListener("click",()=>usenModeSetTab("request"));
@@ -111,7 +111,7 @@ function initializeUsenMode() {
   });
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!document.getElementById("usenModeContent")?.classList.contains("hidden"))void usenModeLoad();});
   syncHomeDefaultModeCheckboxes();
-  if(getHomeDefaultMode()==="usen")setUsenModeEnabled(true);
+  if(applyDefault&&getHomeDefaultMode()==="usen")setUsenModeEnabled(true);
 }
 function setUsenModeEnabled(enabled) {
   const content=document.getElementById("usenModeContent");

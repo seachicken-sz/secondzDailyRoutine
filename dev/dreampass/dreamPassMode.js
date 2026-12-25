@@ -32,7 +32,7 @@ function dreamPassPinButtonHtml(item) {
   return `<button type="button" class="check-mode-pin-button${pinned ? " is-pinned" : ""}" data-dreampass-pin="${dreamPassSafeHtml(key)}" aria-pressed="${pinned}" aria-label="${pinned ? "ピン留め解除" : "ピン留め"}" title="${pinned ? "ピン留め解除" : "先頭にピン留め"}"><i class="bi bi-pin-angle${pinned ? "-fill" : ""}" aria-hidden="true"></i></button>`;
 }
 
-function initializeDreamPassMode() {
+function initializeDreamPassMode({ applyDefault = true } = {}) {
   const toggle = document.getElementById("dreamPassModeToggleButton");
   if (!toggle) return;
   loadDreamPassPins();
@@ -64,7 +64,7 @@ function initializeDreamPassMode() {
     );
   }
   syncHomeDefaultModeCheckboxes();
-  if (getHomeDefaultMode() === "dreampass") setDreamPassModeEnabled(true);
+  if (applyDefault && getHomeDefaultMode() === "dreampass") setDreamPassModeEnabled(true);
 }
 
 function setDreamPassModeEnabled(enabled) {

@@ -132,6 +132,8 @@
   }
 
   function maybeOpen() {
+    // チェックモードの共有URLで開いた場合、自動案内だけ抑制する。
+    if (typeof isDirectCheckModeLaunch === "function" && isDirectCheckModeLaunch()) return;
     if (!ready || !isStandaloneMode() || openedThisForeground || document.hidden || state.currentStepElement !== homeStepElement) return;
     if (document.querySelector(".modal-overlay:not(.hidden)")) return;
     openGuide();

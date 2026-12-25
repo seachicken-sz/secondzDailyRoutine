@@ -561,7 +561,10 @@
     <!--TVerモード-->
     <div id="tverModeContent" class="tver-mode-content hidden">
       <div class="tver-mode-header">
-        <h2>TVerチェックモード</h2>
+        <div class="check-mode-heading">
+          <h2>TVerチェックモード</h2>
+          <button type="button" class="check-mode-share-button" data-check-mode-share="tver" aria-label="TVerチェックモードを共有" title="共有"><i class="bi bi-box-arrow-up" aria-hidden="true"></i><span>共有</span></button>
+        </div>
         <div class="home-mode-switcher check-mode-tab-nav" role="group" aria-label="表示モード切り替え">
           <button id="homeModeToggleButton" data-home-mode="home" type="button" class="home-mode-button" aria-label="HOMEを表示" aria-pressed="true" title="HOME">
             <i class="bi bi-house" aria-hidden="true"></i><span>HOME</span>
@@ -601,7 +604,10 @@
     <!--ドリパスチェックモード-->
     <div id="dreamPassModeContent" class="hidden">
       <header class="dream-pass-mode-header">
-        <h2>ドリパスチェックモード</h2>
+        <div class="check-mode-heading">
+          <h2>ドリパスチェックモード</h2>
+          <button type="button" class="check-mode-share-button" data-check-mode-share="dreampass" aria-label="ドリパスチェックモードを共有" title="共有"><i class="bi bi-box-arrow-up" aria-hidden="true"></i><span>共有</span></button>
+        </div>
         <div class="home-mode-switcher check-mode-tab-nav" role="group" aria-label="表示モード切り替え">
           <button data-home-mode="home" type="button" class="home-mode-button" aria-label="HOMEを表示" aria-pressed="false" title="HOME">
             <i class="bi bi-house" aria-hidden="true"></i><span>HOME</span>
@@ -629,7 +635,10 @@
     <!-- オンエアチェックモード（devのみ） -->
     <div id="usenModeContent" class="hidden">
       <header class="usen-mode-header">
-        <h2>オンエアチェックモード</h2>
+        <div class="check-mode-heading">
+          <h2>オンエアチェックモード</h2>
+          <button type="button" class="check-mode-share-button" data-check-mode-share="onair" aria-label="オンエアチェックモードを共有" title="共有"><i class="bi bi-box-arrow-up" aria-hidden="true"></i><span>共有</span></button>
+        </div>
         <div class="home-mode-switcher check-mode-tab-nav" role="group" aria-label="表示モード切り替え">
           <button data-home-mode="home" type="button" class="home-mode-button"><i class="bi bi-house" aria-hidden="true"></i><span>HOME</span></button>
           <button data-home-mode="tver" type="button" class="home-mode-button"><i class="bi bi-tv" aria-hidden="true"></i><span>TVer</span></button>
@@ -1779,6 +1788,20 @@
         </fieldset>
         <button type="button" class="primary-button setting-save-close-button" data-setting-save-close>保存して閉じる</button>
       </section>
+    </div>
+  </div>
+</div>
+
+<!-- チェックモード共有：共有・コピーAPIが利用できない場合のみ表示 -->
+<div id="checkModeShareModal" class="modal-overlay hidden">
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="checkModeShareTitle">
+    <div class="modal-header">
+      <h2 id="checkModeShareTitle">共有</h2>
+      <button id="closeCheckModeShareModal" class="modal-close-button" type="button" aria-label="閉じる">×</button>
+    </div>
+    <div class="modal-body">
+      <p>以下の文章を長押ししてコピーしてください。</p>
+      <textarea id="checkModeShareText" class="check-mode-share-text" rows="6" readonly aria-label="共有する文章"></textarea>
     </div>
   </div>
 </div>

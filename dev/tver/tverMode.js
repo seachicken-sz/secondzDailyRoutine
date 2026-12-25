@@ -174,7 +174,7 @@ function showNormalHomeMode() {
   if (returningHome) queueMicrotask(() => window.tamugotoCustomization?.onHome());
 }
 
-function initializeTverMode() {
+function initializeTverMode({ applyDefault = true } = {}) {
   const toggle = document.getElementById("tverModeToggleButton");
   const list = document.getElementById("tverModeList");
   if (!toggle || !list) return;
@@ -222,7 +222,7 @@ function initializeTverMode() {
     );
   }
   syncHomeDefaultModeCheckboxes();
-  setTverModeEnabled(getHomeDefaultMode() === "tver");
+  if (applyDefault) setTverModeEnabled(getHomeDefaultMode() === "tver");
 }
 
 function setTverModeEnabled(enabled) {

@@ -293,6 +293,107 @@ function openCurrentPageInAndroidChrome() {
 }
 
 // ==================================================
+// チェックモードへの直接リンクとモード共有
+// ==================================================
+function readCheckModeLink(search = location.search) {
+  const params = new URLSearchParams(search);
+  const mode = params.get("mode");
+  if (!["onair", "tver", "dreampass"].includes(mode)) return null;
+  const tab = params.get("tab");
+  return { mode, tab: mode === "onair" && ["song", "radio"].includes(tab) ? tab : null };
+}
+
+// 起動時の指定は今回のページ表示だけに適用する。URL・初期表示設定は変更しない。
+const initialCheckModeLink = readCheckModeLink();
+function isDirectCheckModeLaunch() {
+  return initialCheckModeLink !== null;
+}
+
+function initializeAllCheckModes(applyDefault = true) {
+  initializeTverMode({ applyDefault });
+  initializeDreamPassMode({ applyDefault });
+  initializeUsenMode({ applyDefault });
+  initializeRadioMode();
+}
+
+function logCheckModeAction(mode, action, data) {
+  if (typeof sendCheckModeLog === "function") {
+    void sendCheckModeLog(mode === "onair" ? "usen" : mode, action, data)
+      .catch(error => console.warn("チェックモードログ送信失敗", error));
+  }
+}
+
+function openDirectCheckMode(link) {
+  if (link.mode === "tver") setTverModeEnabled(true);
+  else if (link.mode === "dreampass") setDreamPassModeEnabled(true);
+  else {
+    // URL上の名前と既存の内部タブ名を対応させる。
+    if (link.tab === "radio") usenModeSetTab("ranking");
+    else if (link.tab === "song") usenModeSetTab("request");
+    setUsenModeEnabled(true);
+  }
+  logCheckModeAction(link.mode, "direct_open", { url: location.href });
+}
+
+const CHECK_MODE_SHARE_TEXTS = {
+  onair: "timeleszのラジオオンエア情報📻\n過去30日間のオンエア実績はこちら！\n#タムごとDaily",
+  tver: "timeleszのTVer配信情報📺\nいいねとお気に入り登録をお忘れなく！\n#タムごとDaily",
+  dreampass: "timeleszのドリパス情報🎬\n見たい作品には投票とお気に入り登録を！\n#タムごとDaily"
+};
+
+function buildCheckModeShare(mode) {
+  if (!Object.hasOwn(CHECK_MODE_SHARE_TEXTS, mode)) return null;
+  // 現在と同じ環境（dev/app）のURLを使い、他のパラメータは持ち越さない。
+  const url = new URL("./", location.href);
+  url.searchParams.set("mode", mode);
+  if (mode === "onair") url.searchParams.set("tab", usenModeTab === "ranking" ? "radio" : "song");
+  return { url: url.href, text: CHECK_MODE_SHARE_TEXTS[mode] + "\n" + url.href };
+}
+
+function openCheckModeShareFallback(text) {
+  const modal = document.getElementById("checkModeShareModal");
+  const field = document.getElementById("checkModeShareText");
+  if (!modal || !field) return;
+  field.value = text;
+  modal.classList.remove("hidden");
+  field.focus();
+  field.select();
+}
+
+async function shareCheckMode(mode) {
+  const share = buildCheckModeShare(mode);
+  if (!share) return;
+
+  // 投稿完了ではなく、共有ボタンを押した操作を記録する。
+  logCheckModeAction(mode, "share", { url: share.url });
+  if (typeof navigator.share === "function") {
+    try {
+      await navigator.share({ text: share.text });
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(share.text);
+    alert("共有する文章をコピーしました。");
+  } catch {
+    openCheckModeShareFallback(share.text);
+  }
+}
+
+function bindCheckModeShareButtons() {
+  document.querySelectorAll("[data-check-mode-share]").forEach(button => {
+    button.addEventListener("click", () => void shareCheckMode(button.dataset.checkModeShare));
+  });
+  const modal = document.getElementById("checkModeShareModal");
+  const close = () => modal?.classList.add("hidden");
+  document.getElementById("closeCheckModeShareModal")?.addEventListener("click", close);
+  modal?.addEventListener("click", event => { if (event.target === modal) close(); });
+  modal?.addEventListener("keydown", event => { if (event.key === "Escape") close(); });
+}
+
+// ==================================================
 // 初期表示
 // ==================================================
 // DOMContentLoaded時に呼ばれるメイン初期化処理
@@ -305,6 +406,14 @@ async function init() {
     // 初回設定モーダル/案内まわりの初期化
     // setting.js 側で定義されている想定
     initializeSetupGuide();
+    bindCheckModeShareButtons();
+    if (initialCheckModeLink) {
+      // 初期HTMLはHOME表示。途中のDailyを復元・保存せず、必要なチェックデータを先に取得する。
+      state.currentStepElement = homeStepElement;
+      updateStepTopActionBar();
+      initializeAllCheckModes(false);
+      openDirectCheckMode(initialCheckModeLink);
+    }
     // Spotify曲一覧JSONを読み込む
     const songs = await loadSpotifySongs();
     routineSpotifySongCatalog = songs;
@@ -362,15 +471,16 @@ async function init() {
     }
     // 保存済みの途中再開データがあれば復元
     // なければホーム画面を表示
-    await restoreFlowStateOrHome();
-    initializeTverMode();
-    initializeDreamPassMode();
-    initializeUsenMode();
-    initializeRadioMode();
-    // ブラウザアクセスかつ初回のみ初回設定モーダル表示
-    autoOpenFirstSetupModalIfNeeded();
-    //PWA用初回モーダル表示
-    autoOpenPwaFirstVisitModalIfNeeded();
+    if (!initialCheckModeLink) {
+      await restoreFlowStateOrHome();
+      initializeAllCheckModes();
+      // 通常起動時だけ初回案内を自動表示する。
+      autoOpenFirstSetupModalIfNeeded();
+      autoOpenPwaFirstVisitModalIfNeeded();
+    } else {
+      // 直接閲覧からHOMEに移動した場合も通常の操作を利用できるようにする。
+      updateStartRoutineButtonLabel();
+    }
     window.tamugotoCustomization?.initialize();
     } catch (error) {
       // 初期化中に何か失敗した場合は、最低限ホームが壊れないようにする
