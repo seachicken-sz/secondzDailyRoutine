@@ -4,14 +4,22 @@
     "stationName": "NACK5",
     "programName": "HITS! THE TOWN Part2",
     "onairAt": "2026-12-26T14:16:20+09:00",
-    "radikoUrl": "https://radiko.jp/share/?t=20261226141620&sid=NACK5"
+    "radikoUrl": "https://radiko.jp/share/?t=20261226141620&sid=NACK5",
+    "messageUrl": "https://www.nack5.co.jp/program/hitsthetown/",
+    "taskIds": [
+      "daily_nack5"
+    ]
   },
   {
     "songName": "本当のことを言うと",
     "stationName": "エフエム宮崎",
     "programName": "WEEKEND JAM",
     "onairAt": "2026-12-25T18:50:17+09:00",
-    "radikoUrl": "https://radiko.jp/share/?t=20261225185017&sid=JOYFM"
+    "radikoUrl": "https://radiko.jp/share/?t=20261225185017&sid=JOYFM",
+    "messageUrl": "https://joyfm.co.jp/request/weekendjam/",
+    "taskIds": [
+      "local_joyfm_weekendjam"
+    ]
   },
   {
     "songName": "本当のことを言うと",
