@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026/12/26 20:04",
+  "updatedAt": "2026/12/26 21:04",
   "reports": {
     "srq085btpl": {
       "programTitle": "タイムレスマン",
       "broadcastDate": "2026/12/25",
-      "updatedAt": "2026/12/26 20:04",
+      "updatedAt": "2026/12/26 21:04",
       "episodeId": "epjt8hbsur",
       "subtitle": "店長が教えたくない！超貴重完売グルメマン",
-      "likes": "6206",
+      "likes": "6431",
       "favorites": "79.7万",
       "likePoints": [
         {
@@ -97,6 +97,10 @@
         {
           "hour": 22,
           "likes": 6206
+        },
+        {
+          "hour": 23,
+          "likes": 6431
         }
       ],
       "previousLikePoints": [
@@ -527,291 +531,10 @@
       ],
       "rankings": [
         {
-          "type": "all",
-          "label": "総合",
-          "currentRank": 27,
-          "elapsedHour": 22,
-          "elapsedRank": 27,
-          "currentPoints": [
-            {
-              "hour": 15,
-              "rank": 41
-            },
-            {
-              "hour": 16,
-              "rank": 34
-            },
-            {
-              "hour": 17,
-              "rank": 34
-            },
-            {
-              "hour": 18,
-              "rank": 33
-            },
-            {
-              "hour": 19,
-              "rank": 30
-            },
-            {
-              "hour": 20,
-              "rank": 29
-            },
-            {
-              "hour": 21,
-              "rank": 29
-            },
-            {
-              "hour": 22,
-              "rank": 27
-            }
-          ],
-          "previousPoints": [
-            {
-              "hour": 13,
-              "rank": 43
-            },
-            {
-              "hour": 14,
-              "rank": 39
-            },
-            {
-              "hour": 15,
-              "rank": 36
-            },
-            {
-              "hour": 16,
-              "rank": 32
-            },
-            {
-              "hour": 17,
-              "rank": 31
-            },
-            {
-              "hour": 18,
-              "rank": 29
-            },
-            {
-              "hour": 19,
-              "rank": 26
-            },
-            {
-              "hour": 20,
-              "rank": 25
-            },
-            {
-              "hour": 21,
-              "rank": 22
-            },
-            {
-              "hour": 23,
-              "rank": 20
-            },
-            {
-              "hour": 24,
-              "rank": 20
-            },
-            {
-              "hour": 25,
-              "rank": 20
-            },
-            {
-              "hour": 26,
-              "rank": 21
-            },
-            {
-              "hour": 27,
-              "rank": 21
-            },
-            {
-              "hour": 28,
-              "rank": 22
-            },
-            {
-              "hour": 29,
-              "rank": 22
-            },
-            {
-              "hour": 30,
-              "rank": 22
-            },
-            {
-              "hour": 31,
-              "rank": 23
-            },
-            {
-              "hour": 32,
-              "rank": 23
-            },
-            {
-              "hour": 33,
-              "rank": 23
-            },
-            {
-              "hour": 34,
-              "rank": 23
-            },
-            {
-              "hour": 35,
-              "rank": 23
-            },
-            {
-              "hour": 36,
-              "rank": 23
-            },
-            {
-              "hour": 37,
-              "rank": 23
-            },
-            {
-              "hour": 38,
-              "rank": 26
-            },
-            {
-              "hour": 39,
-              "rank": 26
-            },
-            {
-              "hour": 40,
-              "rank": 26
-            },
-            {
-              "hour": 41,
-              "rank": 27
-            },
-            {
-              "hour": 42,
-              "rank": 28
-            },
-            {
-              "hour": 43,
-              "rank": 29
-            },
-            {
-              "hour": 44,
-              "rank": 29
-            },
-            {
-              "hour": 45,
-              "rank": 30
-            },
-            {
-              "hour": 46,
-              "rank": 30
-            },
-            {
-              "hour": 47,
-              "rank": 31
-            },
-            {
-              "hour": 48,
-              "rank": 32
-            },
-            {
-              "hour": 49,
-              "rank": 36
-            },
-            {
-              "hour": 50,
-              "rank": 37
-            },
-            {
-              "hour": 51,
-              "rank": 38
-            },
-            {
-              "hour": 52,
-              "rank": 38
-            },
-            {
-              "hour": 53,
-              "rank": 38
-            },
-            {
-              "hour": 54,
-              "rank": 37
-            },
-            {
-              "hour": 55,
-              "rank": 38
-            },
-            {
-              "hour": 56,
-              "rank": 38
-            },
-            {
-              "hour": 57,
-              "rank": 39
-            },
-            {
-              "hour": 58,
-              "rank": 40
-            },
-            {
-              "hour": 59,
-              "rank": 41
-            },
-            {
-              "hour": 60,
-              "rank": 41
-            },
-            {
-              "hour": 61,
-              "rank": 42
-            },
-            {
-              "hour": 62,
-              "rank": 44
-            },
-            {
-              "hour": 63,
-              "rank": 44
-            },
-            {
-              "hour": 64,
-              "rank": 47
-            },
-            {
-              "hour": 65,
-              "rank": 47
-            },
-            {
-              "hour": 66,
-              "rank": 50
-            },
-            {
-              "hour": 68,
-              "rank": 49
-            },
-            {
-              "hour": 69,
-              "rank": 50
-            }
-          ],
-          "nearbyRanking": [
-            {
-              "rank": 24,
-              "title": "1周回って知らない話"
-            },
-            {
-              "rank": 25,
-              "title": "極道上司に愛されたら season2"
-            },
-            {
-              "rank": 26,
-              "title": "LOST10"
-            },
-            {
-              "rank": 27,
-              "title": "タイムレスマン"
-            }
-          ]
-        },
-        {
           "type": "variety",
           "label": "バラエティ",
           "currentRank": 13,
-          "elapsedHour": 22,
+          "elapsedHour": 23,
           "elapsedRank": 13,
           "currentPoints": [
             {
@@ -864,6 +587,10 @@
             },
             {
               "hour": 22,
+              "rank": 13
+            },
+            {
+              "hour": 23,
               "rank": 13
             }
           ],
@@ -1512,19 +1239,304 @@
           "nearbyRanking": [
             {
               "rank": 10,
-              "title": "ぐるぐるナインティナイン"
+              "title": "ちゃんみな寒中TAKE▼川口春奈VS温泉同好会▼出川&手越の珍言"
             },
             {
               "rank": 11,
-              "title": "それSnow Manにやらせて下さい"
+              "title": "番組初！Snow Man同士が完コピダンス対決＆松岡昌宏とTV初共演！居酒屋でガチトークSP"
             },
             {
               "rank": 12,
-              "title": "1周回って知らない話"
+              "title": "高嶋ちさ子のスイス家族旅に独占密着!!"
             },
             {
               "rank": 13,
-              "title": "タイムレスマン"
+              "title": "店長が教えたくない！超貴重完売グルメマン"
+            }
+          ]
+        },
+        {
+          "type": "all",
+          "label": "総合",
+          "currentRank": 24,
+          "elapsedHour": 23,
+          "elapsedRank": 24,
+          "currentPoints": [
+            {
+              "hour": 15,
+              "rank": 41
+            },
+            {
+              "hour": 16,
+              "rank": 34
+            },
+            {
+              "hour": 17,
+              "rank": 34
+            },
+            {
+              "hour": 18,
+              "rank": 33
+            },
+            {
+              "hour": 19,
+              "rank": 30
+            },
+            {
+              "hour": 20,
+              "rank": 29
+            },
+            {
+              "hour": 21,
+              "rank": 29
+            },
+            {
+              "hour": 22,
+              "rank": 27
+            },
+            {
+              "hour": 23,
+              "rank": 24
+            }
+          ],
+          "previousPoints": [
+            {
+              "hour": 13,
+              "rank": 43
+            },
+            {
+              "hour": 14,
+              "rank": 39
+            },
+            {
+              "hour": 15,
+              "rank": 36
+            },
+            {
+              "hour": 16,
+              "rank": 32
+            },
+            {
+              "hour": 17,
+              "rank": 31
+            },
+            {
+              "hour": 18,
+              "rank": 29
+            },
+            {
+              "hour": 19,
+              "rank": 26
+            },
+            {
+              "hour": 20,
+              "rank": 25
+            },
+            {
+              "hour": 21,
+              "rank": 22
+            },
+            {
+              "hour": 23,
+              "rank": 20
+            },
+            {
+              "hour": 24,
+              "rank": 20
+            },
+            {
+              "hour": 25,
+              "rank": 20
+            },
+            {
+              "hour": 26,
+              "rank": 21
+            },
+            {
+              "hour": 27,
+              "rank": 21
+            },
+            {
+              "hour": 28,
+              "rank": 22
+            },
+            {
+              "hour": 29,
+              "rank": 22
+            },
+            {
+              "hour": 30,
+              "rank": 22
+            },
+            {
+              "hour": 31,
+              "rank": 23
+            },
+            {
+              "hour": 32,
+              "rank": 23
+            },
+            {
+              "hour": 33,
+              "rank": 23
+            },
+            {
+              "hour": 34,
+              "rank": 23
+            },
+            {
+              "hour": 35,
+              "rank": 23
+            },
+            {
+              "hour": 36,
+              "rank": 23
+            },
+            {
+              "hour": 37,
+              "rank": 23
+            },
+            {
+              "hour": 38,
+              "rank": 26
+            },
+            {
+              "hour": 39,
+              "rank": 26
+            },
+            {
+              "hour": 40,
+              "rank": 26
+            },
+            {
+              "hour": 41,
+              "rank": 27
+            },
+            {
+              "hour": 42,
+              "rank": 28
+            },
+            {
+              "hour": 43,
+              "rank": 29
+            },
+            {
+              "hour": 44,
+              "rank": 29
+            },
+            {
+              "hour": 45,
+              "rank": 30
+            },
+            {
+              "hour": 46,
+              "rank": 30
+            },
+            {
+              "hour": 47,
+              "rank": 31
+            },
+            {
+              "hour": 48,
+              "rank": 32
+            },
+            {
+              "hour": 49,
+              "rank": 36
+            },
+            {
+              "hour": 50,
+              "rank": 37
+            },
+            {
+              "hour": 51,
+              "rank": 38
+            },
+            {
+              "hour": 52,
+              "rank": 38
+            },
+            {
+              "hour": 53,
+              "rank": 38
+            },
+            {
+              "hour": 54,
+              "rank": 37
+            },
+            {
+              "hour": 55,
+              "rank": 38
+            },
+            {
+              "hour": 56,
+              "rank": 38
+            },
+            {
+              "hour": 57,
+              "rank": 39
+            },
+            {
+              "hour": 58,
+              "rank": 40
+            },
+            {
+              "hour": 59,
+              "rank": 41
+            },
+            {
+              "hour": 60,
+              "rank": 41
+            },
+            {
+              "hour": 61,
+              "rank": 42
+            },
+            {
+              "hour": 62,
+              "rank": 44
+            },
+            {
+              "hour": 63,
+              "rank": 44
+            },
+            {
+              "hour": 64,
+              "rank": 47
+            },
+            {
+              "hour": 65,
+              "rank": 47
+            },
+            {
+              "hour": 66,
+              "rank": 50
+            },
+            {
+              "hour": 68,
+              "rank": 49
+            },
+            {
+              "hour": 69,
+              "rank": 50
+            }
+          ],
+          "nearbyRanking": [
+            {
+              "rank": 21,
+              "title": "番組初！Snow Man同士が完コピダンス対決＆松岡昌宏とTV初共演！居酒屋でガチトークSP"
+            },
+            {
+              "rank": 22,
+              "title": "VIVANTチンギス「映画大ヒット記念！ベキとの運命の物語」"
+            },
+            {
+              "rank": 23,
+              "title": "高嶋ちさ子のスイス家族旅に独占密着!!"
+            },
+            {
+              "rank": 24,
+              "title": "店長が教えたくない！超貴重完売グルメマン"
             }
           ]
         }
@@ -1533,10 +1545,10 @@
     "srg8u5vpld": {
       "programTitle": "timeleszファミリア",
       "broadcastDate": "2026/12/25",
-      "updatedAt": "2026/12/26 20:04",
+      "updatedAt": "2026/12/26 21:04",
       "episodeId": "epe3dq2zxc",
       "subtitle": "Xmas全国伝統工芸で彩る「和のツリー」完成なるか",
-      "likes": "5794",
+      "likes": "6033",
       "favorites": "38万",
       "likePoints": [
         {
@@ -1622,6 +1634,10 @@
         {
           "hour": 30,
           "likes": 5794
+        },
+        {
+          "hour": 31,
+          "likes": 6033
         }
       ],
       "previousLikePoints": [
@@ -2140,304 +2156,19 @@
         {
           "hour": 150,
           "likes": 13000
+        },
+        {
+          "hour": 151,
+          "likes": 13000
         }
       ],
       "rankings": [
         {
-          "type": "all",
-          "label": "総合",
-          "currentRank": 37,
-          "elapsedHour": 30,
-          "elapsedRank": 37,
-          "currentPoints": [
-            {
-              "hour": 26,
-              "rank": 47
-            },
-            {
-              "hour": 27,
-              "rank": 42
-            },
-            {
-              "hour": 28,
-              "rank": 40
-            },
-            {
-              "hour": 29,
-              "rank": 40
-            },
-            {
-              "hour": 30,
-              "rank": 37
-            }
-          ],
-          "previousPoints": [
-            {
-              "hour": 21,
-              "rank": 45
-            },
-            {
-              "hour": 22,
-              "rank": 40
-            },
-            {
-              "hour": 23,
-              "rank": 35
-            },
-            {
-              "hour": 24,
-              "rank": 32
-            },
-            {
-              "hour": 25,
-              "rank": 27
-            },
-            {
-              "hour": 26,
-              "rank": 25
-            },
-            {
-              "hour": 27,
-              "rank": 25
-            },
-            {
-              "hour": 28,
-              "rank": 25
-            },
-            {
-              "hour": 29,
-              "rank": 24
-            },
-            {
-              "hour": 30,
-              "rank": 23
-            },
-            {
-              "hour": 31,
-              "rank": 19
-            },
-            {
-              "hour": 32,
-              "rank": 17
-            },
-            {
-              "hour": 33,
-              "rank": 20
-            },
-            {
-              "hour": 34,
-              "rank": 22
-            },
-            {
-              "hour": 35,
-              "rank": 22
-            },
-            {
-              "hour": 36,
-              "rank": 21
-            },
-            {
-              "hour": 37,
-              "rank": 21
-            },
-            {
-              "hour": 38,
-              "rank": 21
-            },
-            {
-              "hour": 39,
-              "rank": 21
-            },
-            {
-              "hour": 40,
-              "rank": 21
-            },
-            {
-              "hour": 41,
-              "rank": 21
-            },
-            {
-              "hour": 42,
-              "rank": 22
-            },
-            {
-              "hour": 43,
-              "rank": 23
-            },
-            {
-              "hour": 44,
-              "rank": 24
-            },
-            {
-              "hour": 45,
-              "rank": 24
-            },
-            {
-              "hour": 46,
-              "rank": 25
-            },
-            {
-              "hour": 47,
-              "rank": 24
-            },
-            {
-              "hour": 48,
-              "rank": 24
-            },
-            {
-              "hour": 49,
-              "rank": 25
-            },
-            {
-              "hour": 50,
-              "rank": 27
-            },
-            {
-              "hour": 51,
-              "rank": 29
-            },
-            {
-              "hour": 52,
-              "rank": 31
-            },
-            {
-              "hour": 53,
-              "rank": 31
-            },
-            {
-              "hour": 54,
-              "rank": 33
-            },
-            {
-              "hour": 55,
-              "rank": 33
-            },
-            {
-              "hour": 56,
-              "rank": 33
-            },
-            {
-              "hour": 57,
-              "rank": 33
-            },
-            {
-              "hour": 58,
-              "rank": 33
-            },
-            {
-              "hour": 59,
-              "rank": 34
-            },
-            {
-              "hour": 60,
-              "rank": 34
-            },
-            {
-              "hour": 61,
-              "rank": 34
-            },
-            {
-              "hour": 62,
-              "rank": 34
-            },
-            {
-              "hour": 63,
-              "rank": 34
-            },
-            {
-              "hour": 64,
-              "rank": 34
-            },
-            {
-              "hour": 65,
-              "rank": 34
-            },
-            {
-              "hour": 66,
-              "rank": 35
-            },
-            {
-              "hour": 67,
-              "rank": 35
-            },
-            {
-              "hour": 68,
-              "rank": 35
-            },
-            {
-              "hour": 69,
-              "rank": 36
-            },
-            {
-              "hour": 70,
-              "rank": 37
-            },
-            {
-              "hour": 71,
-              "rank": 37
-            },
-            {
-              "hour": 72,
-              "rank": 41
-            },
-            {
-              "hour": 73,
-              "rank": 41
-            },
-            {
-              "hour": 74,
-              "rank": 42
-            },
-            {
-              "hour": 75,
-              "rank": 43
-            },
-            {
-              "hour": 76,
-              "rank": 45
-            },
-            {
-              "hour": 77,
-              "rank": 45
-            },
-            {
-              "hour": 78,
-              "rank": 47
-            },
-            {
-              "hour": 79,
-              "rank": 47
-            },
-            {
-              "hour": 81,
-              "rank": 49
-            }
-          ],
-          "nearbyRanking": [
-            {
-              "rank": 34,
-              "title": "あにいもうと"
-            },
-            {
-              "rank": 35,
-              "title": "有吉の壁"
-            },
-            {
-              "rank": 36,
-              "title": "妻を引退します"
-            },
-            {
-              "rank": 37,
-              "title": "timeleszファミリア"
-            }
-          ]
-        },
-        {
           "type": "variety",
           "label": "バラエティ",
-          "currentRank": 18,
-          "elapsedHour": 30,
-          "elapsedRank": 18,
+          "currentRank": 17,
+          "elapsedHour": 31,
+          "elapsedRank": 17,
           "currentPoints": [
             {
               "hour": 21,
@@ -2478,6 +2209,10 @@
             {
               "hour": 30,
               "rank": 18
+            },
+            {
+              "hour": 31,
+              "rank": 17
             }
           ],
           "previousPoints": [
@@ -3000,20 +2735,313 @@
           ],
           "nearbyRanking": [
             {
+              "rank": 14,
+              "title": "厄年女&令和の婚活!!ストレス発散お焚き上げSP"
+            },
+            {
               "rank": 15,
-              "title": "上田と女がDEEPに吠える夜"
+              "title": "年末年始増える帰省の日程調整や義両親への手土産…その行動「キン・キーピング」かも"
             },
             {
               "rank": 16,
-              "title": "華大さんと千鳥くん"
+              "title": "【前編】年末運試し！熱海ロケ2時間SP♪結婚後初バラエティりくりゅうの素顔"
             },
             {
               "rank": 17,
-              "title": "有吉の壁"
+              "title": "Xmas全国伝統工芸で彩る「和のツリー」完成なるか"
+            }
+          ]
+        },
+        {
+          "type": "all",
+          "label": "総合",
+          "currentRank": 33,
+          "elapsedHour": 31,
+          "elapsedRank": 33,
+          "currentPoints": [
+            {
+              "hour": 26,
+              "rank": 47
             },
             {
-              "rank": 18,
-              "title": "timeleszファミリア"
+              "hour": 27,
+              "rank": 42
+            },
+            {
+              "hour": 28,
+              "rank": 40
+            },
+            {
+              "hour": 29,
+              "rank": 40
+            },
+            {
+              "hour": 30,
+              "rank": 37
+            },
+            {
+              "hour": 31,
+              "rank": 33
+            }
+          ],
+          "previousPoints": [
+            {
+              "hour": 21,
+              "rank": 45
+            },
+            {
+              "hour": 22,
+              "rank": 40
+            },
+            {
+              "hour": 23,
+              "rank": 35
+            },
+            {
+              "hour": 24,
+              "rank": 32
+            },
+            {
+              "hour": 25,
+              "rank": 27
+            },
+            {
+              "hour": 26,
+              "rank": 25
+            },
+            {
+              "hour": 27,
+              "rank": 25
+            },
+            {
+              "hour": 28,
+              "rank": 25
+            },
+            {
+              "hour": 29,
+              "rank": 24
+            },
+            {
+              "hour": 30,
+              "rank": 23
+            },
+            {
+              "hour": 31,
+              "rank": 19
+            },
+            {
+              "hour": 32,
+              "rank": 17
+            },
+            {
+              "hour": 33,
+              "rank": 20
+            },
+            {
+              "hour": 34,
+              "rank": 22
+            },
+            {
+              "hour": 35,
+              "rank": 22
+            },
+            {
+              "hour": 36,
+              "rank": 21
+            },
+            {
+              "hour": 37,
+              "rank": 21
+            },
+            {
+              "hour": 38,
+              "rank": 21
+            },
+            {
+              "hour": 39,
+              "rank": 21
+            },
+            {
+              "hour": 40,
+              "rank": 21
+            },
+            {
+              "hour": 41,
+              "rank": 21
+            },
+            {
+              "hour": 42,
+              "rank": 22
+            },
+            {
+              "hour": 43,
+              "rank": 23
+            },
+            {
+              "hour": 44,
+              "rank": 24
+            },
+            {
+              "hour": 45,
+              "rank": 24
+            },
+            {
+              "hour": 46,
+              "rank": 25
+            },
+            {
+              "hour": 47,
+              "rank": 24
+            },
+            {
+              "hour": 48,
+              "rank": 24
+            },
+            {
+              "hour": 49,
+              "rank": 25
+            },
+            {
+              "hour": 50,
+              "rank": 27
+            },
+            {
+              "hour": 51,
+              "rank": 29
+            },
+            {
+              "hour": 52,
+              "rank": 31
+            },
+            {
+              "hour": 53,
+              "rank": 31
+            },
+            {
+              "hour": 54,
+              "rank": 33
+            },
+            {
+              "hour": 55,
+              "rank": 33
+            },
+            {
+              "hour": 56,
+              "rank": 33
+            },
+            {
+              "hour": 57,
+              "rank": 33
+            },
+            {
+              "hour": 58,
+              "rank": 33
+            },
+            {
+              "hour": 59,
+              "rank": 34
+            },
+            {
+              "hour": 60,
+              "rank": 34
+            },
+            {
+              "hour": 61,
+              "rank": 34
+            },
+            {
+              "hour": 62,
+              "rank": 34
+            },
+            {
+              "hour": 63,
+              "rank": 34
+            },
+            {
+              "hour": 64,
+              "rank": 34
+            },
+            {
+              "hour": 65,
+              "rank": 34
+            },
+            {
+              "hour": 66,
+              "rank": 35
+            },
+            {
+              "hour": 67,
+              "rank": 35
+            },
+            {
+              "hour": 68,
+              "rank": 35
+            },
+            {
+              "hour": 69,
+              "rank": 36
+            },
+            {
+              "hour": 70,
+              "rank": 37
+            },
+            {
+              "hour": 71,
+              "rank": 37
+            },
+            {
+              "hour": 72,
+              "rank": 41
+            },
+            {
+              "hour": 73,
+              "rank": 41
+            },
+            {
+              "hour": 74,
+              "rank": 42
+            },
+            {
+              "hour": 75,
+              "rank": 43
+            },
+            {
+              "hour": 76,
+              "rank": 45
+            },
+            {
+              "hour": 77,
+              "rank": 45
+            },
+            {
+              "hour": 78,
+              "rank": 47
+            },
+            {
+              "hour": 79,
+              "rank": 47
+            },
+            {
+              "hour": 81,
+              "rank": 49
+            }
+          ],
+          "nearbyRanking": [
+            {
+              "rank": 30,
+              "title": "第62話「Inherit the crown」"
+            },
+            {
+              "rank": 31,
+              "title": "第12話 幸せにしたい人"
+            },
+            {
+              "rank": 32,
+              "title": "【前編】年末運試し！熱海ロケ2時間SP♪結婚後初バラエティりくりゅうの素顔"
+            },
+            {
+              "rank": 33,
+              "title": "Xmas全国伝統工芸で彩る「和のツリー」完成なるか"
             }
           ]
         }
@@ -3022,10 +3050,10 @@
     "sr9q4n3zsc": {
       "programTitle": "地球まるごと大実験 ネイチャーティーチャー",
       "broadcastDate": "2026/12/15",
-      "updatedAt": "2026/12/26 20:04",
+      "updatedAt": "2026/12/26 21:04",
       "episodeId": "ep7tauadah",
       "subtitle": "チョコプラ・timeleszが「ネイティー大反省会」で過去の実験を振り返る！",
-      "likes": "9692",
+      "likes": "9699",
       "favorites": "7万",
       "likePoints": [
         {
@@ -3187,66 +3215,6 @@
       ],
       "previousLikePoints": [],
       "rankings": [
-        {
-          "type": "all",
-          "label": "総合",
-          "currentRank": null,
-          "elapsedHour": null,
-          "elapsedRank": null,
-          "currentPoints": [
-            {
-              "hour": 23,
-              "rank": 49
-            },
-            {
-              "hour": 24,
-              "rank": 47
-            },
-            {
-              "hour": 25,
-              "rank": 47
-            },
-            {
-              "hour": 27,
-              "rank": 47
-            },
-            {
-              "hour": 28,
-              "rank": 47
-            },
-            {
-              "hour": 29,
-              "rank": 49
-            },
-            {
-              "hour": 30,
-              "rank": 49
-            },
-            {
-              "hour": 31,
-              "rank": 49
-            }
-          ],
-          "previousPoints": [],
-          "nearbyRanking": [
-            {
-              "rank": 47,
-              "title": "千原ジュニアの座王"
-            },
-            {
-              "rank": 48,
-              "title": "溺愛カレシの作り方 〜セから本命になる女の子の話〜"
-            },
-            {
-              "rank": 49,
-              "title": "夫が寝たあとに"
-            },
-            {
-              "rank": 50,
-              "title": "千鳥ナイト（ノブ・ツッコミサーキット）"
-            }
-          ]
-        },
         {
           "type": "vtr",
           "label": "VTR/ロケ",
@@ -4316,19 +4284,19 @@
           "nearbyRanking": [
             {
               "rank": 47,
-              "title": "オモウマい店"
+              "title": "（前編）オモウマい店★燃えろ！炎の４時間ＳＰ！！オモ納め得得得大号【爆炎燃やしラーメン】【能登親子】"
             },
             {
               "rank": 48,
-              "title": "ジョブチューン ～アノ職業のヒミツぶっちゃけます！"
+              "title": "広島県に６つのJUST！＃２０"
             },
             {
               "rank": 49,
-              "title": "Travis JapanノJUST！シン日本遺産"
+              "title": "2026年TVer再生回数ランキング"
             },
             {
               "rank": 50,
-              "title": "よるのブランチ"
+              "title": "アメリカ横断ウルトラクイズ伝説の名勝負から令和の最新作まで一挙大放出SP"
             }
           ]
         },
@@ -4561,19 +4529,19 @@
           "nearbyRanking": [
             {
               "rank": 47,
-              "title": "Golden SixTONES"
+              "title": "【涙腺崩壊SP】妻の余命宣告…最期を看取った夫の想い"
             },
             {
               "rank": 48,
-              "title": "あちこちオードリー"
+              "title": "放送に入りきらなかった秘蔵トークSP！"
             },
             {
               "rank": 49,
-              "title": "有吉クイズ"
+              "title": "本日開店！益子庵…熊プロ＆赤木＆森香澄と年越しそば！"
             },
             {
               "rank": 50,
-              "title": "徹子の部屋"
+              "title": "神田明神&創作フレンチコース!放送100回記念のゲンバ"
             }
           ]
         }
@@ -4582,10 +4550,10 @@
     "srtgttx5vc": {
       "programTitle": "ザ！世界仰天ニュース",
       "broadcastDate": "2026/12/15",
-      "updatedAt": "2026/12/26 20:04",
+      "updatedAt": "2026/12/26 21:04",
       "episodeId": "ep76394yqc",
       "subtitle": "(2)身近危険ドーパミン放出SP▽全国ATMに600人配置18億奪った",
-      "likes": "2829",
+      "likes": "2830",
       "favorites": "83.3万",
       "likePoints": [
         {
@@ -4751,19 +4719,46 @@
           "nearbyRanking": [
             {
               "rank": 47,
-              "title": "Golden SixTONES"
+              "title": "【涙腺崩壊SP】妻の余命宣告…最期を看取った夫の想い"
             },
             {
               "rank": 48,
-              "title": "あちこちオードリー"
+              "title": "放送に入りきらなかった秘蔵トークSP！"
             },
             {
               "rank": 49,
-              "title": "有吉クイズ"
+              "title": "本日開店！益子庵…熊プロ＆赤木＆森香澄と年越しそば！"
             },
             {
               "rank": 50,
-              "title": "徹子の部屋"
+              "title": "神田明神&創作フレンチコース!放送100回記念のゲンバ"
+            }
+          ]
+        },
+        {
+          "type": "all",
+          "label": "総合",
+          "currentRank": null,
+          "elapsedHour": null,
+          "elapsedRank": null,
+          "currentPoints": [],
+          "previousPoints": [],
+          "nearbyRanking": [
+            {
+              "rank": 47,
+              "title": "SNS総再生数15億回超え！夫が寝たあとに大賞2026"
+            },
+            {
+              "rank": 48,
+              "title": "日本屈指のツッコミ芸人たちが集結！千鳥ノブ、フット後藤、ずん飯尾、錦鯉渡辺ら実力派ツッコミがボケの難所に挑む！"
+            },
+            {
+              "rank": 49,
+              "title": "マツコが愛してやまない車 施設の美味い食堂"
+            },
+            {
+              "rank": 50,
+              "title": "最終回 クズ男、覚悟を決める"
             }
           ]
         }
@@ -4772,10 +4767,10 @@
     "srv5ck6m6m": {
       "programTitle": "夜の音 -TOKYO MIDNIGHT MUSIC-",
       "broadcastDate": "2026/12/23",
-      "updatedAt": "2026/12/26 20:04",
+      "updatedAt": "2026/12/26 21:04",
       "episodeId": "epwaziryzh",
       "subtitle": "MC菊池風磨＆畑芽育の音楽番組！羊文学登場",
-      "likes": "3180",
+      "likes": "3188",
       "favorites": "18.2万",
       "likePoints": [
         {
@@ -5145,6 +5140,10 @@
         {
           "hour": 91,
           "likes": 3180
+        },
+        {
+          "hour": 92,
+          "likes": 3188
         }
       ],
       "previousLikePoints": [
@@ -5294,194 +5293,6 @@
         }
       ],
       "rankings": [
-        {
-          "type": "all",
-          "label": "総合",
-          "currentRank": null,
-          "elapsedHour": null,
-          "elapsedRank": null,
-          "currentPoints": [],
-          "previousPoints": [
-            {
-              "hour": 12,
-              "rank": 48
-            },
-            {
-              "hour": 13,
-              "rank": 44
-            },
-            {
-              "hour": 14,
-              "rank": 43
-            },
-            {
-              "hour": 15,
-              "rank": 42
-            },
-            {
-              "hour": 16,
-              "rank": 41
-            },
-            {
-              "hour": 17,
-              "rank": 38
-            },
-            {
-              "hour": 18,
-              "rank": 34
-            },
-            {
-              "hour": 19,
-              "rank": 33
-            },
-            {
-              "hour": 20,
-              "rank": 29
-            },
-            {
-              "hour": 21,
-              "rank": 26
-            },
-            {
-              "hour": 22,
-              "rank": 25
-            },
-            {
-              "hour": 23,
-              "rank": 26
-            },
-            {
-              "hour": 24,
-              "rank": 24
-            },
-            {
-              "hour": 26,
-              "rank": 25
-            },
-            {
-              "hour": 27,
-              "rank": 25
-            },
-            {
-              "hour": 28,
-              "rank": 26
-            },
-            {
-              "hour": 29,
-              "rank": 26
-            },
-            {
-              "hour": 30,
-              "rank": 26
-            },
-            {
-              "hour": 31,
-              "rank": 26
-            },
-            {
-              "hour": 32,
-              "rank": 30
-            },
-            {
-              "hour": 33,
-              "rank": 30
-            },
-            {
-              "hour": 34,
-              "rank": 30
-            },
-            {
-              "hour": 35,
-              "rank": 31
-            },
-            {
-              "hour": 36,
-              "rank": 31
-            },
-            {
-              "hour": 37,
-              "rank": 33
-            },
-            {
-              "hour": 38,
-              "rank": 34
-            },
-            {
-              "hour": 39,
-              "rank": 34
-            },
-            {
-              "hour": 40,
-              "rank": 34
-            },
-            {
-              "hour": 41,
-              "rank": 34
-            },
-            {
-              "hour": 42,
-              "rank": 36
-            },
-            {
-              "hour": 44,
-              "rank": 42
-            },
-            {
-              "hour": 45,
-              "rank": 41
-            },
-            {
-              "hour": 46,
-              "rank": 43
-            },
-            {
-              "hour": 47,
-              "rank": 46
-            },
-            {
-              "hour": 48,
-              "rank": 48
-            },
-            {
-              "hour": 49,
-              "rank": 48
-            },
-            {
-              "hour": 50,
-              "rank": 47
-            },
-            {
-              "hour": 51,
-              "rank": 47
-            },
-            {
-              "hour": 52,
-              "rank": 48
-            },
-            {
-              "hour": 53,
-              "rank": 47
-            }
-          ],
-          "nearbyRanking": [
-            {
-              "rank": 47,
-              "title": "千原ジュニアの座王"
-            },
-            {
-              "rank": 48,
-              "title": "溺愛カレシの作り方 〜セから本命になる女の子の話〜"
-            },
-            {
-              "rank": 49,
-              "title": "夫が寝たあとに"
-            },
-            {
-              "rank": 50,
-              "title": "千鳥ナイト（ノブ・ツッコミサーキット）"
-            }
-          ]
-        },
         {
           "type": "variety",
           "label": "バラエティ",
@@ -5779,19 +5590,207 @@
           "nearbyRanking": [
             {
               "rank": 47,
-              "title": "Golden SixTONES"
+              "title": "【涙腺崩壊SP】妻の余命宣告…最期を看取った夫の想い"
             },
             {
               "rank": 48,
-              "title": "あちこちオードリー"
+              "title": "放送に入りきらなかった秘蔵トークSP！"
             },
             {
               "rank": 49,
-              "title": "有吉クイズ"
+              "title": "本日開店！益子庵…熊プロ＆赤木＆森香澄と年越しそば！"
             },
             {
               "rank": 50,
-              "title": "徹子の部屋"
+              "title": "神田明神&創作フレンチコース!放送100回記念のゲンバ"
+            }
+          ]
+        },
+        {
+          "type": "all",
+          "label": "総合",
+          "currentRank": null,
+          "elapsedHour": null,
+          "elapsedRank": null,
+          "currentPoints": [],
+          "previousPoints": [
+            {
+              "hour": 12,
+              "rank": 48
+            },
+            {
+              "hour": 13,
+              "rank": 44
+            },
+            {
+              "hour": 14,
+              "rank": 43
+            },
+            {
+              "hour": 15,
+              "rank": 42
+            },
+            {
+              "hour": 16,
+              "rank": 41
+            },
+            {
+              "hour": 17,
+              "rank": 38
+            },
+            {
+              "hour": 18,
+              "rank": 34
+            },
+            {
+              "hour": 19,
+              "rank": 33
+            },
+            {
+              "hour": 20,
+              "rank": 29
+            },
+            {
+              "hour": 21,
+              "rank": 26
+            },
+            {
+              "hour": 22,
+              "rank": 25
+            },
+            {
+              "hour": 23,
+              "rank": 26
+            },
+            {
+              "hour": 24,
+              "rank": 24
+            },
+            {
+              "hour": 26,
+              "rank": 25
+            },
+            {
+              "hour": 27,
+              "rank": 25
+            },
+            {
+              "hour": 28,
+              "rank": 26
+            },
+            {
+              "hour": 29,
+              "rank": 26
+            },
+            {
+              "hour": 30,
+              "rank": 26
+            },
+            {
+              "hour": 31,
+              "rank": 26
+            },
+            {
+              "hour": 32,
+              "rank": 30
+            },
+            {
+              "hour": 33,
+              "rank": 30
+            },
+            {
+              "hour": 34,
+              "rank": 30
+            },
+            {
+              "hour": 35,
+              "rank": 31
+            },
+            {
+              "hour": 36,
+              "rank": 31
+            },
+            {
+              "hour": 37,
+              "rank": 33
+            },
+            {
+              "hour": 38,
+              "rank": 34
+            },
+            {
+              "hour": 39,
+              "rank": 34
+            },
+            {
+              "hour": 40,
+              "rank": 34
+            },
+            {
+              "hour": 41,
+              "rank": 34
+            },
+            {
+              "hour": 42,
+              "rank": 36
+            },
+            {
+              "hour": 44,
+              "rank": 42
+            },
+            {
+              "hour": 45,
+              "rank": 41
+            },
+            {
+              "hour": 46,
+              "rank": 43
+            },
+            {
+              "hour": 47,
+              "rank": 46
+            },
+            {
+              "hour": 48,
+              "rank": 48
+            },
+            {
+              "hour": 49,
+              "rank": 48
+            },
+            {
+              "hour": 50,
+              "rank": 47
+            },
+            {
+              "hour": 51,
+              "rank": 47
+            },
+            {
+              "hour": 52,
+              "rank": 48
+            },
+            {
+              "hour": 53,
+              "rank": 47
+            }
+          ],
+          "nearbyRanking": [
+            {
+              "rank": 47,
+              "title": "SNS総再生数15億回超え！夫が寝たあとに大賞2026"
+            },
+            {
+              "rank": 48,
+              "title": "日本屈指のツッコミ芸人たちが集結！千鳥ノブ、フット後藤、ずん飯尾、錦鯉渡辺ら実力派ツッコミがボケの難所に挑む！"
+            },
+            {
+              "rank": 49,
+              "title": "マツコが愛してやまない車 施設の美味い食堂"
+            },
+            {
+              "rank": 50,
+              "title": "最終回 クズ男、覚悟を決める"
             }
           ]
         }
@@ -5800,10 +5799,10 @@
     "srajiec0m4": {
       "programTitle": "何か“オモシロいコト”ないの？",
       "broadcastDate": "2026/12/18",
-      "updatedAt": "2026/12/26 20:04",
+      "updatedAt": "2026/12/26 21:04",
       "episodeId": "epgoydmjo1",
       "subtitle": "第158回 石原さとみ最後に奇跡が！？新春SPあります！",
-      "likes": "4675",
+      "likes": "4681",
       "favorites": "72万",
       "likePoints": [
         {
@@ -6141,195 +6140,6 @@
       ],
       "previousLikePoints": [],
       "rankings": [
-        {
-          "type": "all",
-          "label": "総合",
-          "currentRank": null,
-          "elapsedHour": null,
-          "elapsedRank": null,
-          "currentPoints": [
-            {
-              "hour": 16,
-              "rank": 50
-            },
-            {
-              "hour": 17,
-              "rank": 49
-            },
-            {
-              "hour": 19,
-              "rank": 41
-            },
-            {
-              "hour": 20,
-              "rank": 40
-            },
-            {
-              "hour": 21,
-              "rank": 36
-            },
-            {
-              "hour": 22,
-              "rank": 33
-            },
-            {
-              "hour": 23,
-              "rank": 32
-            },
-            {
-              "hour": 24,
-              "rank": 30
-            },
-            {
-              "hour": 25,
-              "rank": 32
-            },
-            {
-              "hour": 26,
-              "rank": 33
-            },
-            {
-              "hour": 27,
-              "rank": 33
-            },
-            {
-              "hour": 28,
-              "rank": 34
-            },
-            {
-              "hour": 29,
-              "rank": 36
-            },
-            {
-              "hour": 30,
-              "rank": 36
-            },
-            {
-              "hour": 31,
-              "rank": 36
-            },
-            {
-              "hour": 32,
-              "rank": 39
-            },
-            {
-              "hour": 33,
-              "rank": 39
-            },
-            {
-              "hour": 34,
-              "rank": 41
-            },
-            {
-              "hour": 35,
-              "rank": 42
-            },
-            {
-              "hour": 36,
-              "rank": 44
-            },
-            {
-              "hour": 37,
-              "rank": 44
-            },
-            {
-              "hour": 38,
-              "rank": 46
-            },
-            {
-              "hour": 39,
-              "rank": 49
-            }
-          ],
-          "previousPoints": [
-            {
-              "hour": 19,
-              "rank": 50
-            },
-            {
-              "hour": 20,
-              "rank": 44
-            },
-            {
-              "hour": 21,
-              "rank": 39
-            },
-            {
-              "hour": 22,
-              "rank": 37
-            },
-            {
-              "hour": 23,
-              "rank": 35
-            },
-            {
-              "hour": 25,
-              "rank": 35
-            },
-            {
-              "hour": 26,
-              "rank": 36
-            },
-            {
-              "hour": 27,
-              "rank": 36
-            },
-            {
-              "hour": 28,
-              "rank": 37
-            },
-            {
-              "hour": 29,
-              "rank": 38
-            },
-            {
-              "hour": 30,
-              "rank": 39
-            },
-            {
-              "hour": 31,
-              "rank": 41
-            },
-            {
-              "hour": 32,
-              "rank": 43
-            },
-            {
-              "hour": 33,
-              "rank": 44
-            },
-            {
-              "hour": 34,
-              "rank": 48
-            },
-            {
-              "hour": 35,
-              "rank": 48
-            },
-            {
-              "hour": 36,
-              "rank": 50
-            }
-          ],
-          "nearbyRanking": [
-            {
-              "rank": 47,
-              "title": "千原ジュニアの座王"
-            },
-            {
-              "rank": 48,
-              "title": "溺愛カレシの作り方 〜セから本命になる女の子の話〜"
-            },
-            {
-              "rank": 49,
-              "title": "夫が寝たあとに"
-            },
-            {
-              "rank": 50,
-              "title": "千鳥ナイト（ノブ・ツッコミサーキット）"
-            }
-          ]
-        },
         {
           "type": "variety",
           "label": "バラエティ",
@@ -6799,19 +6609,208 @@
           "nearbyRanking": [
             {
               "rank": 47,
-              "title": "Golden SixTONES"
+              "title": "【涙腺崩壊SP】妻の余命宣告…最期を看取った夫の想い"
             },
             {
               "rank": 48,
-              "title": "あちこちオードリー"
+              "title": "放送に入りきらなかった秘蔵トークSP！"
             },
             {
               "rank": 49,
-              "title": "有吉クイズ"
+              "title": "本日開店！益子庵…熊プロ＆赤木＆森香澄と年越しそば！"
             },
             {
               "rank": 50,
-              "title": "徹子の部屋"
+              "title": "神田明神&創作フレンチコース!放送100回記念のゲンバ"
+            }
+          ]
+        },
+        {
+          "type": "all",
+          "label": "総合",
+          "currentRank": null,
+          "elapsedHour": null,
+          "elapsedRank": null,
+          "currentPoints": [
+            {
+              "hour": 16,
+              "rank": 50
+            },
+            {
+              "hour": 17,
+              "rank": 49
+            },
+            {
+              "hour": 19,
+              "rank": 41
+            },
+            {
+              "hour": 20,
+              "rank": 40
+            },
+            {
+              "hour": 21,
+              "rank": 36
+            },
+            {
+              "hour": 22,
+              "rank": 33
+            },
+            {
+              "hour": 23,
+              "rank": 32
+            },
+            {
+              "hour": 24,
+              "rank": 30
+            },
+            {
+              "hour": 25,
+              "rank": 32
+            },
+            {
+              "hour": 26,
+              "rank": 33
+            },
+            {
+              "hour": 27,
+              "rank": 33
+            },
+            {
+              "hour": 28,
+              "rank": 34
+            },
+            {
+              "hour": 29,
+              "rank": 36
+            },
+            {
+              "hour": 30,
+              "rank": 36
+            },
+            {
+              "hour": 31,
+              "rank": 36
+            },
+            {
+              "hour": 32,
+              "rank": 39
+            },
+            {
+              "hour": 33,
+              "rank": 39
+            },
+            {
+              "hour": 34,
+              "rank": 41
+            },
+            {
+              "hour": 35,
+              "rank": 42
+            },
+            {
+              "hour": 36,
+              "rank": 44
+            },
+            {
+              "hour": 37,
+              "rank": 44
+            },
+            {
+              "hour": 38,
+              "rank": 46
+            },
+            {
+              "hour": 39,
+              "rank": 49
+            }
+          ],
+          "previousPoints": [
+            {
+              "hour": 19,
+              "rank": 50
+            },
+            {
+              "hour": 20,
+              "rank": 44
+            },
+            {
+              "hour": 21,
+              "rank": 39
+            },
+            {
+              "hour": 22,
+              "rank": 37
+            },
+            {
+              "hour": 23,
+              "rank": 35
+            },
+            {
+              "hour": 25,
+              "rank": 35
+            },
+            {
+              "hour": 26,
+              "rank": 36
+            },
+            {
+              "hour": 27,
+              "rank": 36
+            },
+            {
+              "hour": 28,
+              "rank": 37
+            },
+            {
+              "hour": 29,
+              "rank": 38
+            },
+            {
+              "hour": 30,
+              "rank": 39
+            },
+            {
+              "hour": 31,
+              "rank": 41
+            },
+            {
+              "hour": 32,
+              "rank": 43
+            },
+            {
+              "hour": 33,
+              "rank": 44
+            },
+            {
+              "hour": 34,
+              "rank": 48
+            },
+            {
+              "hour": 35,
+              "rank": 48
+            },
+            {
+              "hour": 36,
+              "rank": 50
+            }
+          ],
+          "nearbyRanking": [
+            {
+              "rank": 47,
+              "title": "SNS総再生数15億回超え！夫が寝たあとに大賞2026"
+            },
+            {
+              "rank": 48,
+              "title": "日本屈指のツッコミ芸人たちが集結！千鳥ノブ、フット後藤、ずん飯尾、錦鯉渡辺ら実力派ツッコミがボケの難所に挑む！"
+            },
+            {
+              "rank": 49,
+              "title": "マツコが愛してやまない車 施設の美味い食堂"
+            },
+            {
+              "rank": 50,
+              "title": "最終回 クズ男、覚悟を決める"
             }
           ]
         }
@@ -6820,10 +6819,10 @@
     "sr8y9zb5qo": {
       "programTitle": "芸能人が本気で考えた！ドッキリGP",
       "broadcastDate": "2026/12/19",
-      "updatedAt": "2026/12/26 20:04",
+      "updatedAt": "2026/12/26 21:04",
       "episodeId": "epkb7fdmt5",
       "subtitle": "マッサマンVS山田裕貴2026最終決戦 前編",
-      "likes": "4091",
+      "likes": "4107",
       "favorites": "84万",
       "likePoints": [
         {
@@ -7341,399 +7340,14 @@
         {
           "hour": 169,
           "likes": 4091
+        },
+        {
+          "hour": 170,
+          "likes": 4107
         }
       ],
       "previousLikePoints": [],
       "rankings": [
-        {
-          "type": "all",
-          "label": "総合",
-          "currentRank": null,
-          "elapsedHour": null,
-          "elapsedRank": null,
-          "currentPoints": [
-            {
-              "hour": 16,
-              "rank": 46
-            },
-            {
-              "hour": 17,
-              "rank": 43
-            },
-            {
-              "hour": 18,
-              "rank": 39
-            },
-            {
-              "hour": 19,
-              "rank": 35
-            },
-            {
-              "hour": 20,
-              "rank": 35
-            },
-            {
-              "hour": 21,
-              "rank": 30
-            },
-            {
-              "hour": 22,
-              "rank": 28
-            },
-            {
-              "hour": 23,
-              "rank": 27
-            },
-            {
-              "hour": 24,
-              "rank": 27
-            },
-            {
-              "hour": 25,
-              "rank": 26
-            },
-            {
-              "hour": 26,
-              "rank": 23
-            },
-            {
-              "hour": 27,
-              "rank": 23
-            },
-            {
-              "hour": 28,
-              "rank": 25
-            },
-            {
-              "hour": 29,
-              "rank": 24
-            },
-            {
-              "hour": 30,
-              "rank": 23
-            },
-            {
-              "hour": 31,
-              "rank": 23
-            },
-            {
-              "hour": 32,
-              "rank": 23
-            },
-            {
-              "hour": 33,
-              "rank": 23
-            },
-            {
-              "hour": 34,
-              "rank": 23
-            },
-            {
-              "hour": 35,
-              "rank": 23
-            },
-            {
-              "hour": 36,
-              "rank": 23
-            },
-            {
-              "hour": 37,
-              "rank": 24
-            },
-            {
-              "hour": 38,
-              "rank": 27
-            },
-            {
-              "hour": 39,
-              "rank": 27
-            },
-            {
-              "hour": 40,
-              "rank": 27
-            },
-            {
-              "hour": 41,
-              "rank": 27
-            },
-            {
-              "hour": 42,
-              "rank": 28
-            },
-            {
-              "hour": 43,
-              "rank": 28
-            },
-            {
-              "hour": 44,
-              "rank": 30
-            },
-            {
-              "hour": 45,
-              "rank": 30
-            },
-            {
-              "hour": 46,
-              "rank": 31
-            },
-            {
-              "hour": 47,
-              "rank": 31
-            },
-            {
-              "hour": 48,
-              "rank": 32
-            },
-            {
-              "hour": 49,
-              "rank": 33
-            },
-            {
-              "hour": 50,
-              "rank": 34
-            },
-            {
-              "hour": 51,
-              "rank": 33
-            },
-            {
-              "hour": 52,
-              "rank": 35
-            },
-            {
-              "hour": 53,
-              "rank": 37
-            },
-            {
-              "hour": 54,
-              "rank": 36
-            },
-            {
-              "hour": 55,
-              "rank": 34
-            },
-            {
-              "hour": 56,
-              "rank": 34
-            },
-            {
-              "hour": 57,
-              "rank": 34
-            },
-            {
-              "hour": 58,
-              "rank": 34
-            },
-            {
-              "hour": 59,
-              "rank": 36
-            },
-            {
-              "hour": 60,
-              "rank": 36
-            },
-            {
-              "hour": 61,
-              "rank": 36
-            },
-            {
-              "hour": 62,
-              "rank": 36
-            },
-            {
-              "hour": 63,
-              "rank": 35
-            },
-            {
-              "hour": 64,
-              "rank": 36
-            },
-            {
-              "hour": 65,
-              "rank": 37
-            },
-            {
-              "hour": 66,
-              "rank": 38
-            },
-            {
-              "hour": 67,
-              "rank": 40
-            },
-            {
-              "hour": 68,
-              "rank": 40
-            },
-            {
-              "hour": 69,
-              "rank": 40
-            },
-            {
-              "hour": 70,
-              "rank": 42
-            },
-            {
-              "hour": 71,
-              "rank": 43
-            },
-            {
-              "hour": 72,
-              "rank": 44
-            },
-            {
-              "hour": 73,
-              "rank": 44
-            },
-            {
-              "hour": 74,
-              "rank": 46
-            },
-            {
-              "hour": 75,
-              "rank": 48
-            },
-            {
-              "hour": 77,
-              "rank": 50
-            }
-          ],
-          "previousPoints": [
-            {
-              "hour": 19,
-              "rank": 47
-            },
-            {
-              "hour": 20,
-              "rank": 46
-            },
-            {
-              "hour": 21,
-              "rank": 46
-            },
-            {
-              "hour": 22,
-              "rank": 43
-            },
-            {
-              "hour": 23,
-              "rank": 38
-            },
-            {
-              "hour": 24,
-              "rank": 34
-            },
-            {
-              "hour": 25,
-              "rank": 32
-            },
-            {
-              "hour": 26,
-              "rank": 33
-            },
-            {
-              "hour": 27,
-              "rank": 35
-            },
-            {
-              "hour": 28,
-              "rank": 36
-            },
-            {
-              "hour": 29,
-              "rank": 35
-            },
-            {
-              "hour": 30,
-              "rank": 35
-            },
-            {
-              "hour": 31,
-              "rank": 36
-            },
-            {
-              "hour": 32,
-              "rank": 37
-            },
-            {
-              "hour": 33,
-              "rank": 37
-            },
-            {
-              "hour": 34,
-              "rank": 37
-            },
-            {
-              "hour": 35,
-              "rank": 36
-            },
-            {
-              "hour": 36,
-              "rank": 37
-            },
-            {
-              "hour": 37,
-              "rank": 37
-            },
-            {
-              "hour": 38,
-              "rank": 38
-            },
-            {
-              "hour": 39,
-              "rank": 39
-            },
-            {
-              "hour": 40,
-              "rank": 40
-            },
-            {
-              "hour": 41,
-              "rank": 40
-            },
-            {
-              "hour": 42,
-              "rank": 42
-            },
-            {
-              "hour": 43,
-              "rank": 43
-            },
-            {
-              "hour": 44,
-              "rank": 45
-            },
-            {
-              "hour": 45,
-              "rank": 46
-            },
-            {
-              "hour": 46,
-              "rank": 47
-            },
-            {
-              "hour": 47,
-              "rank": 48
-            }
-          ],
-          "nearbyRanking": [
-            {
-              "rank": 47,
-              "title": "千原ジュニアの座王"
-            },
-            {
-              "rank": 48,
-              "title": "溺愛カレシの作り方 〜セから本命になる女の子の話〜"
-            },
-            {
-              "rank": 49,
-              "title": "夫が寝たあとに"
-            },
-            {
-              "rank": 50,
-              "title": "千鳥ナイト（ノブ・ツッコミサーキット）"
-            }
-          ]
-        },
         {
           "type": "variety",
           "label": "バラエティ",
@@ -8407,19 +8021,408 @@
           "nearbyRanking": [
             {
               "rank": 47,
-              "title": "Golden SixTONES"
+              "title": "【涙腺崩壊SP】妻の余命宣告…最期を看取った夫の想い"
             },
             {
               "rank": 48,
-              "title": "あちこちオードリー"
+              "title": "放送に入りきらなかった秘蔵トークSP！"
             },
             {
               "rank": 49,
-              "title": "有吉クイズ"
+              "title": "本日開店！益子庵…熊プロ＆赤木＆森香澄と年越しそば！"
             },
             {
               "rank": 50,
-              "title": "徹子の部屋"
+              "title": "神田明神&創作フレンチコース!放送100回記念のゲンバ"
+            }
+          ]
+        },
+        {
+          "type": "all",
+          "label": "総合",
+          "currentRank": null,
+          "elapsedHour": null,
+          "elapsedRank": null,
+          "currentPoints": [
+            {
+              "hour": 16,
+              "rank": 46
+            },
+            {
+              "hour": 17,
+              "rank": 43
+            },
+            {
+              "hour": 18,
+              "rank": 39
+            },
+            {
+              "hour": 19,
+              "rank": 35
+            },
+            {
+              "hour": 20,
+              "rank": 35
+            },
+            {
+              "hour": 21,
+              "rank": 30
+            },
+            {
+              "hour": 22,
+              "rank": 28
+            },
+            {
+              "hour": 23,
+              "rank": 27
+            },
+            {
+              "hour": 24,
+              "rank": 27
+            },
+            {
+              "hour": 25,
+              "rank": 26
+            },
+            {
+              "hour": 26,
+              "rank": 23
+            },
+            {
+              "hour": 27,
+              "rank": 23
+            },
+            {
+              "hour": 28,
+              "rank": 25
+            },
+            {
+              "hour": 29,
+              "rank": 24
+            },
+            {
+              "hour": 30,
+              "rank": 23
+            },
+            {
+              "hour": 31,
+              "rank": 23
+            },
+            {
+              "hour": 32,
+              "rank": 23
+            },
+            {
+              "hour": 33,
+              "rank": 23
+            },
+            {
+              "hour": 34,
+              "rank": 23
+            },
+            {
+              "hour": 35,
+              "rank": 23
+            },
+            {
+              "hour": 36,
+              "rank": 23
+            },
+            {
+              "hour": 37,
+              "rank": 24
+            },
+            {
+              "hour": 38,
+              "rank": 27
+            },
+            {
+              "hour": 39,
+              "rank": 27
+            },
+            {
+              "hour": 40,
+              "rank": 27
+            },
+            {
+              "hour": 41,
+              "rank": 27
+            },
+            {
+              "hour": 42,
+              "rank": 28
+            },
+            {
+              "hour": 43,
+              "rank": 28
+            },
+            {
+              "hour": 44,
+              "rank": 30
+            },
+            {
+              "hour": 45,
+              "rank": 30
+            },
+            {
+              "hour": 46,
+              "rank": 31
+            },
+            {
+              "hour": 47,
+              "rank": 31
+            },
+            {
+              "hour": 48,
+              "rank": 32
+            },
+            {
+              "hour": 49,
+              "rank": 33
+            },
+            {
+              "hour": 50,
+              "rank": 34
+            },
+            {
+              "hour": 51,
+              "rank": 33
+            },
+            {
+              "hour": 52,
+              "rank": 35
+            },
+            {
+              "hour": 53,
+              "rank": 37
+            },
+            {
+              "hour": 54,
+              "rank": 36
+            },
+            {
+              "hour": 55,
+              "rank": 34
+            },
+            {
+              "hour": 56,
+              "rank": 34
+            },
+            {
+              "hour": 57,
+              "rank": 34
+            },
+            {
+              "hour": 58,
+              "rank": 34
+            },
+            {
+              "hour": 59,
+              "rank": 36
+            },
+            {
+              "hour": 60,
+              "rank": 36
+            },
+            {
+              "hour": 61,
+              "rank": 36
+            },
+            {
+              "hour": 62,
+              "rank": 36
+            },
+            {
+              "hour": 63,
+              "rank": 35
+            },
+            {
+              "hour": 64,
+              "rank": 36
+            },
+            {
+              "hour": 65,
+              "rank": 37
+            },
+            {
+              "hour": 66,
+              "rank": 38
+            },
+            {
+              "hour": 67,
+              "rank": 40
+            },
+            {
+              "hour": 68,
+              "rank": 40
+            },
+            {
+              "hour": 69,
+              "rank": 40
+            },
+            {
+              "hour": 70,
+              "rank": 42
+            },
+            {
+              "hour": 71,
+              "rank": 43
+            },
+            {
+              "hour": 72,
+              "rank": 44
+            },
+            {
+              "hour": 73,
+              "rank": 44
+            },
+            {
+              "hour": 74,
+              "rank": 46
+            },
+            {
+              "hour": 75,
+              "rank": 48
+            },
+            {
+              "hour": 77,
+              "rank": 50
+            }
+          ],
+          "previousPoints": [
+            {
+              "hour": 19,
+              "rank": 47
+            },
+            {
+              "hour": 20,
+              "rank": 46
+            },
+            {
+              "hour": 21,
+              "rank": 46
+            },
+            {
+              "hour": 22,
+              "rank": 43
+            },
+            {
+              "hour": 23,
+              "rank": 38
+            },
+            {
+              "hour": 24,
+              "rank": 34
+            },
+            {
+              "hour": 25,
+              "rank": 32
+            },
+            {
+              "hour": 26,
+              "rank": 33
+            },
+            {
+              "hour": 27,
+              "rank": 35
+            },
+            {
+              "hour": 28,
+              "rank": 36
+            },
+            {
+              "hour": 29,
+              "rank": 35
+            },
+            {
+              "hour": 30,
+              "rank": 35
+            },
+            {
+              "hour": 31,
+              "rank": 36
+            },
+            {
+              "hour": 32,
+              "rank": 37
+            },
+            {
+              "hour": 33,
+              "rank": 37
+            },
+            {
+              "hour": 34,
+              "rank": 37
+            },
+            {
+              "hour": 35,
+              "rank": 36
+            },
+            {
+              "hour": 36,
+              "rank": 37
+            },
+            {
+              "hour": 37,
+              "rank": 37
+            },
+            {
+              "hour": 38,
+              "rank": 38
+            },
+            {
+              "hour": 39,
+              "rank": 39
+            },
+            {
+              "hour": 40,
+              "rank": 40
+            },
+            {
+              "hour": 41,
+              "rank": 40
+            },
+            {
+              "hour": 42,
+              "rank": 42
+            },
+            {
+              "hour": 43,
+              "rank": 43
+            },
+            {
+              "hour": 44,
+              "rank": 45
+            },
+            {
+              "hour": 45,
+              "rank": 46
+            },
+            {
+              "hour": 46,
+              "rank": 47
+            },
+            {
+              "hour": 47,
+              "rank": 48
+            }
+          ],
+          "nearbyRanking": [
+            {
+              "rank": 47,
+              "title": "SNS総再生数15億回超え！夫が寝たあとに大賞2026"
+            },
+            {
+              "rank": 48,
+              "title": "日本屈指のツッコミ芸人たちが集結！千鳥ノブ、フット後藤、ずん飯尾、錦鯉渡辺ら実力派ツッコミがボケの難所に挑む！"
+            },
+            {
+              "rank": 49,
+              "title": "マツコが愛してやまない車 施設の美味い食堂"
+            },
+            {
+              "rank": 50,
+              "title": "最終回 クズ男、覚悟を決める"
             }
           ]
         }
@@ -8428,7 +8431,7 @@
     "srvpzndoz4": {
       "programTitle": "スポンジ・シノ",
       "broadcastDate": "2026/12/15",
-      "updatedAt": "2026/12/26 20:04",
+      "updatedAt": "2026/12/26 21:04",
       "episodeId": "eprzaeabo9",
       "subtitle": "激マズPK",
       "likes": "1.2万",
@@ -8501,134 +8504,6 @@
       ],
       "previousLikePoints": [],
       "rankings": [
-        {
-          "type": "all",
-          "label": "総合",
-          "currentRank": null,
-          "elapsedHour": null,
-          "elapsedRank": null,
-          "currentPoints": [
-            {
-              "hour": 17,
-              "rank": 46
-            },
-            {
-              "hour": 18,
-              "rank": 43
-            },
-            {
-              "hour": 19,
-              "rank": 41
-            },
-            {
-              "hour": 20,
-              "rank": 35
-            },
-            {
-              "hour": 21,
-              "rank": 32
-            },
-            {
-              "hour": 22,
-              "rank": 30
-            },
-            {
-              "hour": 23,
-              "rank": 31
-            },
-            {
-              "hour": 24,
-              "rank": 31
-            },
-            {
-              "hour": 25,
-              "rank": 31
-            },
-            {
-              "hour": 26,
-              "rank": 32
-            },
-            {
-              "hour": 27,
-              "rank": 32
-            },
-            {
-              "hour": 28,
-              "rank": 32
-            },
-            {
-              "hour": 29,
-              "rank": 32
-            },
-            {
-              "hour": 30,
-              "rank": 33
-            },
-            {
-              "hour": 31,
-              "rank": 35
-            },
-            {
-              "hour": 32,
-              "rank": 37
-            },
-            {
-              "hour": 33,
-              "rank": 37
-            },
-            {
-              "hour": 34,
-              "rank": 38
-            },
-            {
-              "hour": 35,
-              "rank": 39
-            },
-            {
-              "hour": 36,
-              "rank": 41
-            },
-            {
-              "hour": 37,
-              "rank": 43
-            },
-            {
-              "hour": 38,
-              "rank": 45
-            },
-            {
-              "hour": 39,
-              "rank": 45
-            },
-            {
-              "hour": 40,
-              "rank": 45
-            },
-            {
-              "hour": 41,
-              "rank": 47
-            }
-          ],
-          "previousPoints": [],
-          "nearbyRanking": [
-            {
-              "rank": 47,
-              "title": "千原ジュニアの座王"
-            },
-            {
-              "rank": 48,
-              "title": "溺愛カレシの作り方 〜セから本命になる女の子の話〜"
-            },
-            {
-              "rank": 49,
-              "title": "夫が寝たあとに"
-            },
-            {
-              "rank": 50,
-              "title": "千鳥ナイト（ノブ・ツッコミサーキット）"
-            }
-          ]
-        },
         {
           "type": "talk",
           "label": "トーク",
@@ -9057,19 +8932,19 @@
           "nearbyRanking": [
             {
               "rank": 47,
-              "title": "スクール革命！"
+              "title": "年末総集編☆EBiDAN/モナキ/AKB48/MAZZEL/のん/平手友梨奈/KO1KEYZほか"
             },
             {
               "rank": 48,
-              "title": "ニノなのに"
+              "title": "オドぜひ年末SP2026 気づけばもう15年だよ！同窓会SP"
             },
             {
               "rank": 49,
-              "title": "Music Lab W"
+              "title": "なぜそうなった?身近なモノの「由来」クイズ"
             },
             {
               "rank": 50,
-              "title": "オードリーさん、ぜひ会ってほしい人がいるんです。"
+              "title": "司会はチョッキー役のオーム・タナパック！"
             }
           ]
         },
@@ -9289,586 +9164,23 @@
           "nearbyRanking": [
             {
               "rank": 47,
-              "title": "Golden SixTONES"
+              "title": "【涙腺崩壊SP】妻の余命宣告…最期を看取った夫の想い"
             },
             {
               "rank": 48,
-              "title": "あちこちオードリー"
+              "title": "放送に入りきらなかった秘蔵トークSP！"
             },
             {
               "rank": 49,
-              "title": "有吉クイズ"
+              "title": "本日開店！益子庵…熊プロ＆赤木＆森香澄と年越しそば！"
             },
             {
               "rank": 50,
-              "title": "徹子の部屋"
+              "title": "神田明神&創作フレンチコース!放送100回記念のゲンバ"
             }
           ]
         }
       ]
-    },
-    "srpyus1d8b": {
-      "programTitle": "こちら予備自衛英雄補?!",
-      "broadcastDate": "",
-      "updatedAt": "2026/12/26 20:04",
-      "episodeId": "epns54dwf8",
-      "subtitle": "3話 罪を犯したヒーロー?!",
-      "likes": "",
-      "favorites": "20.7万",
-      "likePoints": [],
-      "previousLikePoints": [],
-      "rankings": []
-    },
-    "srp2r8bnrz": {
-      "programTitle": "見取り図じゃん",
-      "broadcastDate": "",
-      "updatedAt": "2026/12/26 20:04",
-      "episodeId": "epvrzt4dkm",
-      "subtitle": "【全員集結】俺がナンバー1芸能界しんたろう決定戦",
-      "likes": "",
-      "favorites": "38.2万",
-      "likePoints": [],
-      "previousLikePoints": [],
-      "rankings": []
-    },
-    "sro7zt2f46": {
-      "programTitle": "ゼイチョー ～「払えない」にはワケがある～",
-      "broadcastDate": "2026/03/04",
-      "updatedAt": "2026/12/26 20:04",
-      "episodeId": "epud66x9c6",
-      "subtitle": "第9話 地元を守る父娘と公務員の反撃！",
-      "likes": "857",
-      "favorites": "39.2万",
-      "likePoints": [],
-      "previousLikePoints": [],
-      "rankings": []
-    },
-    "srlkhgsl9j": {
-      "programTitle": "アポロの歌",
-      "broadcastDate": "",
-      "updatedAt": "2026/12/26 20:04",
-      "episodeId": "ep436ard6p",
-      "subtitle": "EP.6【手塚治虫原作】シグマ王の決断、偽昭吾の誕生─《ドラマイズム》",
-      "likes": "",
-      "favorites": "5.7万",
-      "likePoints": [],
-      "previousLikePoints": [],
-      "rankings": []
-    },
-    "sr1elv24ib": {
-      "programTitle": "隣の男はよく食べる",
-      "broadcastDate": "2026/08/30",
-      "updatedAt": "2026/12/26 20:04",
-      "episodeId": "ep6sfz5v5c",
-      "subtitle": "第12話（最終回） 隣の男はよく食べる",
-      "likes": "315",
-      "favorites": "29.5万",
-      "likePoints": [],
-      "previousLikePoints": [],
-      "rankings": []
-    },
-    "sr37dnfysb": {
-      "programTitle": "吾輩の部屋である",
-      "broadcastDate": "2026/09/06",
-      "updatedAt": "2026/12/26 20:04",
-      "episodeId": "epybhwfiwo",
-      "subtitle": "第9話",
-      "likes": "350",
-      "favorites": "5906",
-      "likePoints": [],
-      "previousLikePoints": [],
-      "rankings": []
-    },
-    "srz0n2mk6g": {
-      "programTitle": "パパベガス",
-      "broadcastDate": "2026/12/23",
-      "updatedAt": "2026/12/26 20:04",
-      "episodeId": "eplmbo2dxs",
-      "subtitle": "父親の信頼度が試される⁉世界一無慈悲な“家族カジノ” 第２弾！",
-      "likes": "337",
-      "favorites": "1328",
-      "likePoints": [
-        {
-          "hour": 25,
-          "likes": 26
-        },
-        {
-          "hour": 26,
-          "likes": 42
-        },
-        {
-          "hour": 27,
-          "likes": 47
-        },
-        {
-          "hour": 28,
-          "likes": 53
-        },
-        {
-          "hour": 29,
-          "likes": 51
-        },
-        {
-          "hour": 30,
-          "likes": 57
-        },
-        {
-          "hour": 31,
-          "likes": 69
-        },
-        {
-          "hour": 32,
-          "likes": 82
-        },
-        {
-          "hour": 33,
-          "likes": 99
-        },
-        {
-          "hour": 34,
-          "likes": 111
-        },
-        {
-          "hour": 35,
-          "likes": 130
-        },
-        {
-          "hour": 36,
-          "likes": 125
-        },
-        {
-          "hour": 37,
-          "likes": 141
-        },
-        {
-          "hour": 38,
-          "likes": 168
-        },
-        {
-          "hour": 39,
-          "likes": 182
-        },
-        {
-          "hour": 40,
-          "likes": 170
-        },
-        {
-          "hour": 41,
-          "likes": 175
-        },
-        {
-          "hour": 42,
-          "likes": 191
-        },
-        {
-          "hour": 43,
-          "likes": 199
-        },
-        {
-          "hour": 44,
-          "likes": 207
-        },
-        {
-          "hour": 45,
-          "likes": 215
-        },
-        {
-          "hour": 46,
-          "likes": 224
-        },
-        {
-          "hour": 47,
-          "likes": 229
-        },
-        {
-          "hour": 48,
-          "likes": 242
-        },
-        {
-          "hour": 49,
-          "likes": 247
-        },
-        {
-          "hour": 50,
-          "likes": 250
-        },
-        {
-          "hour": 51,
-          "likes": 250
-        },
-        {
-          "hour": 52,
-          "likes": 254
-        },
-        {
-          "hour": 53,
-          "likes": 254
-        },
-        {
-          "hour": 54,
-          "likes": 256
-        },
-        {
-          "hour": 55,
-          "likes": 257
-        },
-        {
-          "hour": 56,
-          "likes": 259
-        },
-        {
-          "hour": 57,
-          "likes": 260
-        },
-        {
-          "hour": 58,
-          "likes": 264
-        },
-        {
-          "hour": 59,
-          "likes": 266
-        },
-        {
-          "hour": 60,
-          "likes": 275
-        },
-        {
-          "hour": 61,
-          "likes": 276
-        },
-        {
-          "hour": 62,
-          "likes": 279
-        },
-        {
-          "hour": 63,
-          "likes": 281
-        },
-        {
-          "hour": 64,
-          "likes": 282
-        },
-        {
-          "hour": 65,
-          "likes": 284
-        },
-        {
-          "hour": 66,
-          "likes": 286
-        },
-        {
-          "hour": 67,
-          "likes": 290
-        },
-        {
-          "hour": 68,
-          "likes": 289
-        },
-        {
-          "hour": 69,
-          "likes": 290
-        },
-        {
-          "hour": 70,
-          "likes": 294
-        },
-        {
-          "hour": 71,
-          "likes": 296
-        },
-        {
-          "hour": 72,
-          "likes": 297
-        },
-        {
-          "hour": 73,
-          "likes": 301
-        },
-        {
-          "hour": 74,
-          "likes": 298
-        },
-        {
-          "hour": 75,
-          "likes": 299
-        },
-        {
-          "hour": 76,
-          "likes": 304
-        },
-        {
-          "hour": 77,
-          "likes": 306
-        },
-        {
-          "hour": 78,
-          "likes": 306
-        },
-        {
-          "hour": 79,
-          "likes": 307
-        },
-        {
-          "hour": 80,
-          "likes": 310
-        },
-        {
-          "hour": 81,
-          "likes": 311
-        },
-        {
-          "hour": 82,
-          "likes": 315
-        },
-        {
-          "hour": 83,
-          "likes": 316
-        },
-        {
-          "hour": 84,
-          "likes": 316
-        },
-        {
-          "hour": 85,
-          "likes": 321
-        },
-        {
-          "hour": 86,
-          "likes": 322
-        },
-        {
-          "hour": 87,
-          "likes": 325
-        },
-        {
-          "hour": 88,
-          "likes": 327
-        },
-        {
-          "hour": 89,
-          "likes": 328
-        },
-        {
-          "hour": 90,
-          "likes": 334
-        },
-        {
-          "hour": 91,
-          "likes": 336
-        },
-        {
-          "hour": 92,
-          "likes": 337
-        }
-      ],
-      "previousLikePoints": [],
-      "rankings": [
-        {
-          "type": "local",
-          "label": "ローカル",
-          "currentRank": null,
-          "elapsedHour": null,
-          "elapsedRank": null,
-          "currentPoints": [
-            {
-              "hour": 40,
-              "rank": 48
-            },
-            {
-              "hour": 41,
-              "rank": 46
-            },
-            {
-              "hour": 42,
-              "rank": 42
-            },
-            {
-              "hour": 43,
-              "rank": 42
-            },
-            {
-              "hour": 44,
-              "rank": 39
-            },
-            {
-              "hour": 45,
-              "rank": 35
-            },
-            {
-              "hour": 46,
-              "rank": 32
-            },
-            {
-              "hour": 47,
-              "rank": 29
-            },
-            {
-              "hour": 48,
-              "rank": 29
-            },
-            {
-              "hour": 49,
-              "rank": 29
-            },
-            {
-              "hour": 50,
-              "rank": 29
-            },
-            {
-              "hour": 51,
-              "rank": 30
-            },
-            {
-              "hour": 52,
-              "rank": 33
-            },
-            {
-              "hour": 53,
-              "rank": 37
-            },
-            {
-              "hour": 54,
-              "rank": 38
-            },
-            {
-              "hour": 55,
-              "rank": 39
-            },
-            {
-              "hour": 56,
-              "rank": 43
-            },
-            {
-              "hour": 57,
-              "rank": 45
-            },
-            {
-              "hour": 58,
-              "rank": 46
-            },
-            {
-              "hour": 59,
-              "rank": 48
-            },
-            {
-              "hour": 60,
-              "rank": 50
-            }
-          ],
-          "previousPoints": [],
-          "nearbyRanking": [
-            {
-              "rank": 47,
-              "title": "ドランク塚地のふらっと立ち食いそば"
-            },
-            {
-              "rank": 48,
-              "title": "いまからサイエンス"
-            },
-            {
-              "rank": 49,
-              "title": "ちょっと福岡行ってきました！"
-            },
-            {
-              "rank": 50,
-              "title": "ジンギス談！"
-            }
-          ]
-        }
-      ]
-    },
-    "sr77pq9cf4": {
-      "programTitle": "恋の怪答学級",
-      "broadcastDate": "2026/12/26",
-      "updatedAt": "2026/12/26 20:04",
-      "episodeId": "ep14nkodam",
-      "subtitle": "恋愛リアリティーショー×学園ホラー 閉じ込められた女子を男子が救出",
-      "likes": "536",
-      "favorites": "5147",
-      "likePoints": [
-        {
-          "hour": 0,
-          "likes": 10
-        },
-        {
-          "hour": 1,
-          "likes": 69
-        },
-        {
-          "hour": 2,
-          "likes": 89
-        },
-        {
-          "hour": 3,
-          "likes": 86
-        },
-        {
-          "hour": 4,
-          "likes": 92
-        },
-        {
-          "hour": 5,
-          "likes": 100
-        },
-        {
-          "hour": 6,
-          "likes": 126
-        },
-        {
-          "hour": 7,
-          "likes": 152
-        },
-        {
-          "hour": 8,
-          "likes": 209
-        },
-        {
-          "hour": 9,
-          "likes": 267
-        },
-        {
-          "hour": 10,
-          "likes": 319
-        },
-        {
-          "hour": 11,
-          "likes": 310
-        },
-        {
-          "hour": 12,
-          "likes": 338
-        },
-        {
-          "hour": 13,
-          "likes": 392
-        },
-        {
-          "hour": 14,
-          "likes": 425
-        },
-        {
-          "hour": 15,
-          "likes": 441
-        },
-        {
-          "hour": 16,
-          "likes": 461
-        },
-        {
-          "hour": 17,
-          "likes": 520
-        },
-        {
-          "hour": 18,
-          "likes": 542
-        },
-        {
-          "hour": 19,
-          "likes": 536
-        }
-      ],
-      "previousLikePoints": [],
-      "rankings": []
     }
   }
 }
