@@ -1,5 +1,45 @@
 [
   {
+    "songName": "本当のことを言うと",
+    "stationName": "FM徳島",
+    "programName": "T-Joint",
+    "onairAt": "2026-12-28T17:13:26+09:00",
+    "radikoUrl": "https://radiko.jp/share/?t=20261228171326&sid=FM807",
+    "messageUrl": "https://www.fm807.jp/m/r/tj/",
+    "taskIds": []
+  },
+  {
+    "songName": "本当のことを言うと",
+    "stationName": "レディオキューブ ＦＭ三重",
+    "programName": "つながるジカン",
+    "onairAt": "2026-12-28T17:05:41+09:00",
+    "radikoUrl": "https://radiko.jp/share/?t=20261228170541&sid=FMMIE",
+    "messageUrl": "",
+    "taskIds": []
+  },
+  {
+    "songName": "ザユウノメイ",
+    "stationName": "e-radio FM滋賀",
+    "programName": "キャッチ！",
+    "onairAt": "2026-12-28T15:42:11+09:00",
+    "radikoUrl": "https://radiko.jp/share/?t=20261228154211&sid=E-RADIO",
+    "messageUrl": "https://www.e-radio.co.jp/form/index.php?id=11",
+    "taskIds": [
+      "daily_eradio_catch"
+    ]
+  },
+  {
+    "songName": "ザユウノメイ",
+    "stationName": "FM大阪",
+    "programName": "Marché Coucou",
+    "onairAt": "2026-12-28T09:26:29+09:00",
+    "radikoUrl": "https://radiko.jp/share/?t=20261228092629&sid=FMO",
+    "messageUrl": "https://fmosaka.futureartist.net/enquete/69139",
+    "taskIds": [
+      "daily_marchecoucou"
+    ]
+  },
+  {
     "songName": "ザユウノメイ",
     "stationName": "NACK5",
     "programName": "HITS! THE TOWN Part2",
