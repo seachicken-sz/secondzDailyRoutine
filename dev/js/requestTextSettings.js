@@ -109,14 +109,20 @@ function selectDailyRequestTextTemplate(item, historyPrefix = "") {
   return pickRequestTextTemplate(candidates, `${historyPrefix}request_${settingKey}`);
 }
 
-// 旧バージョンのエディターで保存された、曲名と閉じカギ括弧の間の改行を補正する。
-// 本文の意図した改行や、曲名を単独の行に置くテンプレートには触れない。
-function normalizeQuotedRadioSongToken(template) {
-  return template.replace(/(「[ \t\u3000]*(?:musicname|［曲名］))[ \t\u3000]*(?:(?:\r\n?|\n|\\r\\n|\\n)[ \t\u3000]*)+(?=」)/g, "$1");
+// 旧バージョンのエディターで混入した、曲名直後の不要な改行を補正する。
+// 本文の改行や、項目を分ける改行は維持し、文として続く箇所だけをつなぐ。
+function normalizeRadioSongTokenNewlines(template) {
+  // 旧バージョンのカギ括弧内の補正は維持する。
+  const quoted = template.replace(/(「[ \t\u3000]*(?:musicname|［曲名］))[ \t\u3000]*(?:(?:\r\n?|\n|\\r\\n|\\n)[ \t\u3000]*)+(?=」)/g, "$1");
+  // 助詞＋述語、閉じ記号、区切り記号など同じ文・項目の続きに限る。
+  // 「よろしくお願いします」「アーティスト：」等、独立した行とは結合しない。
+  const continuation = /^(?:[」』）】〕〉》)\/／、。，．,.！？!?]|を|が(?:聴|聞|きき|流|ラジオ|オンエア|かけ|かか|好|大好|楽し|見|歌|嬉|うれ|素敵|最高|良|いい|気)|に(?:し|選|決|一票|リクエスト|投票|お願|元気|励|癒)|の(?:曲|歌|楽曲|パフォーマンス|ライブ|ステージ|MV|音|メロディ)|で(?:す|した|お願|始|一日|元気|聴|聞|リクエスト)|と(?:一緒|いっしょ|思|感じ|言|いう|並|合わせ)|は(?:今年|今|最高|素敵|好|大好|本当|とても|すご|私|ラジオ|聴|聞|元気)|も(?:聴|聞|流|かけ|お願|好|大好|リクエスト)|へ(?:一票|リクエスト)|や(?:他|ほか)|から(?:元気|パワー|力))/;
+  return quoted.replace(/(musicname|［曲名］)[ \t\u3000]*(?:\r\n?|\n|\\r\\n|\\n)[ \t\u3000]*/g,
+    (match, token, offset, text) => continuation.test(text.slice(offset + match.length)) ? token : match);
 }
 
 function formatRadioRequestText(template, songName) {
-  return normalizeQuotedRadioSongToken(template).replaceAll(/musicname|［曲名］/g, () => songName);
+  return normalizeRadioSongTokenNewlines(template).replaceAll(/musicname|［曲名］/g, () => songName);
 }
 
 async function openRequestTextSettings(localCodes) {
@@ -355,7 +361,7 @@ function readRadioRequestEditorTemplate(editor) {
   }
 
   const template = readChildren(editor).replaceAll(RADIO_REQUEST_SONG_TOKEN, "musicname").trim();
-  return normalizeQuotedRadioSongToken(template);
+  return normalizeRadioSongTokenNewlines(template);
 }
 
 // 曲名トークン付きエディター（設定画面とデイリー実行画面で共通）
@@ -375,7 +381,7 @@ function bindRadioRequestTokenEditor(editor, onChange) {
   }
 
   function setEditorText(template) {
-    const parts = normalizeQuotedRadioSongToken(template).split(/musicname|［曲名］/);
+    const parts = normalizeRadioSongTokenNewlines(template).split(/musicname|［曲名］/);
     editor.replaceChildren();
     parts.forEach((part, index) => {
       if (index) editor.append(createSongToken());
