@@ -109,8 +109,14 @@ function selectDailyRequestTextTemplate(item, historyPrefix = "") {
   return pickRequestTextTemplate(candidates, `${historyPrefix}request_${settingKey}`);
 }
 
+// 旧バージョンのエディターで保存された、曲名と閉じカギ括弧の間の改行を補正する。
+// 本文の意図した改行や、曲名を単独の行に置くテンプレートには触れない。
+function normalizeQuotedRadioSongToken(template) {
+  return template.replace(/(「[ \t\u3000]*(?:musicname|［曲名］))[ \t\u3000]*(?:(?:\r\n?|\n|\\r\\n|\\n)[ \t\u3000]*)+(?=」)/g, "$1");
+}
+
 function formatRadioRequestText(template, songName) {
-  return template.replaceAll(/musicname|［曲名］/g, () => songName);
+  return normalizeQuotedRadioSongToken(template).replaceAll(/musicname|［曲名］/g, () => songName);
 }
 
 async function openRequestTextSettings(localCodes) {
@@ -311,6 +317,47 @@ function bindRequestTextSettings() {
   };
 }
 
+// 表示の折り返しやトークン内の削除ボタンに依存せず、編集内容を保存する。
+function readRadioRequestEditorTemplate(editor) {
+  const blockTags = new Set(["DIV", "P", "LI"]);
+
+  function readNode(node) {
+    if (node.nodeType === 3) return node.nodeValue || "";
+    if (node.nodeType !== 1) return "";
+    if (node.classList.contains("request-text-song-token")) return "musicname";
+    if (node.tagName === "BR") return "\n";
+    return readChildren(node);
+  }
+
+  function readChildren(parent) {
+    const parts = [];
+    let inline = "";
+    for (const node of parent.childNodes) {
+      if (node.nodeType === 1 && blockTags.has(node.tagName)) {
+        if (inline) {
+          parts.push(inline);
+          inline = "";
+        }
+        // 空行の保持用にブラウザが作る、単独の <br> は行の中身として数えない。
+        const children = [...node.childNodes].filter((child) =>
+          child.nodeType !== 3 || child.nodeValue !== ""
+        );
+        const emptyLine = children.length === 1 && children[0].nodeType === 1 &&
+          children[0].tagName === "BR";
+        parts.push(emptyLine ? "" : readNode(node));
+      } else {
+        inline += readNode(node);
+      }
+    }
+    if (inline) parts.push(inline);
+    return parts.reduce((text, part, index) =>
+      text + (index && !parts[index - 1].endsWith("\n") ? "\n" : "") + part, "");
+  }
+
+  const template = readChildren(editor).replaceAll(RADIO_REQUEST_SONG_TOKEN, "musicname").trim();
+  return normalizeQuotedRadioSongToken(template);
+}
+
 // 曲名トークン付きエディター（設定画面とデイリー実行画面で共通）
 function bindRadioRequestTokenEditor(editor, onChange) {
   const selectionController = new AbortController();
@@ -328,7 +375,7 @@ function bindRadioRequestTokenEditor(editor, onChange) {
   }
 
   function setEditorText(template) {
-    const parts = template.split(/musicname|［曲名］/);
+    const parts = normalizeQuotedRadioSongToken(template).split(/musicname|［曲名］/);
     editor.replaceChildren();
     parts.forEach((part, index) => {
       if (index) editor.append(createSongToken());
@@ -418,7 +465,7 @@ function bindRadioRequestTokenEditor(editor, onChange) {
   });
   editor.addEventListener("drop", (event) => event.preventDefault());
 
-  return { dispose: () => selectionController.abort(), setText: setEditorText, getText: () => editor.innerText.replaceAll(RADIO_REQUEST_SONG_TOKEN, "musicname").trim(), insertSong: () => insertInEditor(createSongToken()) };
+  return { dispose: () => selectionController.abort(), setText: setEditorText, getText: () => readRadioRequestEditorTemplate(editor), insertSong: () => insertInEditor(createSongToken()) };
 }
 
 // 実行画面から保存する場合は、この文章のみを次回以降の候補にする。
