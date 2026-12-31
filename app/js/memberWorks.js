@@ -67,7 +67,7 @@ const MEMBER_WORK_LINK_GROUPS = [
     urlKey: "platformUrl",
     isTarget: (item) =>
       item.workType === "dreampass_hanbai" &&
-      item.status === "成立" &&
+      (typeof dreamPassTicketIsConfirmed === "function" ? dreamPassTicketIsConfirmed(item) : item.status === "成立") &&
       Boolean(item.platformUrl)
   },
   {
@@ -77,7 +77,7 @@ const MEMBER_WORK_LINK_GROUPS = [
     urlKey: "platformUrl",
     isTarget: (item) =>
       item.workType === "dreampass_hanbai" &&
-      item.status !== "成立" &&
+      (typeof dreamPassTicketIsConfirmed === "function" ? !dreamPassTicketIsConfirmed(item) : item.status !== "成立") &&
       Boolean(item.platformUrl)
   }
 ];
@@ -326,18 +326,27 @@ function createWorkItemHtml(item, group) {
     return createRadikoWorkItemHtml(item, group);
   }
 
+  const isDreampassTicket = item.workType === "dreampass_hanbai" &&
+    (group.key === "dreampass_hanbai" || group.key === "dreampass_ticket_pending");
+  const ticketPresentation = isDreampassTicket && typeof dreamPassTicketPresentation === "function"
+    ? dreamPassTicketPresentation(item) : null;
+  if (ticketPresentation?.kind === "modal") {
+    return `<button type="button" class="member-work-link-card dream-pass-member-ticket-button" data-member-dreampass-ticket-open="${escapeHtml(dreamPassPinKey(item))}" data-member-work-group-key="${escapeHtml(group.key)}"><span class="member-work-link-main"><span class="member-work-link-title">${escapeHtml(getProgramDisplayName(item))}</span></span><span class="member-work-link-arrow" aria-hidden="true"><i class="bi bi-chevron-right"></i></span></button>`;
+  }
+  const linkUrl = ticketPresentation?.url || item[group.urlKey];
+
   return `
       <a
         class="member-work-link-card"
-        href="${escapeHtml(item[group.urlKey])}"
+        href="${escapeHtml(linkUrl)}"
         target="_blank"
         rel="noopener noreferrer"
         data-member-work-link="true"
         data-member-work-group-key="${escapeHtml(group.key)}"
         data-member-work-title="${escapeHtml(getProgramDisplayName(item))}"
-        data-member-work-url="${escapeHtml(item[group.urlKey])}"
+        data-member-work-url="${escapeHtml(linkUrl)}"
         data-member-work-work-type="${escapeHtml(item.workType || "")}"
-        data-member-work-program-id="${escapeHtml(item.programId || item.seriesId || "")}"
+        data-member-work-program-id="${escapeHtml(ticketPresentation?.events.length ? (dreamPassCanonicalEventUrl(linkUrl).split("/").pop() || "") : (item.programId || item.seriesId || ""))}"
         data-member-work-episode-id="${escapeHtml(item.episodeId || "")}"
         data-member-work-members="${escapeHtml(Array.isArray(item.members) ? item.members.join(",") : "")}"
       >
@@ -346,7 +355,9 @@ function createWorkItemHtml(item, group) {
           ${escapeHtml(getProgramDisplayName(item))}
         </span>
 
-        ${item.workType === "dreampass_hanbai" && item.status === "未成立"
+        ${item.workType === "dreampass_hanbai" && (ticketPresentation?.events.length
+          ? ticketPresentation.events.some(event => event.selectable && event.screeningStatus === "未成立") && !dreamPassTicketIsConfirmed(item)
+          : item.status === "未成立")
           ? '<span class="member-work-link-limit">上映未成立</span>'
           : ""}
         ${buildRemainingText(item)}
@@ -679,6 +690,13 @@ function updateFilterUi() {
  */
 if (memberWorksArea) {
   memberWorksArea.addEventListener("click", (event) => {
+    const ticketButton = event.target.closest("button[data-member-dreampass-ticket-open]");
+    if (ticketButton && memberWorksArea.contains(ticketButton) && typeof openDreamPassTicketModal === "function") {
+      const item = MEMBER_WORKS.find(record => record.workType === "dreampass_hanbai" &&
+        dreamPassPinKey(record) === ticketButton.dataset.memberDreampassTicketOpen);
+      if (item) openDreamPassTicketModal(item, "memberWorks", ticketButton, ticketButton.dataset.memberWorkGroupKey || "");
+      return;
+    }
     const youtubeModalButton = event.target.closest("[data-open-youtube-modal]");
 
     if (youtubeModalButton) {

@@ -92,3 +92,27 @@
 .dream-pass-card { position: relative; }
 /* ハート・ピンは共通の横並び行で揃え、絶対配置を使わない */
 .dream-pass-section-title .bi-pin-angle-fill { margin-right: 6px; }
+
+/* 複数会場のチケット選択。チェックモードとメンバーリンク集で共通利用 */
+.dream-pass-ticket-modal-button { border: 0; width: 100%; cursor: pointer; font-family: inherit; }
+.dream-pass-member-ticket-button { width: 100%; text-align: left; font: inherit; cursor: pointer; }
+.dream-pass-ticket-dialog {
+  box-sizing: border-box; width: min(92vw, 460px); max-width: calc(100vw - 24px);
+  max-height: 85vh; max-height: 85dvh; overflow: auto; padding: 16px;
+  border: 0; border-radius: var(--radius-card, 12px); background: var(--color-surface, white);
+  color: var(--color-text, #222); box-shadow: var(--shadow-card, 0 6px 24px #0003);
+}
+.dream-pass-ticket-dialog::backdrop { background: rgba(0,0,0,.48); }
+.dream-pass-ticket-dialog.is-fallback[open] { position: fixed; inset: 0; margin: auto; z-index: 9999; outline: 100vmax solid rgba(0,0,0,.48); }
+.dream-pass-ticket-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dream-pass-ticket-dialog-header h2 { margin: 0; font-size: 18px; font-weight: 800; color: var(--color-brand); }
+.dream-pass-ticket-dialog-header button { border: 0; background: transparent; color: inherit; width: 44px; height: 44px; cursor: pointer; font-size: 20px; flex-shrink: 0; }
+.dream-pass-ticket-title { margin: 6px 0 12px; font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+.dream-pass-ticket-group { padding: 12px 0; border-top: 1px solid var(--color-border, #ddd); }
+.dream-pass-ticket-group h3 { font-size: 14px; margin: 0 0 4px; overflow-wrap: anywhere; }
+.dream-pass-ticket-group p { font-size: 12px; color: var(--color-text-muted); margin: 0 0 8px; }
+.dream-pass-ticket-options { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 118px), 1fr)); }
+.dream-pass-ticket-option { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 3px 5px; min-height: 44px; padding: 8px; border-radius: 8px; background: var(--color-brand); color: var(--color-text-inverse, white); text-decoration: none; font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
+.dream-pass-ticket-option small { display: block; flex-basis: 100%; font-size: 10px; font-weight: 400; }
+.dream-pass-ticket-option.is-unavailable { background: var(--color-surface-soft, #eee); color: var(--color-text-muted, #666); }
+.dream-pass-ticket-note { margin: 8px 0 0; font-size: 11px; color: var(--color-text-muted); }
