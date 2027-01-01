@@ -1,5 +1,25 @@
 [
   {
+    "songName": "RUN",
+    "stationName": "エフエム大分",
+    "programName": "～みんなをつなぐ～ままともラジオ",
+    "onairAt": "2027-01-01T16:16:24+09:00",
+    "radikoUrl": "https://radiko.jp/share/?t=20270101161624&sid=FM_OITA",
+    "messageUrl": "",
+    "taskIds": []
+  },
+  {
+    "songName": "ザユウノメイ",
+    "stationName": "TOKYO FM",
+    "programName": "Skyrocket Company",
+    "onairAt": "2026-12-31T18:17:32+09:00",
+    "radikoUrl": "https://radiko.jp/share/?t=20261231181732&sid=FMT",
+    "messageUrl": "https://www.tfm.co.jp/f/sc/message",
+    "taskIds": [
+      "daily_skyrocketcompany"
+    ]
+  },
+  {
     "songName": "本当のことを言うと",
     "stationName": "FM NORTH WAVE",
     "programName": "RADIO GROOVE （#ラジグル）",
